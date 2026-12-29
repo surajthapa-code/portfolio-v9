@@ -1,202 +1,111 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { ArrowUpRight, Check, Clipboard, Copy, Send } from "lucide-react";
-import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/site";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+
+const EMAIL = "surajthapa7787@gmail.com";
+
+const VERIFIED_LINKS = [
+  {
+    label: "60-sec Intro Video",
+    detail: "Fastest way to see how I think.",
+    href: "https://lnkd.in/p/eV8xwx79",
+  },
+  {
+    label: "Instagram",
+    detail: "@socialsuraj_me",
+    href: "https://www.instagram.com/socialsuraj_me",
+  },
+  {
+    label: "LinkedIn",
+    detail: "linkedin.com/in/suraj-thapa-",
+    href: "https://www.linkedin.com/in/suraj-thapa-/",
+  },
+] as const;
 
 export default function ContactComposer() {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedBrief, setCopiedBrief] = useState(false);
-  const [name, setName] = useState("");
-  const [topic, setTopic] = useState("Creative Strategy / Growth Role");
-  const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const copyEmail = async () => {
-    await navigator.clipboard.writeText(SITE_CONFIG.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
-  const copyBrief = async () => {
-    const text = `To: ${SITE_CONFIG.email}\nSubject: ${topic} — ${name || "[Your Name]"}\n\nHi ${SITE_CONFIG.brandName},\n\n${message || "[Your Message]"}\n\nBest,\n${name || "[Your Name]"}`;
-    await navigator.clipboard.writeText(text);
-    setCopiedBrief(true);
-    setTimeout(() => setCopiedBrief(false), 2000);
-  };
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = EMAIL;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`[Portfolio] ${topic} — ${name}`);
-    const body = encodeURIComponent(
-      `Hi ${SITE_CONFIG.brandName},\n\n${message}\n\nBest,\n${name}`
-    );
-    window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+    setCopied(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div className="lg:col-span-5">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-          Contact
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.04em] leading-[1.06] mt-3">
-          Let&apos;s talk proof &amp; growth.
+    <div className="mx-auto max-w-4xl">
+      <div className="border-b border-[#E5E5E5] pb-12">
+        <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#0A0A0A] sm:text-5xl">
+          Keep it short.
         </h1>
-        <p className="text-sm text-neutral-600 mt-4 leading-relaxed">
-          Whether you&apos;re hiring for a creative strategy/growth role or want to sharpen your brand&apos;s content engine, reach out directly.
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#666666] sm:text-[17px]">
+          If you&apos;re building a brand and want sharp short-form strategy,
+          scripting, or a fresh angle — send a quick note. No formal templates
+          needed.
         </p>
 
-        <div className="mt-8 border border-black rounded-xl p-5 bg-white">
-          <div className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
-            Direct Email
-          </div>
-          <div className="text-base font-semibold text-black mt-1 break-all">
-            {SITE_CONFIG.email}
-          </div>
-          <div className="flex items-center gap-2.5 mt-4">
-            <button
-              type="button"
-              onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 bg-black text-white px-4 py-2 rounded-lg text-xs font-medium hover:bg-neutral-800 transition-colors"
-            >
-              {copiedEmail ? (
-                <Check className="w-3.5 h-3.5" />
-              ) : (
-                <Copy className="w-3.5 h-3.5" />
-              )}
-              <span>{copiedEmail ? "Copied" : "Copy Email"}</span>
-            </button>
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              className="inline-flex items-center gap-1.5 border border-neutral-300 text-black px-4 py-2 rounded-lg text-xs font-medium hover:border-black transition-colors"
-            >
-              <span>Open Mail</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-6 space-y-2.5">
-          {SOCIAL_LINKS.map((s) => (
-            <a
-              key={s.label}
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-4 rounded-xl border border-neutral-200 hover:border-black transition-colors bg-white group"
-            >
-              <div>
-                <div className="text-sm font-semibold text-black">
-                  {s.label}{" "}
-                  <span className="font-normal text-neutral-500 ml-1">
-                    {s.handle}
-                  </span>
-                </div>
-                <div className="text-xs text-neutral-500 mt-0.5">{s.note}</div>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-black transition-colors" />
-            </a>
-          ))}
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${EMAIL}`}
+            className="text-lg font-medium tracking-[-0.02em] text-[#0A0A0A] underline decoration-[#E5E5E5] underline-offset-4 transition-colors hover:decoration-[#0A0A0A] sm:text-2xl"
+          >
+            {EMAIL}
+          </a>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className={`inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
+              copied
+                ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#FFFFFF]"
+                : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-[#0A0A0A]"
+            }`}
+          >
+            {copied ? "Copied ✓" : "Copy"}
+          </button>
         </div>
       </div>
 
-      <div className="lg:col-span-7">
-        <div className="border border-neutral-200 rounded-2xl p-6 sm:p-8 bg-neutral-50/50">
-          <h2 className="text-lg font-semibold text-black">
-            Quick Message Composer
-          </h2>
-          <p className="text-xs text-neutral-500 mt-1">
-            Fill in a few lines—this opens your email app pre-filled or copies the brief to your clipboard.
-          </p>
-
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div>
-              <label
-                htmlFor="senderName"
-                className="block text-xs font-medium text-black mb-1.5"
-              >
-                Your Name / Brand
-              </label>
-              <input
-                id="senderName"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Alex from Acme D2C"
-                className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 bg-white text-sm text-black focus:outline-none focus:border-black"
-              />
+      <div className="divide-y divide-[#E5E5E5] border-b border-[#E5E5E5]">
+        {VERIFIED_LINKS.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between gap-6 py-6 transition-colors hover:border-[#0A0A0A]"
+          >
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
+              <span className="w-48 shrink-0 text-base font-medium tracking-[-0.01em] text-[#0A0A0A]">
+                {item.label}
+              </span>
+              <span className="text-sm text-[#666666] transition-colors group-hover:text-[#0A0A0A]">
+                {item.detail}
+              </span>
             </div>
-
-            <div>
-              <label
-                htmlFor="inquiryTopic"
-                className="block text-xs font-medium text-black mb-1.5"
-              >
-                What are we discussing?
-              </label>
-              <select
-                id="inquiryTopic"
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 bg-white text-sm text-black focus:outline-none focus:border-black"
-              >
-                <option value="Creative Strategy / Growth Role">
-                  Creative Strategy / Growth Role
-                </option>
-                <option value="Brand Content & Reels Retainer (Upplast)">
-                  Brand Content &amp; Reels Retainer (Upplast)
-                </option>
-                <option value="Founder Personal Brand Strategy">
-                  Founder Personal Brand Strategy
-                </option>
-                <option value="Collaboration / General Chat">
-                  Collaboration / General Chat
-                </option>
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="senderMessage"
-                className="block text-xs font-medium text-black mb-1.5"
-              >
-                Message
-              </label>
-              <textarea
-                id="senderMessage"
-                rows={5}
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Share a quick note about your brand, role, or goal..."
-                className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 bg-white text-sm text-black focus:outline-none focus:border-black resize-y"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-neutral-800 transition-colors"
-              >
-                <span>Draft in Email App</span>
-                <Send className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={copyBrief}
-                className="inline-flex items-center gap-2 bg-white text-black border border-black px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-neutral-100 transition-colors"
-              >
-                {copiedBrief ? (
-                  <Check className="w-3.5 h-3.5" />
-                ) : (
-                  <Clipboard className="w-3.5 h-3.5" />
-                )}
-                <span>{copiedBrief ? "Brief Copied" : "Copy Brief"}</span>
-              </button>
-            </div>
-          </form>
-        </div>
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#666666] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0A0A0A]" />
+          </a>
+        ))}
       </div>
     </div>
   );

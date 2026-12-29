@@ -1,72 +1,55 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import SectionHeader from "@/components/ui/SectionHeader";
-import ShowcaseSlotCard from "@/components/ui/ShowcaseSlotCard";
-import { PROJECTS, SHOWCASE_SLOTS } from "@/data/projects";
+import { ArrowUpRight } from "lucide-react";
+
+const PROOF_ROWS = [
+  {
+    slug: "local-retail-zero-to-sales",
+    title: "01 · Retail B2C Launch",
+    description:
+      "Zero online presence to 600+ followers and real sales in 3 weeks.",
+  },
+  {
+    slug: "youtube-45k-growth",
+    title: "02 · Creator Channels & Reach",
+    description:
+      "45K+ YouTube subscribers and 1.5M+ organic Instagram views across tested formats.",
+  },
+  {
+    slug: "ai-raw-footage-pipeline",
+    title: "03 · Auto-Clean Video Pipeline",
+    description:
+      "Free-tier Python workflow (faster-whisper + FFmpeg) that cuts silences and retakes automatically.",
+  },
+] as const;
 
 export default function FeaturedProofGrid() {
-  const featured = PROJECTS.slice(0, 3);
-
   return (
-    <section className="max-w-5xl mx-auto px-6 py-20">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <SectionHeader
-          eyebrow="Selected Proof"
-          title="Work that moved real metrics"
-        />
-        <Link
-          href="/work"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-black border-b border-black pb-0.5 self-start sm:self-auto hover:opacity-70 transition-opacity"
-        >
-          <span>All Case Studies</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {featured.map((p) => (
-          <article
-            key={p.slug}
-            className="border border-neutral-200 rounded-xl p-6 flex flex-col justify-between bg-white hover:border-black transition-all hover:-translate-y-0.5"
-          >
-            <div>
-              <div className="flex items-center justify-between text-[11px] text-neutral-500 font-medium uppercase tracking-wider">
-                <span>{p.category}</span>
-                <span>{p.year}</span>
-              </div>
-              <div className="mt-4 inline-block text-xs font-semibold bg-neutral-100 text-black px-2.5 py-1 rounded border border-neutral-200">
-                {p.metric}
-              </div>
-              <h3 className="text-lg font-semibold tracking-tight text-black mt-4 leading-snug">
-                {p.title}
-              </h3>
-              <p className="text-sm text-neutral-600 mt-2.5 leading-relaxed">
-                {p.summary}
-              </p>
-            </div>
+    <section className="bg-[#FFFFFF]">
+      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+        <div className="border-t border-[#E5E5E5]">
+          {PROOF_ROWS.map((row) => (
             <Link
-              href={`/work/${p.slug}`}
-              className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-black hover:underline"
+              key={row.slug}
+              href={`/work/${row.slug}`}
+              className="group flex flex-col justify-between gap-3 border-b border-[#E5E5E5] py-7 transition-colors hover:border-[#0A0A0A] sm:flex-row sm:items-center sm:gap-8"
             >
-              <span>Read full case study</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-8">
+                <span className="w-64 shrink-0 text-base font-medium tracking-[-0.02em] text-[#0A0A0A] sm:text-lg">
+                  {row.title}
+                </span>
+                <p className="max-w-xl text-sm leading-relaxed text-[#666666] transition-colors group-hover:text-[#0A0A0A] sm:text-[15px]">
+                  {row.description}
+                </p>
+              </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#666666] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0A0A0A]" />
             </Link>
-          </article>
-        ))}
-      </div>
-
-      <div className="mt-14 pt-12 border-t border-neutral-200">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-          Showcase Slots
-        </span>
-        <h3 className="text-lg font-semibold tracking-tight mt-1 mb-6">
-          Space reserved for your Reels, screenshots &amp; new proof
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {SHOWCASE_SLOTS.map((slot) => (
-            <ShowcaseSlotCard key={slot.id} slot={slot} />
           ))}
         </div>
+
+        <p className="mt-16 text-sm leading-relaxed text-[#666666]">
+          Currently building UPLAST — a lean creative marketing studio focused on
+          sharp scripts and real distribution.
+        </p>
       </div>
     </section>
   );

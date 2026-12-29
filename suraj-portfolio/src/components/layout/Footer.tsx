@@ -1,40 +1,47 @@
 import Link from "next/link";
-import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/site";
+
+const FOOTER_LINKS = [
+  {
+    label: "60-sec Intro Video",
+    href: "https://lnkd.in/p/eV8xwx79",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/socialsuraj_me",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/suraj-thapa-/",
+  },
+] as const;
 
 export default function Footer() {
   return (
-    <footer className="border-t border-neutral-200 mt-20 bg-white">
-      <div className="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div>
-          <Link href="/" className="inline-flex items-center gap-2">
-            <span className="w-5 h-5 bg-black text-white rounded-sm flex items-center justify-center text-[11px] font-semibold">
-              {SITE_CONFIG.monogram}
-            </span>
-            <span className="text-sm font-semibold tracking-tight text-black">
-              {SITE_CONFIG.brandName}
-            </span>
-          </Link>
-          <p className="text-xs text-neutral-500 mt-2">
-            Creative Strategy, Content Systems &amp; Growth — {SITE_CONFIG.location}.
-          </p>
-        </div>
+    <footer className="border-t border-[#E5E5E5] bg-[#FFFFFF]">
+      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-6 py-10 sm:flex-row sm:items-center">
+        <Link
+          href="/"
+          className="text-sm font-semibold tracking-tight text-[#0A0A0A]"
+        >
+          Suraj
+        </Link>
 
-        <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-neutral-600">
+        <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#666666]">
           <a
-            href={`mailto:${SITE_CONFIG.email}`}
-            className="hover:text-black transition-colors"
+            href="mailto:surajthapa7787@gmail.com"
+            className="transition-colors hover:text-[#0A0A0A]"
           >
-            {SITE_CONFIG.email}
+            surajthapa7787@gmail.com
           </a>
-          {SOCIAL_LINKS.slice(0, 3).map((s) => (
+          {FOOTER_LINKS.map((item) => (
             <a
-              key={s.label}
-              href={s.url}
+              key={item.href}
+              href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-black transition-colors"
+              className="transition-colors hover:text-[#0A0A0A]"
             >
-              {s.label}
+              {item.label}
             </a>
           ))}
         </div>

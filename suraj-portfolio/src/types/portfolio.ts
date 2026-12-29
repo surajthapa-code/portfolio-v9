@@ -1,8 +1,4 @@
-export type ProjectCategory =
-  | "Social Growth"
-  | "Retail & D2C"
-  | "Systems & AI"
-  | "Speaking";
+export type ProjectCategory = "Growth" | "Scripting" | "Systems";
 
 export interface NavItem {
   label: string;

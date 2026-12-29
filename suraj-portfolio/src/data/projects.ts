@@ -2,139 +2,96 @@ import type { ProjectCaseStudy, ProjectCategory, ShowcaseSlot } from "@/types/po
 
 export const PROJECT_CATEGORIES: readonly ("All" | ProjectCategory)[] = [
   "All",
-  "Social Growth",
-  "Retail & D2C",
-  "Systems & AI",
-  "Speaking",
+  "Growth",
+  "Scripting",
+  "Systems",
 ] as const;
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: "local-retail-zero-to-sales",
-    category: "Retail & D2C",
+    category: "Growth",
     year: "2026",
-    metric: "100K+ Impressions · 0 → 600 Followers & Sales",
-    title: "Local Retail Brand Launch from Zero Online Presence",
+    metric: "0 → 600+ followers · Real sales in 3 weeks",
+    title: "Retail B2C Launch",
     summary:
-      "Launched a retail B2C business's Instagram presence from scratch, turning organic short-form reach into engaged followers and real sales within 3 weeks.",
+      "Zero online presence to 600+ followers and actual sales in 3 weeks via organic buyer-question content.",
     challenge:
-      "The business started with zero online presence, no existing content library, and needed local awareness that translated into real store inquiries and sales rather than passive views.",
+      "The business started with zero online presence, no existing content library, and needed local awareness that converted into actual inquiries and sales rather than passive views.",
     approach:
-      "Mapped local buyer personas, engineered high-relatability short-form hooks, owned end-to-end shooting/editing assembly, and ran weekly analytics iterations on saves, shares, and profile visits.",
+      "Turned real buyer questions into direct, relatable short-form videos, handled scripting and assembly end-to-end, and refined each week based on saves, shares, and profile visits.",
     outcome:
-      "Generated 100,000+ organic impressions in the first 2 weeks, scaled from 0 to 600+ engaged followers, and drove actual customer sales inside 3 weeks.",
+      "Grew from 0 to 600+ followers and generated real customer sales within 3 weeks through organic buyer-question content.",
     deliverables: [
-      "Audience Persona Mapping",
+      "Buyer-Question Topic Research",
       "Short-Form Scripting & Hooks",
       "End-to-End Video Assembly",
       "Weekly Performance Iteration",
     ],
-    tags: ["Instagram Growth", "Short-Form Scripting", "B2C Conversion"],
+    tags: ["Organic Growth", "Retail B2C", "Buyer Questions"],
   },
   {
     slug: "youtube-45k-growth",
-    category: "Social Growth",
-    year: "2021–2025",
-    metric: "45,000+ Subscribers",
-    title: "YouTube Channel Growth & Retention Engineering",
+    category: "Scripting",
+    year: "2021–2026",
+    metric: "45K+ YouTube subscribers · 1.5M+ Instagram views",
+    title: "YouTube & Instagram Organic Reach",
     summary:
-      "Scaled a YouTube channel to 45K+ subscribers by studying retention graphs, thumbnail psychology, and repeatable storytelling formats.",
+      "45K+ YouTube subscribers and 1.5M+ organic Instagram views using assumption-challenge hooks and tight spoken pacing.",
     challenge:
-      "Standing out in a crowded algorithmic feed while sustaining click-through rates and audience watch time without paid ad spend.",
+      "Generic educational clips and trend-chasing posts lose attention in the first two seconds and plateau without sustained watch time.",
     approach:
-      "Treated every upload as a structured experiment—tracking CTR, first-30-second retention drop-offs, and viewer comments to sharpen topics, titles, and pacing.",
+      "Opened videos by challenging what viewers already believe, scripted in short spoken beats, cut dead air tightly, and iterated using retention drop-off data.",
     outcome:
-      "Built a 45,000+ subscriber community and developed first-principles fluency in long-form and short-form viewer psychology.",
+      "Scaled to 45K+ YouTube subscribers and 1.5M+ organic Instagram views with repeatable short-form and long-form formats.",
     deliverables: [
-      "Topic & Angle Research",
-      "Retention-Focused Scripting",
-      "CTR & Watch-Time Analytics",
+      "Assumption-Challenge Hooks",
+      "Spoken-Beat Scripting",
+      "Retention & Drop-Off Audits",
     ],
-    tags: ["YouTube Strategy", "Retention Analytics", "Storytelling"],
-  },
-  {
-    slug: "instagram-1-5m-reels",
-    category: "Social Growth",
-    year: "2025–2026",
-    metric: "1.5M+ Organic Views",
-    title: "Short-Form Reels Engine & Hook Testing",
-    summary:
-      "Engineered 1.5M+ organic Instagram views through deliberate hook writing, rhythmic CapCut/Canva editing, and data-backed creative iteration.",
-    challenge:
-      "Breaking out of low-reach plateaus where generic educational or trend-chasing posts stall under a few thousand impressions.",
-    approach:
-      "Built a disciplined testing loop around opening visual hooks, tight subtitle pacing, and shareable commentary angles tailored to viewer intent.",
-    outcome:
-      "Crossed 1.5M+ organic views and established a repeatable short-form playbook now powering @socialsuraj_me.",
-    deliverables: [
-      "Hook Matrix & Scripting",
-      "CapCut & Canva Editing",
-      "Reels Retention Audits",
-    ],
-    tags: ["Reels", "Hook Writing", "CapCut & Canva"],
-  },
-  {
-    slug: "multi-brand-content-systems",
-    category: "Retail & D2C",
-    year: "2026",
-    metric: "9–10 Brands Supported",
-    title: "Multi-Brand Content Strategy & Performance Systems",
-    summary:
-      "Designed brand briefs, weekly content calendars, editor briefs, and performance trackers across 9–10 D2C consumer and founder personal brands.",
-    challenge:
-      "Managing multiple creator and D2C accounts simultaneously often breaks down into scattered docs, vague editor briefs, and untracked creative experiments.",
-    approach:
-      "Standardized a lean 2-file operating system per client—pairing a Brand Positioning Brief with a unified Strategy, Content Calendar, and Performance Tracker.",
-    outcome:
-      "Streamlined creative production across 9–10 active brands (~70% founder personal brands, ~30% D2C brands) spanning wellness, consumer, and lifestyle categories.",
-    deliverables: [
-      "Brand Positioning Briefs",
-      "Editor Production Briefs",
-      "Strategy & KPI Trackers",
-    ],
-    tags: ["Creative Strategy", "Editor Briefs", "D2C & Founders"],
+    tags: ["YouTube", "Instagram Reels", "Retention Scripting"],
   },
   {
     slug: "ai-raw-footage-pipeline",
-    category: "Systems & AI",
+    category: "Systems",
     year: "2026",
-    metric: "Automated Pre-Edit Pipeline",
-    title: "Python & AI Raw-Footage Cleanup Pipeline",
+    metric: "Zero local GPU cost",
+    title: "Automated Raw-Shoot Cleanup Pipeline",
     summary:
-      "Built a cloud-based Python workflow on Google Colab using faster-whisper (Silero VAD) and FFmpeg to automatically strip silences and retakes from raw talking-head shoots.",
+      "Python pipeline on Google Colab using faster-whisper (Silero VAD) and FFmpeg to strip silences and retakes automatically at zero local GPU cost.",
     challenge:
-      "Manual rough-cutting of talking-head shoots drains creative hours before actual pacing, hook tightening, and storytelling edits even start.",
+      "Manual rough-cutting of talking-head shoots drains creative hours before pacing, hook tightening, and storytelling edits even start.",
     approach:
-      "Connected Google Drive raw footage folders to a Colab script that detects speech segments, removes dead air and 'retake' segments, and exports clean clips.",
+      "Built a Python workflow on Google Colab pairing faster-whisper (Silero VAD) speech detection with FFmpeg to automatically strip silences and retakes from raw footage.",
     outcome:
-      "Cut down pre-editing turnaround time for personal brand talking-head Reels while running completely on free-tier cloud GPUs.",
+      "Automated pre-edit cleanup completely on free-tier cloud GPUs, keeping execution fast at zero local hardware cost.",
     deliverables: [
-      "Google Colab Python Pipeline",
-      "faster-whisper + Silero VAD Integration",
-      "Automated FFmpeg Export",
+      "Python / Google Colab Pipeline",
+      "faster-whisper + Silero VAD",
+      "Automated FFmpeg Trimming",
     ],
-    tags: ["AI Workflows", "FFmpeg", "Python / Colab"],
+    tags: ["Python", "faster-whisper", "FFmpeg"],
   },
   {
-    slug: "public-speaking-upplast",
-    category: "Speaking",
+    slug: "public-speeches-20-plus",
+    category: "Scripting",
     year: "Ongoing",
-    metric: "20+ Public Speeches · Upplast",
-    title: "Public Speaking, On-Camera Authority & Building Upplast",
+    metric: "20+ public speeches",
+    title: "20+ Public Speeches",
     summary:
-      "Delivered 20+ public speeches and currently building Upplast, a creative marketing studio backed by flagship personal brand @socialsuraj_me.",
+      "Live stage speaking that directly shapes how I pace short-form hooks and prevent audience drop-off.",
     challenge:
-      "Translating nuanced marketing strategy into clear, persuasive spoken communication both on stage and on camera.",
+      "Holding a live room demands immediate clarity, rhythmic pauses, and zero fluff — the exact same skills required to stop someone from scrolling.",
     approach:
-      "Focused on direct, fluff-free English communication aimed at founders, pairing talking-head authority content with real proof-of-work teardowns.",
+      "Delivered 20+ live speeches focusing on crisp openings, spoken cadence, and reading audience energy to tighten weak transitions in real time.",
     outcome:
-      "20+ speeches delivered with complete on-camera comfort, anchoring personal brand authority and studio client acquisition.",
+      "Built direct on-stage and on-camera fluency that shapes how every short-form hook and spoken script is paced.",
     deliverables: [
-      "20+ Stage & On-Camera Talks",
-      "Personal Brand Positioning (@socialsuraj_me)",
-      "Upplast Studio Funnel",
+      "20+ Live Stage Talks",
+      "Spoken Cadence & Delivery",
+      "Hook Pacing Frameworks",
     ],
-    tags: ["Public Speaking", "Personal Branding", "Upplast Studio"],
+    tags: ["Public Speaking", "Pacing", "Storytelling"],
   },
 ];
 

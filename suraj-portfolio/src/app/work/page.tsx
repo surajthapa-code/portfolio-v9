@@ -3,23 +3,22 @@ import PageTransition from "@/components/layout/PageTransition";
 import WorkArchiveClient from "@/components/work/WorkArchiveClient";
 
 export const metadata: Metadata = {
-  title: "Work & Proof",
+  title: "Work",
   description:
-    "Verified case studies, organic social growth numbers, content systems, and AI workflows by Suraj.",
+    "A small, honest index of things I've shipped, tested, and measured.",
 };
 
 export default function WorkPage() {
   return (
-    <PageTransition className="pt-36 pb-16 max-w-5xl mx-auto px-6">
-      <div className="border-b border-neutral-200 pb-10">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-          Work &amp; Proof Archive
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.04em] mt-3">
-          Results, systems, and experiments.
+    <PageTransition className="mx-auto max-w-5xl bg-[#FFFFFF] px-6 pt-36 pb-20 sm:pt-44">
+      <div className="border-b border-[#E5E5E5] pb-10">
+        <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#0A0A0A] sm:text-5xl">
+          Proof, not promises.
         </h1>
-        <p className="text-base text-neutral-600 max-w-2xl mt-4 leading-relaxed">
-          Every project below is grounded in real execution—from scaling organic reach to building content systems and AI editing pipelines.
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#666666]">
+          A small, honest index of things I&apos;ve shipped, tested, and
+          measured. I&apos;d rather show four real outcomes than twenty inflated
+          slides.
         </p>
       </div>
 

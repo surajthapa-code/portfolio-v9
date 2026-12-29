@@ -2,99 +2,86 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import SectionHeader from "@/components/ui/SectionHeader";
-import { STRATEGY_PILLARS } from "@/data/site";
+import { Plus } from "lucide-react";
+
+const STEPS = [
+  {
+    id: "angle",
+    label: "01 / Angle",
+    description:
+      "Most content gets skipped in 2 seconds. I start with what the viewer actually believes, then break that assumption.",
+  },
+  {
+    id: "retention",
+    label: "02 / Retention",
+    description:
+      "Views mean nothing if people drop off. I script in short spoken beats, test hooks, and cut dead air.",
+  },
+  {
+    id: "system",
+    label: "03 / System",
+    description:
+      "Consistency beats random effort. I automate the boring parts (like silence and retake removal) so time goes into ideas.",
+  },
+] as const;
 
 export default function InteractiveAngleExplorer() {
-  const [activeId, setActiveId] = useState(STRATEGY_PILLARS[0].id);
-  const selected =
-    STRATEGY_PILLARS.find((p) => p.id === activeId) ?? STRATEGY_PILLARS[0];
+  const [openId, setOpenId] = useState<string>(STEPS[0].id);
+
+  const handleToggle = (id: string) => {
+    setOpenId((current) => (current === id ? "" : id));
+  };
 
   return (
-    <section className="border-b border-neutral-200 bg-neutral-50/70">
-      <div className="max-w-5xl mx-auto px-6 py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <SectionHeader
-            eyebrow="Interactive Breakdown"
-            title="How I approach content & growth"
-          />
-          <p className="text-xs text-neutral-500 max-w-xs">
-            Select a pillar below to inspect the exact mental model behind the numbers.
-          </p>
-        </div>
+    <section className="border-b border-[#E5E5E5] bg-[#FFFFFF]">
+      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+        <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-3xl">
+          How I connect the dots
+        </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-5 flex flex-col gap-2.5">
-            {STRATEGY_PILLARS.map((pillar) => {
-              const isActive = pillar.id === selected.id;
-              return (
+        <div className="mt-10 border-t border-[#E5E5E5]">
+          {STEPS.map((step) => {
+            const isOpen = openId === step.id;
+
+            return (
+              <div key={step.id} className="border-b border-[#E5E5E5]">
                 <button
-                  key={pillar.id}
                   type="button"
-                  onClick={() => setActiveId(pillar.id)}
-                  className={`text-left p-5 rounded-xl border transition-all ${
-                    isActive
-                      ? "bg-black text-white border-black"
-                      : "bg-white text-black border-neutral-200 hover:border-black"
-                  }`}
+                  onClick={() => handleToggle(step.id)}
+                  aria-expanded={isOpen}
+                  className="group flex w-full items-center justify-between py-6 text-left transition-colors focus:outline-none focus-visible:underline"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-neutral-400">
-                      {pillar.num}
-                    </span>
-                    <ArrowUpRight
-                      className={`w-4 h-4 ${
-                        isActive ? "text-white" : "text-neutral-400"
-                      }`}
-                    />
-                  </div>
-                  <div className="text-base font-semibold tracking-tight mt-2">
-                    {pillar.title}
-                  </div>
+                  <span className="text-lg font-medium tracking-[-0.02em] text-[#0A0A0A] sm:text-xl">
+                    {step.label}
+                  </span>
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#E5E5E5] text-[#0A0A0A] transition-colors group-hover:border-[#0A0A0A]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </motion.span>
                 </button>
-              );
-            })}
-          </div>
 
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selected.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-white border border-black rounded-xl p-7 sm:p-9"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-4 mb-6">
-                  <span className="text-xs font-mono text-neutral-500">
-                    PILLAR {selected.num}
-                  </span>
-                  <span className="text-[11px] font-medium px-2.5 py-1 rounded bg-neutral-100 text-black border border-neutral-200">
-                    {selected.proofTag}
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-black">
-                  {selected.title}
-                </h3>
-                <p className="text-sm text-neutral-600 mt-3 leading-relaxed">
-                  {selected.summary}
-                </p>
-                <ul className="mt-6 space-y-3">
-                  {selected.points.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-3 text-sm text-neutral-800"
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      key={`${step.id}-content`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+                      <p className="max-w-2xl pb-6 text-sm leading-relaxed text-[#666666] sm:text-base">
+                        {step.description}
+                      </p>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,111 +1,75 @@
 import type { Metadata } from "next";
 import PageTransition from "@/components/layout/PageTransition";
-import { ABOUT_BIO, CAPABILITIES, TIMELINE } from "@/data/about";
-import { SITE_CONFIG } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Suraj — marketing-first creative strategist with a Computer Science foundation.",
+    "Started early. Kept it simple. Marketing, creative strategy, and human psychology by Suraj.",
 };
+
+const HOW_I_WORK = [
+  {
+    title: "No bloated decks",
+    description:
+      "If an idea doesn't make sense in two lines, rewrite it.",
+  },
+  {
+    title: "Proof first",
+    description:
+      "Small real results beat big hypothetical frameworks.",
+  },
+  {
+    title: "Speed through systems",
+    description:
+      "Use AI for rough lifting; keep the creative angle human.",
+  },
+] as const;
 
 export default function AboutPage() {
   return (
-    <PageTransition className="pt-36 pb-16 max-w-5xl mx-auto px-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-neutral-200 pb-14">
-        <div className="lg:col-span-7">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-            About {SITE_CONFIG.brandName}
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.04em] leading-[1.06] mt-3">
-            Marketing-first mind with a technical edge.
-          </h1>
-          <div className="mt-6 space-y-4 text-base text-neutral-600 leading-relaxed">
-            {ABOUT_BIO.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
+    <PageTransition className="mx-auto max-w-4xl bg-[#FFFFFF] px-6 pt-36 pb-20 sm:pt-44">
+      <div className="border-b border-[#E5E5E5] pb-12">
+        <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#0A0A0A] sm:text-5xl">
+          Started early. Kept it simple.
+        </h1>
 
-        {/* Portrait Photo Slot */}
-        <div className="lg:col-span-5">
-          <div className="border border-dashed border-neutral-300 rounded-2xl bg-neutral-50 p-8 h-full min-h-[300px] flex flex-col items-center justify-center text-center">
-            <div className="w-16 h-16 rounded-full border border-black bg-white flex items-center justify-center text-xl font-semibold tracking-tighter mb-4">
-              {SITE_CONFIG.monogram}
-            </div>
-            <div className="text-sm font-semibold text-black">
-              Portrait Photo Slot
-            </div>
-            <p className="text-xs text-neutral-500 mt-1.5 max-w-[220px]">
-              Drop a high-contrast black &amp; white portrait in{" "}
-              <code className="bg-neutral-200/70 px-1 rounded">
-                public/suraj.jpg
-              </code>
-              .
-            </p>
-            <div className="mt-6 pt-5 border-t border-neutral-200 w-full flex flex-col gap-1.5 text-xs text-neutral-600">
-              <div>
-                <span className="text-black font-medium">Base:</span>{" "}
-                {SITE_CONFIG.location}
-              </div>
-              <div>
-                <span className="text-black font-medium">Languages:</span>{" "}
-                English, Hindi
-              </div>
-              <div>
-                <span className="text-black font-medium">Studio:</span>{" "}
-                {SITE_CONFIG.studioName}
-              </div>
-            </div>
-          </div>
+        <div className="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-[#666666] sm:text-[17px]">
+          <p>
+            I started working online in Class 10 (2021). While most people were
+            figuring out what tools to download, I was testing how attention
+            actually works — why people stop scrolling, why they stay, and why
+            they buy.
+          </p>
+          <p>
+            Today I&apos;m a 2nd-year BCA student in Punjab, India. Tech helps
+            me move faster, but I&apos;m not here to sell coding. My work sits
+            at the intersection of marketing, creative strategy, and human
+            psychology.
+          </p>
+          <p>
+            I keep things lean: clear logic, short scripts, honest numbers, and
+            small systems that save time. Right now I&apos;m building UPLAST and
+            documenting the process in public.
+          </p>
         </div>
       </div>
 
-      {/* Journey Timeline */}
-      <section className="py-14 border-b border-neutral-200">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-          Journey
-        </span>
-        <h2 className="text-2xl font-semibold tracking-tight mt-2 mb-8">
-          Timeline
+      <section className="pt-12">
+        <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-3xl">
+          How I Work
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {TIMELINE.map((item) => (
+
+        <div className="mt-8 divide-y divide-[#E5E5E5] border-t border-b border-[#E5E5E5]">
+          {HOW_I_WORK.map((item) => (
             <div
-              key={item.year}
-              className="border border-neutral-200 rounded-xl p-6 bg-white"
+              key={item.title}
+              className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-8"
             >
-              <div className="text-xs font-mono font-semibold text-black bg-neutral-100 inline-block px-2.5 py-1 rounded border border-neutral-200">
-                {item.year}
-              </div>
-              <h3 className="text-base font-semibold text-black mt-4">
+              <h3 className="text-base font-medium tracking-[-0.01em] text-[#0A0A0A] sm:col-span-4">
                 {item.title}
               </h3>
-              <p className="text-sm text-neutral-600 mt-2 leading-relaxed">
+              <p className="text-sm leading-relaxed text-[#666666] sm:col-span-8 sm:text-base">
                 {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section className="pt-14">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-          Capabilities
-        </span>
-        <h2 className="text-2xl font-semibold tracking-tight mt-2 mb-8">
-          What I bring to a team or brand
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {CAPABILITIES.map((c) => (
-            <div
-              key={c.title}
-              className="border border-neutral-200 rounded-xl p-6 bg-white hover:border-black transition-colors"
-            >
-              <h3 className="text-sm font-semibold text-black">{c.title}</h3>
-              <p className="text-xs text-neutral-600 mt-2 leading-relaxed">
-                {c.description}
               </p>
             </div>
           ))}

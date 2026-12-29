@@ -1,69 +1,45 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { VERIFIED_METRICS } from "@/data/site";
-import type { MetricItem } from "@/types/portfolio";
+import { motion } from "framer-motion";
 
-function AnimatedNumber({ item }: { item: MetricItem }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
-  const [display, setDisplay] = useState(`0${item.suffix}`);
-
-  useEffect(() => {
-    if (!isInView) return;
-    const duration = 850;
-    const start = performance.now();
-    let frame = 0;
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const val = item.value * eased;
-      setDisplay(
-        (item.decimals ? val.toFixed(item.decimals) : Math.round(val).toString()) +
-          item.suffix
-      );
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [isInView, item]);
-
-  return (
-    <div
-      ref={ref}
-      className="text-4xl font-semibold tracking-[-0.04em] tabular-nums text-black"
-    >
-      {display}
-    </div>
-  );
-}
+const STATS = [
+  {
+    value: "45K+",
+    label: "YouTube subscribers grown",
+  },
+  {
+    value: "1.5M+",
+    label: "Organic Instagram views",
+  },
+  {
+    value: "0 → 600",
+    label: "Followers & real sales in 3 weeks (Retail B2C)",
+  },
+  {
+    value: "20+",
+    label: "Public speeches delivered",
+  },
+] as const;
 
 export default function MetricsBand() {
   return (
-    <section className="border-b border-neutral-200 bg-white">
-      <div className="max-w-5xl mx-auto px-6 py-14">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-          Verified Numbers
-        </span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-          {VERIFIED_METRICS.map((m, idx) => (
+    <section className="border-b border-[#E5E5E5] bg-[#FFFFFF]">
+      <div className="mx-auto max-w-5xl px-6 py-14 sm:py-16">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {STATS.map((stat, idx) => (
             <motion.div
-              key={m.id}
-              initial={{ opacity: 0, y: 16 }}
+              key={stat.value}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="border border-neutral-200 rounded-xl p-6 bg-white hover:border-black transition-colors"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className="border-t border-[#E5E5E5] pt-5"
             >
-              <AnimatedNumber item={m} />
-              <div className="text-sm font-semibold text-black mt-3">
-                {m.label}
+              <div className="text-3xl font-semibold tracking-[-0.04em] text-[#0A0A0A] tabular-nums sm:text-[34px]">
+                {stat.value}
               </div>
-              <p className="text-xs text-neutral-500 mt-1.5 leading-relaxed">
-                {m.detail}
+              <p className="mt-2 text-sm leading-snug text-[#666666]">
+                {stat.label}
               </p>
             </motion.div>
           ))}
