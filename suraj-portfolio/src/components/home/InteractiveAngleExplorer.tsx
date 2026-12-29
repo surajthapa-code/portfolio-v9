@@ -18,10 +18,10 @@ const STEPS = [
       "Views mean nothing if people drop off. I script in short spoken beats, test hooks, and cut dead air.",
   },
   {
-    id: "system",
-    label: "03 / System",
+    id: "builder-edge",
+    label: "03 / Builder Edge",
     description:
-      "Consistency beats random effort. I automate the boring parts (like silence and retake removal) so time goes into ideas.",
+      "Coming from full-stack web development and two college hackathon wins, I don't just pitch ideas — I understand how websites, products, and distribution actually fit together.",
   },
 ] as const;
 

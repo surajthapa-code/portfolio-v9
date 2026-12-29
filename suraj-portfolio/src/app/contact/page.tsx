@@ -5,7 +5,7 @@ import ContactComposer from "@/components/contact/ContactComposer";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Send a quick note to Suraj for sharp short-form strategy, scripting, or a fresh angle.",
+    "Reach out to Suraj for content strategy, short-form scripting, or growth roles.",
 };
 
 export default function ContactPage() {

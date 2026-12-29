@@ -16,8 +16,8 @@ const STATS = [
     label: "Followers & real sales in 3 weeks (Retail B2C)",
   },
   {
-    value: "20+",
-    label: "Public speeches delivered",
+    value: "2×",
+    label: "College Hackathon Wins (1st Prize)",
   },
 ] as const;
 

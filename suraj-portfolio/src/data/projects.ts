@@ -4,7 +4,7 @@ export const PROJECT_CATEGORIES: readonly ("All" | ProjectCategory)[] = [
   "All",
   "Growth",
   "Scripting",
-  "Systems",
+  "Engineering",
 ] as const;
 
 export const PROJECTS: ProjectCaseStudy[] = [
@@ -52,46 +52,25 @@ export const PROJECTS: ProjectCaseStudy[] = [
     tags: ["YouTube", "Instagram Reels", "Retention Scripting"],
   },
   {
-    slug: "ai-raw-footage-pipeline",
-    category: "Systems",
-    year: "2026",
-    metric: "Zero local GPU cost",
-    title: "Automated Raw-Shoot Cleanup Pipeline",
+    slug: "full-stack-and-hackathons",
+    category: "Engineering",
+    year: "2024–2026",
+    metric: "2× 1st-prize hackathon wins",
+    title: "Full-Stack Web Builds & 2× Hackathon Wins",
     summary:
-      "Python pipeline on Google Colab using faster-whisper (Silero VAD) and FFmpeg to strip silences and retakes automatically at zero local GPU cost.",
+      "Built full-stack websites and won first prize in two college hackathons — the technical foundation behind how I think, build, and ship fast.",
     challenge:
-      "Manual rough-cutting of talking-head shoots drains creative hours before pacing, hook tightening, and storytelling edits even start.",
+      "Shipping usable web products under tight hackathon deadlines leaves no room for over-theorizing — everything has to work end to end.",
     approach:
-      "Built a Python workflow on Google Colab pairing faster-whisper (Silero VAD) speech detection with FFmpeg to automatically strip silences and retakes from raw footage.",
+      "Grew fast through coding as a full-stack web developer, building interfaces, backend logic, and working demos under pressure across real web builds and college hackathons.",
     outcome:
-      "Automated pre-edit cleanup completely on free-tier cloud GPUs, keeping execution fast at zero local hardware cost.",
+      "Built full-stack websites and won first place in two college hackathons — the engineering roots behind how I approach content, products, and distribution.",
     deliverables: [
-      "Python / Google Colab Pipeline",
-      "faster-whisper + Silero VAD",
-      "Automated FFmpeg Trimming",
+      "Full-Stack Web Applications",
+      "2× First-Prize Hackathon Demos",
+      "End-to-End Product Thinking",
     ],
-    tags: ["Python", "faster-whisper", "FFmpeg"],
-  },
-  {
-    slug: "public-speeches-20-plus",
-    category: "Scripting",
-    year: "Ongoing",
-    metric: "20+ public speeches",
-    title: "20+ Public Speeches",
-    summary:
-      "Live stage speaking that directly shapes how I pace short-form hooks and prevent audience drop-off.",
-    challenge:
-      "Holding a live room demands immediate clarity, rhythmic pauses, and zero fluff — the exact same skills required to stop someone from scrolling.",
-    approach:
-      "Delivered 20+ live speeches focusing on crisp openings, spoken cadence, and reading audience energy to tighten weak transitions in real time.",
-    outcome:
-      "Built direct on-stage and on-camera fluency that shapes how every short-form hook and spoken script is paced.",
-    deliverables: [
-      "20+ Live Stage Talks",
-      "Spoken Cadence & Delivery",
-      "Hook Pacing Frameworks",
-    ],
-    tags: ["Public Speaking", "Pacing", "Storytelling"],
+    tags: ["Full-Stack", "Web Development", "Hackathons"],
   },
 ];
 
@@ -107,7 +86,7 @@ export const SHOWCASE_SLOTS: ShowcaseSlot[] = [
     id: "slot-analytics",
     title: "Analytics Screenshot / Result Slot",
     subtitle:
-      "Drop Instagram Insights, YouTube Studio retention graphs, or sales proof screenshots into public/proof/.",
+      "Drop Instagram Insights, YouTube retention graphs, or sales proof screenshots into public/proof/.",
     kind: "analytics",
   },
 ];

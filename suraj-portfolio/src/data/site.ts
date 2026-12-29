@@ -7,10 +7,9 @@ export const SITE_CONFIG = {
   headline: "Creative strategy backed by proof, not theory.",
   tagline:
     "People see social media as time-pass. I study why content holds attention and turns into measurable growth.",
-  availabilityText: "Available for Creative Strategy, Growth & Studio Collaborations",
+  availabilityText: "Available for Creative Strategy & Content Growth Roles",
   location: "Punjab, India",
   workScope: "Remote Worldwide & India",
-  studioName: "Upplast",
   email: "surajthapa7787@gmail.com",
   introVideoUrl: "https://lnkd.in/p/eV8xwx79",
 } as const;
@@ -73,11 +72,11 @@ export const VERIFIED_METRICS: MetricItem[] = [
     detail: "100K+ organic impressions in 2 weeks for a local retail B2C launch.",
   },
   {
-    id: "speeches",
-    value: 20,
-    suffix: "+",
-    label: "Public Speeches",
-    detail: "Zero camera shyness; fluent English & Hindi stage and video delivery.",
+    id: "hackathons",
+    value: 2,
+    suffix: "×",
+    label: "College Hackathon Wins",
+    detail: "1st Prize",
   },
 ];
 
@@ -109,16 +108,16 @@ export const STRATEGY_PILLARS: StrategyPillar[] = [
     proofTag: "45K+ YouTube subs · Retail 0 → sales in 3 weeks",
   },
   {
-    id: "systems",
+    id: "builder-edge",
     num: "03",
-    title: "Repeatable Systems & AI",
+    title: "Builder Edge",
     summary:
-      "Combining a Computer Science background with creative strategy means cleaner tracking, faster editing pipelines, and zero guesswork across weekly iterations.",
+      "Coming from full-stack web development and two college hackathon wins, I don't just pitch ideas — I understand how websites, products, and distribution actually fit together.",
     points: [
-      "Standardized a lean 2-file operating system (Brand Brief + Strategy & Performance Tracker) across 9–10 D2C & founder brands.",
-      "Built a Python/Colab workflow (faster-whisper + FFmpeg) to auto-strip silences and retakes from raw shoots.",
-      "Use AI for rough research and angle expansion, then layer original human storytelling on top.",
+      "Built full-stack websites end to end, from frontend interfaces to working backend logic.",
+      "Won first prize in two college hackathons by shipping clear, working products under tight deadlines.",
+      "Pair technical product instincts with short-form strategy so content and conversion align naturally.",
     ],
-    proofTag: "CS + Marketing hybrid · 9–10 brands supported",
+    proofTag: "Full-stack roots · 2× hackathon wins",
   },
 ];

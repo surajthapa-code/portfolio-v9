@@ -100,7 +100,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
         <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#666666]">
           Add <code className="border border-[#E5E5E5] px-1.5 py-0.5 rounded">mediaUrl</code> to{" "}
           <code className="border border-[#E5E5E5] px-1.5 py-0.5 rounded">{project.slug}</code> in{" "}
-          <code className="border border-[#E5E5E5] px-1.5 py-0.5 rounded">src/data/projects.ts</code> to drop in reels or screenshots here.
+          <code className="border border-[#E5E5E5] px-1.5 py-0.5 rounded">src/data/projects.ts</code> to drop in GitHub links, project screenshots, or reels here.
         </p>
       </div>
 

@@ -15,10 +15,10 @@ const PROOF_ROWS = [
       "45K+ YouTube subscribers and 1.5M+ organic Instagram views across tested formats.",
   },
   {
-    slug: "ai-raw-footage-pipeline",
-    title: "03 · Auto-Clean Video Pipeline",
+    slug: "full-stack-and-hackathons",
+    title: "03 · Full-Stack Web Builds & 2× Hackathon Wins",
     description:
-      "Free-tier Python workflow (faster-whisper + FFmpeg) that cuts silences and retakes automatically.",
+      "Built full-stack websites and won first prize in two college hackathons.",
   },
 ] as const;
 
@@ -47,8 +47,8 @@ export default function FeaturedProofGrid() {
         </div>
 
         <p className="mt-16 text-sm leading-relaxed text-[#666666]">
-          Currently building UPLAST — a lean creative marketing studio focused on
-          sharp scripts and real distribution.
+          Currently focused on short-form content strategy, organic growth, and
+          working with teams that care about real attention over vanity posts.
         </p>
       </div>
     </section>

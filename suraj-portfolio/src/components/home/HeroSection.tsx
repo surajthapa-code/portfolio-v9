@@ -14,7 +14,7 @@ export default function HeroSection() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="text-xs font-medium uppercase tracking-[0.16em] text-[#666666]"
         >
-          Strategy · Short-Form · Systems
+          Strategy · Short-Form · Full-Stack
         </motion.p>
 
         <motion.h1
@@ -33,8 +33,10 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="mt-7 max-w-2xl text-base leading-relaxed text-[#666666] sm:text-lg"
         >
-          I&apos;m Suraj — I script short-form content, test what keeps people
-          watching, and build simple AI workflows so execution stays fast.
+          I&apos;m Suraj — a content strategist and short-form marketer with a
+          full-stack background. Having worked on Instagram profiles for 5–6
+          brands, I script for retention, understand human attention, and build
+          content strategies that actually hold people.
         </motion.p>
 
         <motion.div

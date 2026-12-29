@@ -35,10 +35,10 @@ export default function WorkArchiveClient() {
                 <motion.span
                   layoutId="workFilterPill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-full bg-[#0A0A0A]"
+                  className="absolute inset-0 z-0 rounded-full bg-[#0A0A0A]"
                 />
               ) : null}
-              {category}
+              <span className="relative z-10">{category}</span>
             </button>
           );
         })}

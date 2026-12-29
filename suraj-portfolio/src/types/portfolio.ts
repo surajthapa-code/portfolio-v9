@@ -1,4 +1,4 @@
-export type ProjectCategory = "Growth" | "Scripting" | "Systems";
+export type ProjectCategory = "Growth" | "Scripting" | "Engineering";
 
 export interface NavItem {
   label: string;

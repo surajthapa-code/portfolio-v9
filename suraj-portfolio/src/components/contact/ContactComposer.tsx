@@ -60,9 +60,9 @@ export default function ContactComposer() {
           Keep it short.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#666666] sm:text-[17px]">
-          If you&apos;re building a brand and want sharp short-form strategy,
-          scripting, or a fresh angle — send a quick note. No formal templates
-          needed.
+          Hiring for a content, strategy, or growth role — or just curious about
+          what I&apos;m working on? Drop a quick note or watch my 60-second
+          intro below. No formal templates needed.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">

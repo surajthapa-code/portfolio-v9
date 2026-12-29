@@ -19,9 +19,9 @@ const HOW_I_WORK = [
       "Small real results beat big hypothetical frameworks.",
   },
   {
-    title: "Speed through systems",
+    title: "Builder mindset",
     description:
-      "Use AI for rough lifting; keep the creative angle human.",
+      "Full-stack roots mean I figure things out and ship instead of over-theorizing.",
   },
 ] as const;
 
@@ -41,15 +41,18 @@ export default function AboutPage() {
             they buy.
           </p>
           <p>
-            Today I&apos;m a 2nd-year BCA student in Punjab, India. Tech helps
-            me move faster, but I&apos;m not here to sell coding. My work sits
-            at the intersection of marketing, creative strategy, and human
-            psychology.
+            Today I&apos;m a 2nd-year BCA student in Punjab, India. I grew a lot
+            through coding — building full-stack websites and winning two
+            college hackathons — and now my main focus sits at the intersection
+            of marketing, creative strategy, and human psychology.
           </p>
           <p>
-            I keep things lean: clear logic, short scripts, honest numbers, and
-            small systems that save time. Right now I&apos;m building UPLAST and
-            documenting the process in public.
+            Working across Instagram profiles for 5–6 brands taught me how
+            scripting, human attention, psychology, content selection, and
+            strategy work in the real world — not just in theory. I work best in
+            lean teams where proof matters more than slides, shipping fast
+            without waiting around. Right now I&apos;m focused on content
+            strategy, organic growth, and contributing to sharp marketing teams.
           </p>
         </div>
       </div>

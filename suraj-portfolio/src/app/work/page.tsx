@@ -17,8 +17,8 @@ export default function WorkPage() {
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#666666]">
           A small, honest index of things I&apos;ve shipped, tested, and
-          measured. I&apos;d rather show four real outcomes than twenty inflated
-          slides.
+          measured. I&apos;d rather show a few real outcomes than twenty
+          inflated slides.
         </p>
       </div>
 
