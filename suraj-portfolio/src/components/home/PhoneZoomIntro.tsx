@@ -105,11 +105,15 @@ export default function PhoneZoomIntro() {
         gsap.set(stageBg, { opacity: 1 });
         gsap.set(blackFlash, { opacity: 0 });
         gsap.set(stage, {
-          pointerEvents: "auto",
-          zIndex: 20,
+          pointerEvents: "none",
+          zIndex: 10,
           visibility: "visible",
         });
-        gsap.set(skipBtn, { opacity: 1, pointerEvents: "auto" });
+        gsap.set(skipBtn, {
+          opacity: 1,
+          pointerEvents: "auto",
+          visibility: "visible",
+        });
 
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -126,17 +130,16 @@ export default function PhoneZoomIntro() {
             },
             onUpdate: (self) => {
               scrollEndRef.current = self.end;
-              const pastReveal = self.progress >= 0.68;
-              const fullyDone = self.progress >= 0.96;
+              const introDone = self.progress >= 0.92;
+              const skipHidden = self.progress >= 0.16;
 
-              // Release pointer events as soon as the black flash begins clearing
-              // so ProfileHeader and ProfileTabsGrid tabs are always 100% clickable
-              stage.style.pointerEvents = pastReveal ? "none" : "auto";
-              stage.style.zIndex = fullyDone ? "0" : "20";
-              stage.style.visibility =
-                self.progress >= 0.99 ? "hidden" : "visible";
-              skipBtn.style.pointerEvents =
-                self.progress >= 0.16 ? "none" : "auto";
+              // Stage is ALWAYS pointer-events-none; hide completely once revealed
+              stage.style.pointerEvents = "none";
+              stage.style.zIndex = introDone ? "0" : "10";
+              stage.style.visibility = introDone ? "hidden" : "visible";
+
+              skipBtn.style.pointerEvents = skipHidden ? "none" : "auto";
+              skipBtn.style.visibility = skipHidden ? "hidden" : "visible";
             },
           },
         });
@@ -231,9 +234,15 @@ export default function PhoneZoomIntro() {
 
   const handleSkip = () => {
     const stage = stageRef.current;
+    const skipBtn = skipRef.current;
     if (stage) {
       stage.style.pointerEvents = "none";
       stage.style.zIndex = "0";
+      stage.style.visibility = "hidden";
+    }
+    if (skipBtn) {
+      skipBtn.style.pointerEvents = "none";
+      skipBtn.style.visibility = "hidden";
     }
     if (scrollEndRef.current !== null && scrollEndRef.current > 0) {
       window.scrollTo({
@@ -252,7 +261,7 @@ export default function PhoneZoomIntro() {
     <section
       ref={stageRef}
       aria-label="Portfolio Introduction"
-      className="relative z-20 flex h-[100dvh] w-full items-center justify-center overflow-hidden"
+      className="pointer-events-none relative z-10 flex h-[100dvh] w-full items-center justify-center overflow-hidden"
     >
       {/* Dedicated stage backdrop hidden behind the peak black flash */}
       <div
@@ -262,7 +271,7 @@ export default function PhoneZoomIntro() {
       />
 
       {/* Shared proportional 16:9 stage on desktop; centered phone stage on mobile */}
-      <div className="relative z-10 flex w-full max-w-[1100px] items-center justify-center md:aspect-[16/9]">
+      <div className="pointer-events-none relative z-10 flex w-full max-w-[1100px] items-center justify-center md:aspect-[16/9]">
         {/* Single solid unbreakable monochrome character (desktop only) */}
         <div
           ref={characterRef}
@@ -412,13 +421,13 @@ export default function PhoneZoomIntro() {
         className="pointer-events-none absolute inset-0 z-30 bg-[#0A0A0A] opacity-0"
       />
 
-      {/* Skip button for fast visitors */}
+      {/* Skip button for fast visitors (only interactive element inside PhoneZoomIntro) */}
       <button
         ref={skipRef}
         type="button"
         onClick={handleSkip}
         aria-label="Skip intro and jump to profile"
-        className="absolute bottom-20 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black md:bottom-7"
+        className="pointer-events-auto absolute bottom-20 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black md:bottom-7"
       >
         <span>Skip</span>
         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />

@@ -8,7 +8,7 @@ export default function HomePage() {
       <PhoneZoomIntro />
       <div
         id="profile-section"
-        className="relative z-10 -mt-[100dvh] bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
+        className="relative z-20 -mt-[100dvh] bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
       >
         <ProfileHeader />
         <ProfileTabsGrid />
