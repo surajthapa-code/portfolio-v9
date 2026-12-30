@@ -1,0 +1,422 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import {
+  ArrowUpRight,
+  Bookmark,
+  Clapperboard,
+  Grid3X3,
+  Pin,
+  Play,
+  X,
+} from "lucide-react";
+import { PROJECTS } from "@/data/projects";
+import { REELS_SLOTS } from "@/data/reels";
+import type { ProjectCaseStudy } from "@/types/portfolio";
+
+type ProfileTab = "saved" | "posts" | "reels";
+
+interface PinnedPostDisplay {
+  slug: string;
+  title: string;
+  stat: string;
+  subtitle: string;
+  label: string;
+}
+
+const PINNED_POSTS: PinnedPostDisplay[] = [
+  {
+    slug: "local-retail-zero-to-sales",
+    label: "01 · Growth",
+    stat: "0 → 600+",
+    title: "Retail B2C Launch",
+    subtitle: "0 → 600+ followers & real sales in 3 weeks",
+  },
+  {
+    slug: "youtube-45k-growth",
+    label: "02 · Reach",
+    stat: "45K+ / 1.5M+",
+    title: "YouTube & Instagram Organic Reach",
+    subtitle: "45K+ YouTube subscribers · 1.5M+ IG views",
+  },
+  {
+    slug: "full-stack-and-hackathons",
+    label: "03 · Builder",
+    stat: "2× 1st Prize",
+    title: "Full-Stack Web & 2× Hackathon Wins",
+    subtitle:
+      "Built full-stack websites & won 1st prize in 2 college hackathons",
+  },
+];
+
+const SAVED_SLOTS = [
+  {
+    id: "saved-01",
+    title: "Reference Slot 01",
+    note: "Reserved for saved hook studies and visual references.",
+  },
+  {
+    id: "saved-02",
+    title: "Reference Slot 02",
+    note: "Reserved for standout pacing and retention teardowns.",
+  },
+  {
+    id: "saved-03",
+    title: "Reference Slot 03",
+    note: "Reserved for high-converting creator script examples.",
+  },
+] as const;
+
+const TABS: {
+  id: ProfileTab;
+  label: string;
+  Icon: typeof Grid3X3;
+}[] = [
+  { id: "posts", label: "Posts", Icon: Grid3X3 },
+  { id: "reels", label: "Reels", Icon: Clapperboard },
+  { id: "saved", label: "Saved", Icon: Bookmark },
+];
+
+export default function ProfileTabsGrid() {
+  const [activeTab, setActiveTab] = useState<ProfileTab>("posts");
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+
+  const selectedPost = selectedSlug
+    ? PINNED_POSTS.find((p) => p.slug === selectedSlug) ?? null
+    : null;
+  const selectedProject: ProjectCaseStudy | undefined = selectedSlug
+    ? PROJECTS.find((p) => p.slug === selectedSlug)
+    : undefined;
+
+  useEffect(() => {
+    if (!selectedSlug) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedSlug(null);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedSlug]);
+
+  return (
+    <section
+      aria-label="Portfolio Feed"
+      className="mx-auto w-full max-w-4xl px-6 pb-20"
+    >
+      {/* Tab bar */}
+      <div
+        role="tablist"
+        aria-label="Profile sections"
+        className="flex items-center justify-center gap-10 border-b border-[#E5E5E5] sm:gap-14"
+      >
+        {TABS.map(({ id, label, Icon }) => {
+          const isActive = activeTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-controls={`panel-${id}`}
+              id={`tab-${id}`}
+              onClick={() => setActiveTab(id)}
+              className={`-mb-px inline-flex items-center gap-2 border-b-2 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 ${
+                isActive
+                  ? "border-[#0A0A0A] text-[#0A0A0A]"
+                  : "border-transparent text-[#666666] hover:text-[#0A0A0A]"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" strokeWidth={isActive ? 2 : 1.75} />
+              <span>{label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Posts panel (default) */}
+      {activeTab === "posts" && (
+        <div
+          role="tabpanel"
+          id="panel-posts"
+          aria-labelledby="tab-posts"
+          className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3"
+        >
+          {PINNED_POSTS.map((post) => (
+            <button
+              key={post.slug}
+              type="button"
+              onClick={() => setSelectedSlug(post.slug)}
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] text-left transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+            >
+              {/* Subtle image-ready area */}
+              <div className="relative flex aspect-[4/3] w-full flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-4 transition-colors duration-150 group-hover:bg-[#EFEFEF]">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                    {post.label}
+                  </span>
+                  <span
+                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A]"
+                    aria-label="Pinned post"
+                  >
+                    <Pin className="h-3 w-3 rotate-45" strokeWidth={1.75} />
+                  </span>
+                </div>
+
+                <div className="mt-auto">
+                  <p className="tabular-nums text-2xl font-semibold tracking-tight text-[#0A0A0A]">
+                    {post.stat}
+                  </p>
+                  <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                    Proof image slot
+                  </p>
+                </div>
+              </div>
+
+              {/* Card caption */}
+              <div className="flex flex-1 flex-col justify-between p-4">
+                <div>
+                  <h2 className="text-[15px] font-semibold tracking-tight text-[#0A0A0A]">
+                    {post.title}
+                  </h2>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#666666]">
+                    {post.subtitle}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between text-[11px] font-medium text-[#0A0A0A]">
+                  <span>View breakdown</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-[#666666] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0A0A0A]"
+                    strokeWidth={1.75}
+                  />
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Reels panel */}
+      {activeTab === "reels" && (
+        <div
+          role="tabpanel"
+          id="panel-reels"
+          aria-labelledby="tab-reels"
+          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3"
+        >
+          {REELS_SLOTS.map((reel) => {
+            const hasVideo = Boolean(reel.videoUrl.trim());
+
+            if (!hasVideo) {
+              return (
+                <div
+                  key={reel.id}
+                  className="flex aspect-[9/16] flex-col items-center justify-between rounded-xl border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-5 text-center"
+                >
+                  <div className="flex w-full items-center justify-between">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                      9:16
+                    </span>
+                    <Clapperboard
+                      className="h-3.5 w-3.5 text-[#666666]"
+                      strokeWidth={1.75}
+                    />
+                  </div>
+
+                  <div className="flex flex-col items-center gap-2 px-2">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A]">
+                      <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={1.5} />
+                    </div>
+                    <p className="mt-2 text-xs font-medium text-[#0A0A0A]">
+                      {reel.title}
+                    </p>
+                    <p className="text-[11px] leading-relaxed text-[#666666]">
+                      Reel slot — add link in src/data/reels.ts
+                    </p>
+                  </div>
+
+                  <p className="text-[11px] leading-snug text-[#666666]">
+                    {reel.caption}
+                  </p>
+                </div>
+              );
+            }
+
+            return (
+              <a
+                key={reel.id}
+                href={reel.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex aspect-[9/16] flex-col justify-between rounded-xl border border-[#E5E5E5] bg-[#0A0A0A] p-5 text-[#FFFFFF] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A3A3A3]">
+                    Reel
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-[#A3A3A3] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FFFFFF]"
+                    strokeWidth={1.75}
+                  />
+                </div>
+
+                <div className="flex flex-col items-center gap-3 text-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF] text-[#0A0A0A] transition-transform duration-150 group-hover:scale-105">
+                    <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-semibold tracking-tight text-[#FFFFFF]">
+                    {reel.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#A3A3A3]">
+                    {reel.caption}
+                  </p>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Saved panel */}
+      {activeTab === "saved" && (
+        <div
+          role="tabpanel"
+          id="panel-saved"
+          aria-labelledby="tab-saved"
+          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3"
+        >
+          {SAVED_SLOTS.map((slot) => (
+            <div
+              key={slot.id}
+              className="flex aspect-[4/3] flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-6 text-center"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A]">
+                <Bookmark className="h-4 w-4" strokeWidth={1.5} />
+              </span>
+              <p className="text-xs font-semibold tracking-tight text-[#0A0A0A]">
+                {slot.title}
+              </p>
+              <p className="max-w-[200px] text-[11px] leading-relaxed text-[#666666]">
+                {slot.note}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Post detail modal overlay */}
+      {selectedPost && selectedProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="post-modal-title"
+          onClick={() => setSelectedSlug(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0A0A]/70 p-4 sm:p-6"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative grid max-h-[90vh] w-full max-w-3xl grid-cols-1 overflow-y-auto rounded-2xl border border-[#0A0A0A] bg-[#FFFFFF] md:grid-cols-2"
+          >
+            {/* Close button */}
+            <button
+              type="button"
+              onClick={() => setSelectedSlug(null)}
+              aria-label="Close modal"
+              className="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
+            >
+              <X className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+
+            {/* Left visual/proof slot */}
+            <div className="flex flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-7 md:border-b-0 md:border-r">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#666666]">
+                  {selectedProject.category} · {selectedProject.year}
+                </span>
+                <Pin className="h-3.5 w-3.5 rotate-45 text-[#0A0A0A]" strokeWidth={1.75} />
+              </div>
+
+              <div className="my-10 md:my-0">
+                <p className="tabular-nums text-3xl font-semibold tracking-tight text-[#0A0A0A] sm:text-4xl">
+                  {selectedPost.stat}
+                </p>
+                <p className="mt-2 text-sm text-[#666666]">
+                  {selectedPost.subtitle}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-dashed border-[#D4D4D4] bg-[#FFFFFF] px-3.5 py-2.5 text-[11px] font-medium text-[#666666]">
+                Visual proof slot — drop screenshot or reel frame here
+              </div>
+            </div>
+
+            {/* Right breakdown */}
+            <div className="flex flex-col justify-between p-7">
+              <div className="space-y-4">
+                <h2
+                  id="post-modal-title"
+                  className="pr-8 text-xl font-semibold tracking-tight text-[#0A0A0A]"
+                >
+                  {selectedProject.title}
+                </h2>
+
+                <div className="space-y-3 text-xs leading-relaxed">
+                  <div>
+                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A]">
+                      Challenge
+                    </p>
+                    <p className="mt-1 text-[#666666]">
+                      {selectedProject.challenge}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A]">
+                      Approach
+                    </p>
+                    <p className="mt-1 text-[#666666]">
+                      {selectedProject.approach}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A]">
+                      Outcome
+                    </p>
+                    <p className="mt-1 text-[#666666]">
+                      {selectedProject.outcome}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex items-center gap-3 pt-4 border-t border-[#E5E5E5]">
+                <Link
+                  href={`/work/${selectedProject.slug}`}
+                  onClick={() => setSelectedSlug(null)}
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] px-4 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#222222] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+                >
+                  <span>Open full case study</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

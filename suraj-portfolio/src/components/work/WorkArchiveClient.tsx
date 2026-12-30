@@ -27,7 +27,7 @@ export default function WorkArchiveClient() {
               onClick={() => setActiveCategory(category)}
               className={`relative rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
                 active
-                  ? "border-[#0A0A0A] text-[#FFFFFF]"
+                  ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#FFFFFF]"
                   : "border-[#E5E5E5] bg-[#FFFFFF] text-[#666666] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
               }`}
             >

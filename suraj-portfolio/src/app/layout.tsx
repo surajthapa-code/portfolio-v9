@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import MorphingNavbar from "@/components/layout/MorphingNavbar";
+import LeftRailNav from "@/components/layout/LeftRailNav";
 import Footer from "@/components/layout/Footer";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import { SITE_CONFIG } from "@/data/site";
 
 const inter = Inter({
@@ -27,8 +28,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="font-sans bg-white text-black selection:bg-black selection:text-white min-h-screen flex flex-col">
-        <MorphingNavbar />
-        <main className="flex-1 w-full">{children}</main>
+        <LeftRailNav />
+        <main className="flex-1 w-full md:pl-[72px] pb-16 md:pb-0">
+          <SmoothScroll>{children}</SmoothScroll>
+        </main>
         <Footer />
       </body>
     </html>
