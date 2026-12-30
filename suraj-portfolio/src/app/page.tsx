@@ -4,11 +4,11 @@ import ProfileTabsGrid from "@/components/home/ProfileTabsGrid";
 
 export default function HomePage() {
   return (
-    <div className="bg-[#FFFFFF] text-[#0A0A0A]">
+    <div className="bg-[#FFFFFF] text-[#0A0A0A] transition-colors duration-200 dark:bg-black dark:text-[#FAFAFA]">
       <PhoneZoomIntro />
       <div
         id="profile-section"
-        className="relative z-10 -mt-[100dvh] bg-[#FFFFFF]"
+        className="relative z-10 -mt-[100dvh] bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
       >
         <ProfileHeader />
         <ProfileTabsGrid />

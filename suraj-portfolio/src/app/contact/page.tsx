@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <PageTransition className="bg-[#FFFFFF] px-6 pt-36 pb-20 sm:pt-44">
+    <PageTransition className="bg-[#FFFFFF] px-6 pt-36 pb-20 transition-colors duration-200 dark:bg-black sm:pt-44">
       <ContactComposer />
     </PageTransition>
   );

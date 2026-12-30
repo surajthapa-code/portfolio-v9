@@ -117,7 +117,7 @@ export default function ProfileTabsGrid() {
       <div
         role="tablist"
         aria-label="Profile sections"
-        className="flex items-center justify-center gap-10 border-b border-[#E5E5E5] sm:gap-14"
+        className="flex items-center justify-center gap-10 border-b border-[#E5E5E5] dark:border-[#262626] sm:gap-14"
       >
         {TABS.map(({ id, label, Icon }) => {
           const isActive = activeTab === id;
@@ -130,10 +130,10 @@ export default function ProfileTabsGrid() {
               aria-controls={`panel-${id}`}
               id={`tab-${id}`}
               onClick={() => setActiveTab(id)}
-              className={`-mb-px inline-flex items-center gap-2 border-b-2 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 ${
+              className={`-mb-px inline-flex items-center gap-2 border-b-2 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black ${
                 isActive
-                  ? "border-[#0A0A0A] text-[#0A0A0A]"
-                  : "border-transparent text-[#666666] hover:text-[#0A0A0A]"
+                  ? "border-[#0A0A0A] text-[#0A0A0A] dark:border-[#FAFAFA] dark:text-[#FAFAFA]"
+                  : "border-transparent text-[#666666] hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:text-[#FAFAFA]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" strokeWidth={isActive ? 2 : 1.75} />
@@ -156,16 +156,16 @@ export default function ProfileTabsGrid() {
               key={post.slug}
               type="button"
               onClick={() => setSelectedSlug(post.slug)}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] text-left transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] text-left transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
             >
               {/* Subtle image-ready area */}
-              <div className="relative flex aspect-[4/3] w-full flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-4 transition-colors duration-150 group-hover:bg-[#EFEFEF]">
+              <div className="relative flex aspect-[4/3] w-full flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-4 transition-colors duration-150 group-hover:bg-[#EFEFEF] dark:border-[#262626] dark:bg-[#0A0A0A] dark:group-hover:bg-[#1A1A1A]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#A8A8A8]">
                     {post.label}
                   </span>
                   <span
-                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A]"
+                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA]"
                     aria-label="Pinned post"
                   >
                     <Pin className="h-3 w-3 rotate-45" strokeWidth={1.75} />
@@ -173,10 +173,10 @@ export default function ProfileTabsGrid() {
                 </div>
 
                 <div className="mt-auto">
-                  <p className="tabular-nums text-2xl font-semibold tracking-tight text-[#0A0A0A]">
+                  <p className="tabular-nums text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
                     {post.stat}
                   </p>
-                  <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                  <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#A8A8A8]">
                     Proof image slot
                   </p>
                 </div>
@@ -185,18 +185,18 @@ export default function ProfileTabsGrid() {
               {/* Card caption */}
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <h2 className="text-[15px] font-semibold tracking-tight text-[#0A0A0A]">
+                  <h2 className="text-[15px] font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
                     {post.title}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#666666]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
                     {post.subtitle}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between text-[11px] font-medium text-[#0A0A0A]">
+                <div className="mt-4 flex items-center justify-between text-[11px] font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
                   <span>View breakdown</span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 text-[#666666] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0A0A0A]"
+                    className="h-3.5 w-3.5 text-[#666666] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:group-hover:text-[#FAFAFA]"
                     strokeWidth={1.75}
                   />
                 </div>
@@ -221,31 +221,31 @@ export default function ProfileTabsGrid() {
               return (
                 <div
                   key={reel.id}
-                  className="flex aspect-[9/16] flex-col items-center justify-between rounded-xl border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-5 text-center"
+                  className="flex aspect-[9/16] flex-col items-center justify-between rounded-xl border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-5 text-center dark:border-[#262626] dark:bg-[#121212]"
                 >
                   <div className="flex w-full items-center justify-between">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666]">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#A8A8A8]">
                       9:16
                     </span>
                     <Clapperboard
-                      className="h-3.5 w-3.5 text-[#666666]"
+                      className="h-3.5 w-3.5 text-[#666666] dark:text-[#A8A8A8]"
                       strokeWidth={1.75}
                     />
                   </div>
 
                   <div className="flex flex-col items-center gap-2 px-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] dark:border-[#262626] dark:bg-black dark:text-[#FAFAFA]">
                       <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={1.5} />
                     </div>
-                    <p className="mt-2 text-xs font-medium text-[#0A0A0A]">
+                    <p className="mt-2 text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
                       {reel.title}
                     </p>
-                    <p className="text-[11px] leading-relaxed text-[#666666]">
+                    <p className="text-[11px] leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
                       Reel slot — add link in src/data/reels.ts
                     </p>
                   </div>
 
-                  <p className="text-[11px] leading-snug text-[#666666]">
+                  <p className="text-[11px] leading-snug text-[#666666] dark:text-[#A8A8A8]">
                     {reel.caption}
                   </p>
                 </div>
@@ -258,7 +258,7 @@ export default function ProfileTabsGrid() {
                 href={reel.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex aspect-[9/16] flex-col justify-between rounded-xl border border-[#E5E5E5] bg-[#0A0A0A] p-5 text-[#FFFFFF] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+                className="group flex aspect-[9/16] flex-col justify-between rounded-xl border border-[#E5E5E5] bg-[#0A0A0A] p-5 text-[#FFFFFF] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A3A3A3]">
@@ -277,10 +277,10 @@ export default function ProfileTabsGrid() {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-semibold tracking-tight text-[#FFFFFF]">
+                  <h3 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
                     {reel.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A3A3A3]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#A8A8A8]">
                     {reel.caption}
                   </p>
                 </div>
@@ -301,15 +301,15 @@ export default function ProfileTabsGrid() {
           {SAVED_SLOTS.map((slot) => (
             <div
               key={slot.id}
-              className="flex aspect-[4/3] flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-6 text-center"
+              className="flex aspect-[4/3] flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-6 text-center dark:border-[#262626] dark:bg-[#121212]"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] dark:border-[#262626] dark:bg-black dark:text-[#FAFAFA]">
                 <Bookmark className="h-4 w-4" strokeWidth={1.5} />
               </span>
-              <p className="text-xs font-semibold tracking-tight text-[#0A0A0A]">
+              <p className="text-xs font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
                 {slot.title}
               </p>
-              <p className="max-w-[200px] text-[11px] leading-relaxed text-[#666666]">
+              <p className="max-w-[200px] text-[11px] leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
                 {slot.note}
               </p>
             </div>
@@ -324,41 +324,41 @@ export default function ProfileTabsGrid() {
           aria-modal="true"
           aria-labelledby="post-modal-title"
           onClick={() => setSelectedSlug(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0A0A]/70 p-4 sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0A0A]/70 p-4 dark:bg-black/80 sm:p-6"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative grid max-h-[90vh] w-full max-w-3xl grid-cols-1 overflow-y-auto rounded-2xl border border-[#0A0A0A] bg-[#FFFFFF] md:grid-cols-2"
+            className="relative grid max-h-[90vh] w-full max-w-3xl grid-cols-1 overflow-y-auto rounded-2xl border border-[#0A0A0A] bg-[#FFFFFF] dark:border-[#262626] dark:bg-[#121212] md:grid-cols-2"
           >
             {/* Close button */}
             <button
               type="button"
               onClick={() => setSelectedSlug(null)}
               aria-label="Close modal"
-              className="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
+              className="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] dark:border-[#262626] dark:bg-black dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA]"
             >
               <X className="h-4 w-4" strokeWidth={1.75} />
             </button>
 
             {/* Left visual/proof slot */}
-            <div className="flex flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-7 md:border-b-0 md:border-r">
+            <div className="flex flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-7 dark:border-[#262626] dark:bg-[#0A0A0A] md:border-b-0 md:border-r">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#666666]">
+                <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#666666] dark:text-[#A8A8A8]">
                   {selectedProject.category} · {selectedProject.year}
                 </span>
-                <Pin className="h-3.5 w-3.5 rotate-45 text-[#0A0A0A]" strokeWidth={1.75} />
+                <Pin className="h-3.5 w-3.5 rotate-45 text-[#0A0A0A] dark:text-[#FAFAFA]" strokeWidth={1.75} />
               </div>
 
               <div className="my-10 md:my-0">
-                <p className="tabular-nums text-3xl font-semibold tracking-tight text-[#0A0A0A] sm:text-4xl">
+                <p className="tabular-nums text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-4xl">
                   {selectedPost.stat}
                 </p>
-                <p className="mt-2 text-sm text-[#666666]">
+                <p className="mt-2 text-sm text-[#666666] dark:text-[#A8A8A8]">
                   {selectedPost.subtitle}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-dashed border-[#D4D4D4] bg-[#FFFFFF] px-3.5 py-2.5 text-[11px] font-medium text-[#666666]">
+              <div className="rounded-lg border border-dashed border-[#D4D4D4] bg-[#FFFFFF] px-3.5 py-2.5 text-[11px] font-medium text-[#666666] dark:border-[#262626] dark:bg-[#121212] dark:text-[#A8A8A8]">
                 Visual proof slot — drop screenshot or reel frame here
               </div>
             </div>
@@ -368,46 +368,46 @@ export default function ProfileTabsGrid() {
               <div className="space-y-4">
                 <h2
                   id="post-modal-title"
-                  className="pr-8 text-xl font-semibold tracking-tight text-[#0A0A0A]"
+                  className="pr-8 text-xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]"
                 >
                   {selectedProject.title}
                 </h2>
 
                 <div className="space-y-3 text-xs leading-relaxed">
                   <div>
-                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A]">
+                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
                       Challenge
                     </p>
-                    <p className="mt-1 text-[#666666]">
+                    <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
                       {selectedProject.challenge}
                     </p>
                   </div>
 
                   <div>
-                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A]">
+                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
                       Approach
                     </p>
-                    <p className="mt-1 text-[#666666]">
+                    <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
                       {selectedProject.approach}
                     </p>
                   </div>
 
                   <div>
-                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A]">
+                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
                       Outcome
                     </p>
-                    <p className="mt-1 text-[#666666]">
+                    <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
                       {selectedProject.outcome}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center gap-3 pt-4 border-t border-[#E5E5E5]">
+              <div className="mt-6 flex items-center gap-3 border-t border-[#E5E5E5] pt-4 dark:border-[#262626]">
                 <Link
                   href={`/work/${selectedProject.slug}`}
                   onClick={() => setSelectedSlug(null)}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] px-4 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#222222] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] px-4 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#222222] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-[#121212]"
                 >
                   <span>Open full case study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />

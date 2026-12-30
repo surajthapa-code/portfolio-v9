@@ -60,14 +60,14 @@ export default function ProfileHeader() {
   return (
     <section
       aria-label="Profile Header"
-      className="mx-auto w-full max-w-4xl border-b border-[#E5E5E5] px-6 pb-10 pt-10 sm:pt-14"
+      className="mx-auto w-full max-w-4xl border-b border-[#E5E5E5] px-6 pb-10 pt-10 transition-colors duration-200 dark:border-[#262626] sm:pt-14"
     >
       {/* Top profile row */}
       <div className="flex flex-col gap-7 sm:flex-row sm:items-start sm:gap-12">
         {/* Monochrome circular avatar */}
         <div className="shrink-0">
-          <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[#E5E5E5] p-1 sm:h-32 sm:w-32">
-            <div className="flex h-full w-full items-center justify-center rounded-full border border-[#0A0A0A] bg-[#FFFFFF]">
+          <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[#E5E5E5] p-1 dark:border-[#262626] sm:h-32 sm:w-32">
+            <div className="flex h-full w-full items-center justify-center rounded-full border border-[#0A0A0A] bg-[#FFFFFF] dark:border-[#FAFAFA] dark:bg-[#121212]">
               <BotFace className="origin-center scale-[1.8] sm:scale-[2.2]" />
             </div>
           </div>
@@ -76,10 +76,10 @@ export default function ProfileHeader() {
         {/* Identity, stats, bio, actions */}
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight text-[#0A0A0A] sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-3xl">
               Suraj
             </h1>
-            <span className="text-sm font-medium text-[#666666]">
+            <span className="text-sm font-medium text-[#666666] dark:text-[#A8A8A8]">
               @socialsuraj_me
             </span>
           </div>
@@ -88,21 +88,23 @@ export default function ProfileHeader() {
           <dl className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 sm:gap-x-9">
             {PROFILE_STATS.map((stat) => (
               <div key={stat.label} className="flex items-baseline gap-1.5">
-                <dt className="tabular-nums text-[15px] font-semibold tracking-tight text-[#0A0A0A]">
+                <dt className="tabular-nums text-[15px] font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
                   {stat.value}
                 </dt>
-                <dd className="text-sm text-[#666666]">{stat.label}</dd>
+                <dd className="text-sm text-[#666666] dark:text-[#A8A8A8]">
+                  {stat.label}
+                </dd>
               </div>
             ))}
           </dl>
 
           {/* Bio */}
           <div className="mt-5 max-w-xl space-y-1 text-sm leading-relaxed">
-            <p className="font-medium text-[#0A0A0A]">
+            <p className="font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
               People treat social media as time-pass. I treat it like attention
               and psychology.
             </p>
-            <p className="text-[#666666]">
+            <p className="text-[#666666] dark:text-[#A8A8A8]">
               Content strategist &amp; short-form marketer · Full-stack roots ·
               Worked across 5–6 brand profiles
             </p>
@@ -114,7 +116,7 @@ export default function ProfileHeader() {
               type="button"
               onClick={handleCopyEmail}
               aria-live="polite"
-              className="inline-flex h-9 min-w-[116px] items-center justify-center gap-1.5 rounded-lg border border-[#0A0A0A] bg-[#0A0A0A] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#222222] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+              className="inline-flex h-9 min-w-[116px] items-center justify-center gap-1.5 rounded-lg border border-[#0A0A0A] bg-[#0A0A0A] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#222222] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
             >
               {copied ? (
                 <>
@@ -133,10 +135,10 @@ export default function ProfileHeader() {
               href={INTRO_VIDEO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
             >
               <span>60s Intro</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#666666]" strokeWidth={1.75} />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#666666] dark:text-[#A8A8A8]" strokeWidth={1.75} />
             </a>
           </div>
         </div>
@@ -153,12 +155,12 @@ export default function ProfileHeader() {
             href={href}
             className="group flex shrink-0 flex-col items-center gap-2 focus:outline-none"
           >
-            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#E5E5E5] p-1 transition-colors duration-150 group-hover:border-[#0A0A0A] group-focus-visible:ring-2 group-focus-visible:ring-[#0A0A0A] group-focus-visible:ring-offset-2 sm:h-[72px] sm:w-[72px]">
-              <span className="flex h-full w-full items-center justify-center rounded-full bg-[#F5F5F5] text-[#0A0A0A] transition-colors duration-150 group-hover:bg-[#0A0A0A] group-hover:text-[#FFFFFF]">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#E5E5E5] p-1 transition-colors duration-150 group-hover:border-[#0A0A0A] group-focus-visible:ring-2 group-focus-visible:ring-[#0A0A0A] group-focus-visible:ring-offset-2 dark:border-[#262626] dark:group-hover:border-[#FAFAFA] dark:group-focus-visible:ring-[#FAFAFA] dark:group-focus-visible:ring-offset-black sm:h-[72px] sm:w-[72px]">
+              <span className="flex h-full w-full items-center justify-center rounded-full bg-[#F5F5F5] text-[#0A0A0A] transition-colors duration-150 group-hover:bg-[#0A0A0A] group-hover:text-[#FFFFFF] dark:bg-[#121212] dark:text-[#FAFAFA] dark:group-hover:bg-[#FAFAFA] dark:group-hover:text-[#000000]">
                 <Icon className="h-5 w-5" strokeWidth={1.5} />
               </span>
             </span>
-            <span className="text-xs font-medium tracking-tight text-[#666666] transition-colors duration-150 group-hover:text-[#0A0A0A]">
+            <span className="text-xs font-medium tracking-tight text-[#666666] transition-colors duration-150 group-hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:group-hover:text-[#FAFAFA]">
               {label}
             </span>
           </Link>

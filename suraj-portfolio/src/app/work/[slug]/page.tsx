@@ -30,17 +30,17 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
   const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
 
   return (
-    <PageTransition className="mx-auto max-w-4xl bg-[#FFFFFF] px-6 pt-36 pb-20 sm:pt-44">
+    <PageTransition className="mx-auto max-w-4xl bg-[#FFFFFF] px-6 pt-36 pb-20 transition-colors duration-200 dark:bg-black sm:pt-44">
       <Link
         href="/work"
-        className="mb-10 inline-flex items-center gap-2 text-xs font-medium text-[#666666] transition-colors hover:text-[#0A0A0A]"
+        className="mb-10 inline-flex items-center gap-2 text-xs font-medium text-[#666666] transition-colors hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:text-[#FAFAFA]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Work</span>
       </Link>
 
-      <div className="border-b border-[#E5E5E5] pb-10">
-        <div className="flex flex-wrap items-center gap-3 text-xs text-[#666666]">
+      <div className="border-b border-[#E5E5E5] pb-10 dark:border-[#262626]">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[#666666] dark:text-[#A8A8A8]">
           <span className="font-medium uppercase tracking-[0.14em]">
             {project.category}
           </span>
@@ -48,70 +48,70 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
           <span className="font-mono">{project.year}</span>
         </div>
 
-        <h1 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-[#0A0A0A] sm:text-5xl">
+        <h1 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-5xl">
           {project.title}
         </h1>
 
-        <div className="mt-5 inline-block rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-xs font-medium text-[#FFFFFF]">
+        <div className="mt-5 inline-block rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-xs font-medium text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#000000]">
           {project.metric}
         </div>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#666666]">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
           {project.summary}
         </p>
       </div>
 
       {/* Problem -> What I did -> Outcome */}
-      <div className="divide-y divide-[#E5E5E5] border-b border-[#E5E5E5]">
+      <div className="divide-y divide-[#E5E5E5] border-b border-[#E5E5E5] dark:divide-[#262626] dark:border-[#262626]">
         <div className="grid grid-cols-1 gap-3 py-8 sm:grid-cols-12 sm:gap-8">
-          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#666666] sm:col-span-3">
+          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#666666] dark:text-[#A8A8A8] sm:col-span-3">
             Problem
           </h2>
-          <p className="text-sm leading-relaxed text-[#0A0A0A] sm:col-span-9 sm:text-base">
+          <p className="text-sm leading-relaxed text-[#0A0A0A] dark:text-[#FAFAFA] sm:col-span-9 sm:text-base">
             {project.challenge}
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 py-8 sm:grid-cols-12 sm:gap-8">
-          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#666666] sm:col-span-3">
+          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#666666] dark:text-[#A8A8A8] sm:col-span-3">
             What I did
           </h2>
-          <p className="text-sm leading-relaxed text-[#0A0A0A] sm:col-span-9 sm:text-base">
+          <p className="text-sm leading-relaxed text-[#0A0A0A] dark:text-[#FAFAFA] sm:col-span-9 sm:text-base">
             {project.approach}
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 py-8 sm:grid-cols-12 sm:gap-8">
-          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#666666] sm:col-span-3">
+          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[#666666] dark:text-[#A8A8A8] sm:col-span-3">
             Outcome
           </h2>
-          <p className="text-sm font-medium leading-relaxed text-[#0A0A0A] sm:col-span-9 sm:text-base">
+          <p className="text-sm font-medium leading-relaxed text-[#0A0A0A] dark:text-[#FAFAFA] sm:col-span-9 sm:text-base">
             {project.outcome}
           </p>
         </div>
       </div>
 
       {/* Media Placeholder Slot */}
-      <div className="my-10 rounded-2xl border border-dashed border-[#E5E5E5] bg-[#FFFFFF] px-6 py-12 text-center">
-        <Film className="mx-auto mb-3 h-5 w-5 text-[#666666]" />
-        <div className="text-sm font-medium text-[#0A0A0A]">
+      <div className="my-10 rounded-2xl border border-dashed border-[#E5E5E5] bg-[#FFFFFF] px-6 py-12 text-center dark:border-[#262626] dark:bg-[#121212]">
+        <Film className="mx-auto mb-3 h-5 w-5 text-[#666666] dark:text-[#A8A8A8]" />
+        <div className="text-sm font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
           Media Placeholder Slot
         </div>
-        <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#666666]">
-          Add <code className="border border-[#E5E5E5] px-1.5 py-0.5 rounded">mediaUrl</code> to{" "}
-          <code className="border border-[#E5E5E5] px-1.5 py-0.5 rounded">{project.slug}</code> in{" "}
-          <code className="border border-[#E5E5E5] px-1.5 py-0.5 rounded">src/data/projects.ts</code> to drop in GitHub links, project screenshots, or reels here.
+        <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
+          Add <code className="rounded border border-[#E5E5E5] px-1.5 py-0.5 dark:border-[#262626]">mediaUrl</code> to{" "}
+          <code className="rounded border border-[#E5E5E5] px-1.5 py-0.5 dark:border-[#262626]">{project.slug}</code> in{" "}
+          <code className="rounded border border-[#E5E5E5] px-1.5 py-0.5 dark:border-[#262626]">src/data/projects.ts</code> to drop in GitHub links, project screenshots, or reels here.
         </p>
       </div>
 
       {/* Next Proof */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-8">
-        <span className="text-xs uppercase tracking-[0.14em] text-[#666666]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-8 dark:border-[#262626]">
+        <span className="text-xs uppercase tracking-[0.14em] text-[#666666] dark:text-[#A8A8A8]">
           Next
         </span>
         <Link
           href={`/work/${nextProject.slug}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#0A0A0A] transition-opacity hover:opacity-70"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#0A0A0A] transition-opacity hover:opacity-70 dark:text-[#FAFAFA]"
         >
           <span>{nextProject.title}</span>
           <ArrowRight className="h-4 w-4" />

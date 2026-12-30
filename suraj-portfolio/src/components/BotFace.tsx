@@ -102,28 +102,28 @@ export function BotFace({ className = "", label }: BotFaceProps) {
     >
       {/* Left ear */}
       <div
-        className="absolute left-[4px] top-[2px] z-0 h-[8px] w-[7px] -rotate-[18deg] rounded-t-full border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:-translate-y-[0.5px] group-hover:-rotate-[24deg]"
+        className="absolute left-[4px] top-[2px] z-0 h-[8px] w-[7px] -rotate-[18deg] rounded-t-full border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:-translate-y-[0.5px] group-hover:-rotate-[24deg] dark:border-[#FAFAFA] dark:bg-[#121212]"
         aria-hidden="true"
       />
 
       {/* Right ear */}
       <div
-        className="absolute right-[4px] top-[2px] z-0 h-[8px] w-[7px] rotate-[18deg] rounded-t-full border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:-translate-y-[0.5px] group-hover:rotate-[24deg]"
+        className="absolute right-[4px] top-[2px] z-0 h-[8px] w-[7px] rotate-[18deg] rounded-t-full border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:-translate-y-[0.5px] group-hover:rotate-[24deg] dark:border-[#FAFAFA] dark:bg-[#121212]"
         aria-hidden="true"
       />
 
       {/* Rounded head shell */}
       <div
         ref={headRef}
-        className="relative z-10 flex h-[21px] w-[26px] items-center justify-center overflow-hidden rounded-[9.5px] border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:scale-[1.04]"
+        className="relative z-10 flex h-[21px] w-[26px] items-center justify-center overflow-hidden rounded-[9.5px] border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:scale-[1.04] dark:border-[#FAFAFA] dark:bg-[#121212]"
         aria-hidden="true"
       >
         {/* Eye-track wrapper receives cursor translation directly via rAF */}
         <div ref={trackRef} className="will-change-transform">
           {/* Inner wrapper handles hover scale separately from cursor tracking and blink scaleY */}
           <div className="flex items-center gap-[5px] transition-transform duration-200 ease-out group-hover:scale-[1.08]">
-            <div className="bot-face-eye h-[7px] w-[3.5px] rounded-full bg-black" />
-            <div className="bot-face-eye h-[7px] w-[3.5px] rounded-full bg-black" />
+            <div className="bot-face-eye h-[7px] w-[3.5px] rounded-full bg-black dark:bg-[#FAFAFA]" />
+            <div className="bot-face-eye h-[7px] w-[3.5px] rounded-full bg-black dark:bg-[#FAFAFA]" />
           </div>
         </div>
       </div>

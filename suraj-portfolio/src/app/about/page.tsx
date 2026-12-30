@@ -27,13 +27,13 @@ const HOW_I_WORK = [
 
 export default function AboutPage() {
   return (
-    <PageTransition className="mx-auto max-w-4xl bg-[#FFFFFF] px-6 pt-36 pb-20 sm:pt-44">
-      <div className="border-b border-[#E5E5E5] pb-12">
-        <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#0A0A0A] sm:text-5xl">
+    <PageTransition className="mx-auto max-w-4xl bg-[#FFFFFF] px-6 pt-36 pb-20 transition-colors duration-200 dark:bg-black sm:pt-44">
+      <div className="border-b border-[#E5E5E5] pb-12 dark:border-[#262626]">
+        <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-5xl">
           Started early. Kept it simple.
         </h1>
 
-        <div className="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-[#666666] sm:text-[17px]">
+        <div className="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-[#666666] dark:text-[#A8A8A8] sm:text-[17px]">
           <p>
             I started working online in Class 10 (2021). While most people were
             figuring out what tools to download, I was testing how attention
@@ -58,20 +58,20 @@ export default function AboutPage() {
       </div>
 
       <section className="pt-12">
-        <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-3xl">
+        <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-3xl">
           How I Work
         </h2>
 
-        <div className="mt-8 divide-y divide-[#E5E5E5] border-t border-b border-[#E5E5E5]">
+        <div className="mt-8 divide-y divide-[#E5E5E5] border-t border-b border-[#E5E5E5] dark:divide-[#262626] dark:border-[#262626]">
           {HOW_I_WORK.map((item) => (
             <div
               key={item.title}
               className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-8"
             >
-              <h3 className="text-base font-medium tracking-[-0.01em] text-[#0A0A0A] sm:col-span-4">
+              <h3 className="text-base font-medium tracking-[-0.01em] text-[#0A0A0A] dark:text-[#FAFAFA] sm:col-span-4">
                 {item.title}
               </h3>
-              <p className="text-sm leading-relaxed text-[#666666] sm:col-span-8 sm:text-base">
+              <p className="text-sm leading-relaxed text-[#666666] dark:text-[#A8A8A8] sm:col-span-8 sm:text-base">
                 {item.description}
               </p>
             </div>

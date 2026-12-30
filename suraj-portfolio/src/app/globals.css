@@ -4,7 +4,12 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #000000;
+  --foreground: #0a0a0a;
+}
+
+html.dark {
+  --background: #000000;
+  --foreground: #fafafa;
 }
 
 html {
@@ -43,8 +48,26 @@ body {
   will-change: transform;
 }
 
+@keyframes hero-char-breathe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.hero-char-breathe {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: hero-char-breathe 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bot-face-eye {
+  .bot-face-eye,
+  .hero-char-breathe {
     animation: none;
   }
 }

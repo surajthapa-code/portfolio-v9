@@ -4,10 +4,16 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import {
+  HeroCharacterBody,
+  HeroCharacterFingers,
+} from "@/components/home/HeroCharacter";
 
 export default function PhoneZoomIntro() {
   const stageRef = useRef<HTMLElement | null>(null);
   const stageBgRef = useRef<HTMLDivElement | null>(null);
+  const characterRef = useRef<HTMLDivElement | null>(null);
+  const phoneAnchorRef = useRef<HTMLDivElement | null>(null);
   const phoneRef = useRef<HTMLDivElement | null>(null);
   const promptRef = useRef<HTMLDivElement | null>(null);
   const skipRef = useRef<HTMLButtonElement | null>(null);
@@ -20,6 +26,8 @@ export default function PhoneZoomIntro() {
 
     const stage = stageRef.current;
     const stageBg = stageBgRef.current;
+    const character = characterRef.current;
+    const phoneAnchor = phoneAnchorRef.current;
     const phone = phoneRef.current;
     const prompt = promptRef.current;
     const skipBtn = skipRef.current;
@@ -29,6 +37,8 @@ export default function PhoneZoomIntro() {
     if (
       !stage ||
       !stageBg ||
+      !character ||
+      !phoneAnchor ||
       !phone ||
       !prompt ||
       !skipBtn ||
@@ -38,58 +48,109 @@ export default function PhoneZoomIntro() {
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.set(phone, {
-        rotateX: 8,
-        rotateY: -10,
-        rotateZ: 1,
-        scale: 1,
-        opacity: 1,
-        transformPerspective: 1200,
-      });
-      gsap.set(stageBg, { opacity: 1 });
-      gsap.set(blackFlash, { opacity: 0 });
-      gsap.set(stage, { pointerEvents: "auto" });
+    const mm = gsap.matchMedia();
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: stage,
-          start: "top top",
-          end: "+=110%",
-          scrub: true,
-          pin: true,
-          pinSpacing: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onRefresh: (self) => {
-            scrollEndRef.current = self.end;
+    mm.add(
+      {
+        isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767px)",
+      },
+      (context) => {
+        const isDesktop = Boolean(context.conditions?.isDesktop);
+
+        const getPhoneCenterDelta = () => {
+          const stageRect = stage.getBoundingClientRect();
+          const anchorRect = phoneAnchor.getBoundingClientRect();
+          return {
+            x:
+              stageRect.left +
+              stageRect.width / 2 -
+              (anchorRect.left + anchorRect.width / 2),
+            y:
+              stageRect.top +
+              stageRect.height / 2 -
+              (anchorRect.top + anchorRect.height / 2),
+          };
+        };
+
+        const getTargetScale = () => {
+          const stageRect = stage.getBoundingClientRect();
+          const anchorRect = phoneAnchor.getBoundingClientRect();
+          if (anchorRect.width === 0 || anchorRect.height === 0) return 5.5;
+          return Math.max(
+            (stageRect.width / anchorRect.width) * 1.18,
+            (stageRect.height / anchorRect.height) * 1.18
+          );
+        };
+
+        // Initial resting poses (entire character stays welded as one solid unit)
+        gsap.set(character, {
+          x: 0,
+          scale: 1,
+          opacity: 1,
+          transformOrigin: "72% 52%",
+        });
+
+        gsap.set(phone, {
+          x: 0,
+          y: 0,
+          rotateX: isDesktop ? 3 : 8,
+          rotateY: isDesktop ? 6 : -10,
+          rotateZ: isDesktop ? -5 : 1,
+          scale: 1,
+          opacity: 1,
+          transformPerspective: 1200,
+        });
+
+        gsap.set(stageBg, { opacity: 1 });
+        gsap.set(blackFlash, { opacity: 0 });
+        gsap.set(stage, {
+          pointerEvents: "auto",
+          zIndex: 20,
+          visibility: "visible",
+        });
+        gsap.set(skipBtn, { opacity: 1, pointerEvents: "auto" });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: stage,
+            start: "top top",
+            end: "+=110%",
+            scrub: true,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onRefresh: (self) => {
+              scrollEndRef.current = self.end;
+            },
+            onUpdate: (self) => {
+              scrollEndRef.current = self.end;
+              const pastReveal = self.progress >= 0.68;
+              const fullyDone = self.progress >= 0.96;
+
+              // Release pointer events as soon as the black flash begins clearing
+              // so ProfileHeader and ProfileTabsGrid tabs are always 100% clickable
+              stage.style.pointerEvents = pastReveal ? "none" : "auto";
+              stage.style.zIndex = fullyDone ? "0" : "20";
+              stage.style.visibility =
+                self.progress >= 0.99 ? "hidden" : "visible";
+              skipBtn.style.pointerEvents =
+                self.progress >= 0.16 ? "none" : "auto";
+            },
           },
-          onUpdate: (self) => {
-            scrollEndRef.current = self.end;
-            const pastReveal = self.progress >= 0.68;
-            const fullyDone = self.progress >= 0.96;
+        });
 
-            // Release pointer events as soon as the black flash begins clearing
-            // so ProfileHeader and ProfileTabsGrid are always 100% clickable
-            stage.style.pointerEvents = pastReveal ? "none" : "auto";
-            stage.style.zIndex = fullyDone ? "0" : "20";
-            stage.style.visibility = self.progress >= 0.99 ? "hidden" : "visible";
-            skipBtn.style.pointerEvents = self.progress >= 0.16 ? "none" : "auto";
+        // Fade out prompt & skip button early
+        tl.to(
+          [prompt, skipBtn],
+          {
+            opacity: 0,
+            duration: 0.16,
+            ease: "power2.out",
           },
-        },
-      });
-
-      // Fade out prompt, skip button, and dynamic island early during zoom
-      tl.to(
-        [prompt, skipBtn],
-        {
-          opacity: 0,
-          duration: 0.16,
-          ease: "power2.out",
-        },
-        0
-      )
-        .to(
+          0
+        ).to(
           island,
           {
             opacity: 0,
@@ -97,49 +158,74 @@ export default function PhoneZoomIntro() {
             ease: "power1.out",
           },
           0.1
-        )
-        // Smoothly straighten and zoom the phone until the screen fills the viewport
-        .to(
+        );
+
+        // Desktop: entire solid character subtly follows the inward pull and fades cleanly
+        if (isDesktop) {
+          tl.to(
+            character,
+            {
+              x: -28,
+              scale: 1.04,
+              duration: 0.65,
+              ease: "power2.out",
+            },
+            0
+          ).to(
+            character,
+            {
+              opacity: 0,
+              duration: 0.2,
+              ease: "power2.in",
+            },
+            0.45
+          );
+        }
+
+        // Phone + locked foreground grip/fingers travel and scale together toward full screen
+        tl.to(
           phone,
           {
+            x: () => (isDesktop ? getPhoneCenterDelta().x : 0),
+            y: () => (isDesktop ? getPhoneCenterDelta().y : 0),
             rotateX: 0,
             rotateY: 0,
             rotateZ: 0,
-            scale: 4.8,
-            duration: 0.6,
+            scale: () => getTargetScale(),
+            duration: 0.62,
             ease: "power2.inOut",
           },
           0
         )
-        // Pure-black transition flash at peak zoom
-        .to(
-          blackFlash,
-          {
-            opacity: 1,
-            duration: 0.18,
-            ease: "power2.in",
-          },
-          0.48
-        )
-        // At full black coverage, hide the phone & white stage backdrop
-        // so clearing the black overlay reveals the ProfileHeader directly underneath
-        .set([phone, stageBg], { opacity: 0 }, 0.68)
-        // Smoothly clear the pure-black overlay to reveal the profile UI flush at the top
-        .to(
-          blackFlash,
-          {
-            opacity: 0,
-            duration: 0.32,
-            ease: "power2.out",
-          },
-          0.68
-        );
+          // Pure-black transition flash at peak zoom
+          .to(
+            blackFlash,
+            {
+              opacity: 1,
+              duration: 0.18,
+              ease: "power2.in",
+            },
+            0.48
+          )
+          // Hide phone, backdrop, and character behind the solid black flash
+          .set([phone, stageBg, character], { opacity: 0 }, 0.68)
+          // Clear pure-black overlay seamlessly into ProfileHeader + ProfileTabsGrid
+          .to(
+            blackFlash,
+            {
+              opacity: 0,
+              duration: 0.32,
+              ease: "power2.out",
+            },
+            0.68
+          );
 
-      ScrollTrigger.refresh();
-    }, stageRef);
+        ScrollTrigger.refresh();
+      }
+    );
 
     return () => {
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 
@@ -168,141 +254,153 @@ export default function PhoneZoomIntro() {
       aria-label="Portfolio Introduction"
       className="relative z-20 flex h-[100dvh] w-full items-center justify-center overflow-hidden"
     >
-      {/* Dedicated stage background that hides behind the peak black flash */}
+      {/* Dedicated stage backdrop hidden behind the peak black flash */}
       <div
         ref={stageBgRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[#FFFFFF]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
       />
 
-      {/* Pure-CSS monochrome 3D phone stage */}
-      <div className="relative z-10 flex items-center justify-center [perspective:1200px]">
+      {/* Shared proportional 16:9 stage on desktop; centered phone stage on mobile */}
+      <div className="relative z-10 flex w-full max-w-[1100px] items-center justify-center md:aspect-[16/9]">
+        {/* Single solid unbreakable monochrome character (desktop only) */}
         <div
-          ref={phoneRef}
-          className="relative h-[530px] w-[262px] rounded-[44px] border-[3px] border-[#1F1F1F] bg-[#0A0A0A] p-[11px] shadow-[0_32px_90px_rgba(0,0,0,0.22)] ring-1 ring-[#2A2A2A] will-change-transform sm:h-[590px] sm:w-[292px]"
+          ref={characterRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 hidden select-none will-change-transform md:block"
         >
-          {/* Side hardware buttons */}
-          <span
-            aria-hidden="true"
-            className="absolute -left-[5px] top-[104px] h-8 w-[3px] rounded-l-sm bg-[#1F1F1F]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute -left-[5px] top-[148px] h-12 w-[3px] rounded-l-sm bg-[#1F1F1F]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute -left-[5px] top-[204px] h-12 w-[3px] rounded-l-sm bg-[#1F1F1F]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute -right-[5px] top-[158px] h-16 w-[3px] rounded-r-sm bg-[#1F1F1F]"
-          />
+          <HeroCharacterBody className="hero-char-breathe h-full w-full" />
+        </div>
 
-          {/* Phone inner screen */}
-          <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[34px] border border-[#1E1E1E] bg-[#0A0A0A]">
-            {/* Dynamic island / speaker slit */}
-            <div
-              ref={islandRef}
+        {/* Phone anchor locked proportionally inside the character's right-hand grip on desktop */}
+        <div
+          ref={phoneAnchorRef}
+          className="relative z-10 md:absolute md:left-[31.8%] md:top-[44%] md:w-[17.5%] md:-translate-x-1/2 md:-translate-y-1/2"
+        >
+          <div
+            ref={phoneRef}
+            className="relative h-[530px] w-[262px] rounded-[44px] border-[3px] border-[#1F1F1F] bg-[#0A0A0A] p-[11px] shadow-[0_32px_90px_rgba(0,0,0,0.22)] ring-1 ring-[#2A2A2A] will-change-transform dark:border-[#262626] dark:bg-[#000000] dark:ring-[#333333] md:aspect-[9/19] md:h-auto md:w-full md:rounded-[30px] md:border-[2.5px] md:p-[7px] md:shadow-[0_24px_60px_rgba(0,0,0,0.32)]"
+          >
+            {/* Side hardware buttons */}
+            <span
               aria-hidden="true"
-              className="relative z-20 mx-auto mt-3 flex h-[22px] w-[82px] items-center justify-center rounded-full bg-[#000000] ring-1 ring-[#1F1F1F]"
-            >
-              <span className="h-[3px] w-8 rounded-full bg-[#1F1F1F]" />
-              <span className="ml-2 h-2 w-2 rounded-full bg-[#1A1A1A]" />
-            </div>
-
-            {/* Faint dark @socialsuraj_me profile silhouette */}
-            <div
+              className="absolute -left-[5px] top-[20%] h-[6%] w-[3px] rounded-l-sm bg-[#1F1F1F] md:-left-[4px] md:w-[2px]"
+            />
+            <span
               aria-hidden="true"
-              className="flex flex-1 flex-col px-5 pt-7 opacity-40"
-            >
-              {/* Avatar + identity silhouette */}
-              <div className="flex items-center gap-3.5">
-                <div className="h-12 w-12 shrink-0 rounded-full border border-[#333333] bg-[#141414]" />
-                <div className="flex-1 space-y-2">
-                  <div className="h-2.5 w-16 rounded-full bg-[#2E2E2E]" />
-                  <p className="text-[10px] font-medium tracking-wide text-[#555555]">
-                    @socialsuraj_me
-                  </p>
-                </div>
-              </div>
-
-              {/* Stats row silhouette */}
-              <div className="mt-5 grid grid-cols-3 gap-2 border-y border-[#1A1A1A] py-3">
-                <div className="space-y-1">
-                  <div className="h-2 w-9 rounded-full bg-[#2A2A2A]" />
-                  <div className="h-1.5 w-11 rounded-full bg-[#1C1C1C]" />
-                </div>
-                <div className="space-y-1">
-                  <div className="h-2 w-10 rounded-full bg-[#2A2A2A]" />
-                  <div className="h-1.5 w-12 rounded-full bg-[#1C1C1C]" />
-                </div>
-                <div className="space-y-1">
-                  <div className="h-2 w-7 rounded-full bg-[#2A2A2A]" />
-                  <div className="h-1.5 w-9 rounded-full bg-[#1C1C1C]" />
-                </div>
-              </div>
-
-              {/* Bio lines silhouette */}
-              <div className="mt-4 space-y-2">
-                <div className="h-1.5 w-full rounded-full bg-[#222222]" />
-                <div className="h-1.5 w-4/5 rounded-full bg-[#1C1C1C]" />
-              </div>
-
-              {/* Action buttons silhouette */}
-              <div className="mt-4 flex gap-2">
-                <div className="h-7 flex-1 rounded-md bg-[#242424]" />
-                <div className="h-7 flex-1 rounded-md border border-[#242424] bg-transparent" />
-              </div>
-
-              {/* Highlights silhouette */}
-              <div className="mt-5 flex items-center justify-between px-1">
-                {Array.from({ length: 4 }).map((_, index) => (
-                  <div
-                    key={index}
-                    className="h-9 w-9 rounded-full border border-[#242424] bg-[#141414]"
-                  />
-                ))}
-              </div>
-
-              {/* 3-column post grid silhouette */}
-              <div className="mt-6 grid grid-cols-3 gap-2">
-                {Array.from({ length: 6 }).map((_, index) => (
-                  <div
-                    key={index}
-                    className="aspect-[4/5] rounded-md border border-[#1E1E1E] bg-[#141414]"
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Subtle dark vignette for crisp centered text readability */}
-            <div
+              className="absolute -left-[5px] top-[28%] h-[9%] w-[3px] rounded-l-sm bg-[#1F1F1F] md:-left-[4px] md:w-[2px]"
+            />
+            <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,10,0.86)_0%,rgba(10,10,10,0.45)_60%,rgba(10,10,10,0.75)_100%)]"
+              className="absolute -left-[5px] top-[39%] h-[9%] w-[3px] rounded-l-sm bg-[#1F1F1F] md:-left-[4px] md:w-[2px]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -right-[5px] top-[30%] h-[12%] w-[3px] rounded-r-sm bg-[#1F1F1F] md:-right-[4px] md:w-[2px]"
             />
 
-            {/* Centered Scroll to reveal cue */}
-            <div
-              ref={promptRef}
-              className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-6 text-center"
-            >
-              <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#FFFFFF]">
-                Scroll to reveal
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#FFFFFF]/25 bg-[#0A0A0A]/70 text-[#FFFFFF]">
-                <ArrowDown
-                  className="h-3.5 w-3.5 animate-bounce"
-                  strokeWidth={1.75}
-                />
-              </span>
+            {/* Phone inner screen */}
+            <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[34px] border border-[#1E1E1E] bg-[#0A0A0A] md:rounded-[23px]">
+              {/* Dynamic island / speaker slit */}
+              <div
+                ref={islandRef}
+                aria-hidden="true"
+                className="relative z-20 mx-auto mt-[5%] flex h-[18px] w-[32%] items-center justify-center rounded-full bg-[#000000] ring-1 ring-[#1F1F1F] md:h-[13px]"
+              >
+                <span className="h-[2.5px] w-[42%] rounded-full bg-[#1F1F1F]" />
+                <span className="ml-[8%] h-[5px] w-[5px] rounded-full bg-[#1A1A1A] md:h-[4px] md:w-[4px]" />
+              </div>
+
+              {/* Faint dark @socialsuraj_me profile silhouette */}
+              <div
+                aria-hidden="true"
+                className="flex flex-1 flex-col px-[8%] pt-[10%] opacity-40"
+              >
+                <div className="flex items-center gap-[8%]">
+                  <div className="aspect-square w-[22%] shrink-0 rounded-full border border-[#333333] bg-[#141414]" />
+                  <div className="flex-1 space-y-1.5">
+                    <div className="h-[7px] w-[52%] rounded-full bg-[#2E2E2E] md:h-[5px]" />
+                    <p className="text-[10px] font-medium tracking-wide text-[#555555] md:text-[7px]">
+                      @socialsuraj_me
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-[9%] grid grid-cols-3 gap-[6%] border-y border-[#1A1A1A] py-[6%]">
+                  <div className="space-y-1">
+                    <div className="h-[6px] w-[70%] rounded-full bg-[#2A2A2A] md:h-[4px]" />
+                    <div className="h-[4px] w-[85%] rounded-full bg-[#1C1C1C] md:h-[3px]" />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="h-[6px] w-[75%] rounded-full bg-[#2A2A2A] md:h-[4px]" />
+                    <div className="h-[4px] w-[90%] rounded-full bg-[#1C1C1C] md:h-[3px]" />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="h-[6px] w-[55%] rounded-full bg-[#2A2A2A] md:h-[4px]" />
+                    <div className="h-[4px] w-[70%] rounded-full bg-[#1C1C1C] md:h-[3px]" />
+                  </div>
+                </div>
+
+                <div className="mt-[8%] space-y-1.5">
+                  <div className="h-[5px] w-full rounded-full bg-[#222222] md:h-[4px]" />
+                  <div className="h-[5px] w-[80%] rounded-full bg-[#1C1C1C] md:h-[4px]" />
+                </div>
+
+                <div className="mt-[8%] flex gap-[6%]">
+                  <div className="h-6 flex-1 rounded-md bg-[#242424] md:h-4 md:rounded" />
+                  <div className="h-6 flex-1 rounded-md border border-[#242424] bg-transparent md:h-4 md:rounded" />
+                </div>
+
+                <div className="mt-[9%] flex items-center justify-between px-[2%]">
+                  {Array.from({ length: 4 }).map((_, index) => (
+                    <div
+                      key={index}
+                      className="aspect-square w-[19%] rounded-full border border-[#242424] bg-[#141414]"
+                    />
+                  ))}
+                </div>
+
+                <div className="mt-[10%] grid grid-cols-3 gap-[5%]">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <div
+                      key={index}
+                      className="aspect-[4/5] rounded-md border border-[#1E1E1E] bg-[#141414] md:rounded-sm"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Subtle dark vignette for crisp centered text readability */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,10,0.88)_0%,rgba(10,10,10,0.48)_60%,rgba(10,10,10,0.78)_100%)]"
+              />
+
+              {/* Centered Scroll to reveal cue */}
+              <div
+                ref={promptRef}
+                className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 px-4 text-center md:gap-2"
+              >
+                <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#FFFFFF] md:text-[9px] md:tracking-[0.2em]">
+                  Scroll to reveal
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#FFFFFF]/25 bg-[#0A0A0A]/70 text-[#FFFFFF] md:h-6 md:w-6">
+                  <ArrowDown
+                    className="h-3.5 w-3.5 animate-bounce md:h-3 md:w-3"
+                    strokeWidth={1.75}
+                  />
+                </span>
+              </div>
+
+              {/* Home indicator bar */}
+              <div
+                aria-hidden="true"
+                className="relative z-10 mx-auto mb-[4%] h-[3px] w-[36%] rounded-full bg-[#2A2A2A]"
+              />
             </div>
 
-            {/* Home indicator bar */}
-            <div
-              aria-hidden="true"
-              className="relative z-10 mx-auto mb-2.5 h-[4px] w-24 rounded-full bg-[#2A2A2A]"
-            />
+            {/* Foreground curled fingertips & thumb locked 1:1 to phoneRef transform (desktop only) */}
+            <HeroCharacterFingers className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full md:block" />
           </div>
         </div>
       </div>
@@ -320,7 +418,7 @@ export default function PhoneZoomIntro() {
         type="button"
         onClick={handleSkip}
         aria-label="Skip intro and jump to profile"
-        className="absolute bottom-20 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 md:bottom-7"
+        className="absolute bottom-20 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black md:bottom-7"
       >
         <span>Skip</span>
         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
