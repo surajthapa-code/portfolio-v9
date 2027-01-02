@@ -8,10 +8,14 @@ import {
   HeroCharacterBody,
   HeroCharacterFingers,
 } from "@/components/home/HeroCharacter";
+import HalftoneSkyBg from "@/components/home/HalftoneSkyBg";
 
 export default function PhoneZoomIntro() {
   const stageRef = useRef<HTMLElement | null>(null);
   const stageBgRef = useRef<HTMLDivElement | null>(null);
+  const skyRootRef = useRef<HTMLDivElement | null>(null);
+  const farCloudRef = useRef<HTMLDivElement | null>(null);
+  const nearCloudRef = useRef<HTMLDivElement | null>(null);
   const characterRef = useRef<HTMLDivElement | null>(null);
   const phoneAnchorRef = useRef<HTMLDivElement | null>(null);
   const phoneRef = useRef<HTMLDivElement | null>(null);
@@ -22,10 +26,25 @@ export default function PhoneZoomIntro() {
   const scrollEndRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const setHeroSky = (active: boolean) => {
+      const next = active ? "true" : "false";
+      if (document.documentElement.dataset.heroSky === next) return;
+      document.documentElement.dataset.heroSky = next;
+      window.dispatchEvent(
+        new CustomEvent("hero-sky-change", { detail: active })
+      );
+    };
+
+    // Signal Liquid Glass mode on initial hero sky mount
+    setHeroSky(true);
+
     gsap.registerPlugin(ScrollTrigger);
 
     const stage = stageRef.current;
     const stageBg = stageBgRef.current;
+    const skyRoot = skyRootRef.current;
+    const farCloud = farCloudRef.current;
+    const nearCloud = nearCloudRef.current;
     const character = characterRef.current;
     const phoneAnchor = phoneAnchorRef.current;
     const phone = phoneRef.current;
@@ -37,6 +56,9 @@ export default function PhoneZoomIntro() {
     if (
       !stage ||
       !stageBg ||
+      !skyRoot ||
+      !farCloud ||
+      !nearCloud ||
       !character ||
       !phoneAnchor ||
       !phone ||
@@ -103,6 +125,9 @@ export default function PhoneZoomIntro() {
         });
 
         gsap.set(stageBg, { opacity: 1 });
+        gsap.set(skyRoot, { opacity: 1 });
+        gsap.set(farCloud, { x: 0, y: 0, scale: 1 });
+        gsap.set(nearCloud, { x: 0, y: 0, scale: 1 });
         gsap.set(blackFlash, { opacity: 0 });
         gsap.set(stage, {
           pointerEvents: "none",
@@ -132,6 +157,8 @@ export default function PhoneZoomIntro() {
               scrollEndRef.current = self.end;
               const introDone = self.progress >= 0.92;
               const skipHidden = self.progress >= 0.16;
+
+              setHeroSky(self.progress < 0.82);
 
               // Stage is ALWAYS pointer-events-none; hide completely once revealed
               stage.style.pointerEvents = "none";
@@ -185,6 +212,39 @@ export default function PhoneZoomIntro() {
           );
         }
 
+        // Scroll-linked parallax for halftone sky depth layers (reverses 1:1 on scroll up)
+        tl.to(
+          farCloud,
+          {
+            x: -30,
+            y: -40,
+            scale: 1.06,
+            duration: 0.72,
+            ease: "none",
+          },
+          0
+        )
+          .to(
+            nearCloud,
+            {
+              x: -65,
+              y: -85,
+              scale: 1.15,
+              duration: 0.72,
+              ease: "none",
+            },
+            0
+          )
+          .to(
+            skyRoot,
+            {
+              opacity: 0,
+              duration: 0.24,
+              ease: "power2.in",
+            },
+            0.44
+          );
+
         // Phone + locked foreground grip/fingers travel and scale together toward full screen
         tl.to(
           phone,
@@ -210,8 +270,12 @@ export default function PhoneZoomIntro() {
             },
             0.48
           )
-          // Hide phone, backdrop, and character behind the solid black flash
-          .set([phone, stageBg, character], { opacity: 0 }, 0.68)
+          // Hide phone, backdrop, halftone sky, and character behind the solid black flash
+          .set(
+            [phone, stageBg, skyRoot, farCloud, nearCloud, character],
+            { opacity: 0 },
+            0.68
+          )
           // Clear pure-black overlay seamlessly into ProfileHeader + ProfileTabsGrid
           .to(
             blackFlash,
@@ -229,10 +293,16 @@ export default function PhoneZoomIntro() {
 
     return () => {
       mm.revert();
+      setHeroSky(false);
     };
   }, []);
 
   const handleSkip = () => {
+    document.documentElement.dataset.heroSky = "false";
+    window.dispatchEvent(
+      new CustomEvent("hero-sky-change", { detail: false })
+    );
+
     const stage = stageRef.current;
     const skipBtn = skipRef.current;
     if (stage) {
@@ -263,56 +333,36 @@ export default function PhoneZoomIntro() {
       aria-label="Portfolio Introduction"
       className="pointer-events-none relative z-10 flex h-[100dvh] w-full items-center justify-center overflow-hidden"
     >
-      {/* Dedicated stage backdrop hidden behind the peak black flash */}
+      {/* Full-bleed stage backdrop spanning underneath LeftRailNav */}
       <div
         ref={stageBgRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
-      >
-        {/* Ultra-subtle architectural dot-grid */}
-        <div
-          className="absolute inset-0 opacity-[0.04] dark:hidden"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, #0A0A0A 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div
-          className="absolute inset-0 hidden opacity-[0.07] dark:block"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, #FAFAFA 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
+        className="pointer-events-none absolute inset-0 z-0 bg-[#0B63B8] transition-colors duration-200 dark:bg-[#020912]"
+      />
 
-        {/* Soft radial Cerulean studio glow behind the phone */}
-        <div
-          className="absolute inset-0 dark:hidden"
-          style={{
-            background:
-              "radial-gradient(circle at 38% 46%, #E9F8FC 0%, rgba(233,248,252,0) 48%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 hidden dark:block"
-          style={{
-            background:
-              "radial-gradient(circle at 38% 46%, rgba(29,172,214,0.08) 0%, rgba(29,172,214,0) 48%)",
-          }}
-        />
-      </div>
+      {/* Procedural halftone dot-matrix blue sky & billowing clouds (strictly absolute inset-0) */}
+      <HalftoneSkyBg
+        skyRootRef={skyRootRef}
+        farLayerRef={farCloudRef}
+        nearLayerRef={nearCloudRef}
+        className="inset-0"
+      />
 
-      {/* Shared proportional 16:9 stage on desktop; centered phone stage on mobile */}
-      <div className="pointer-events-none relative z-10 flex w-full max-w-[1100px] items-center justify-center md:aspect-[16/9]">
+      {/* Inner visible stage offset past the floating glass rail so phone & character stay centered */}
+      <div className="pointer-events-none relative z-10 flex h-full w-full items-center justify-center md:pl-[88px]">
+        {/* Shared proportional 16:9 stage on desktop; centered phone stage on mobile */}
+        <div className="pointer-events-none relative flex w-full max-w-[1100px] items-center justify-center md:aspect-[16/9]">
         {/* Single solid unbreakable monochrome character (desktop only) */}
         <div
           ref={characterRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 hidden select-none will-change-transform md:block"
         >
-          <HeroCharacterBody className="hero-char-breathe h-full w-full" />
+          {/* Two-layer grounded dark diffused contact shadow directly under sneakers */}
+          <div className="pointer-events-none absolute left-[71.4%] top-[93.2%] h-[4.5%] w-[24%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/[0.22] blur-[16px] dark:bg-black/50" />
+          <div className="pointer-events-none absolute left-[71.4%] top-[93.5%] h-[2.4%] w-[16%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/45 blur-[6px] dark:bg-black/80" />
+
+          <HeroCharacterBody className="hero-char-breathe relative z-10 h-full w-full" />
         </div>
 
         {/* Phone anchor locked proportionally inside the character's right-hand grip on desktop */}
@@ -427,7 +477,7 @@ export default function PhoneZoomIntro() {
                 <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#FFFFFF] md:text-[9px] md:tracking-[0.2em]">
                   Scroll to reveal
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-accent-bright/60 bg-[#0A0A0A]/70 text-accent-bright md:h-6 md:w-6">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/45 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-[4px] saturate-150 md:h-6 md:w-6">
                   <ArrowDown
                     className="h-3.5 w-3.5 animate-bounce md:h-3 md:w-3"
                     strokeWidth={1.75}
@@ -446,22 +496,23 @@ export default function PhoneZoomIntro() {
             <HeroCharacterFingers className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full md:block" />
           </div>
         </div>
+        </div>
       </div>
 
-      {/* Pure-black peak zoom flash/fade overlay */}
+      {/* Pure-black peak zoom flash/fade overlay spanning full 100vw under the left rail */}
       <div
         ref={blackFlashRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-30 bg-[#0A0A0A] opacity-0"
       />
 
-      {/* Skip button for fast visitors (only interactive element inside PhoneZoomIntro) */}
+      {/* Skip button matching the floating crystal Liquid Glass aesthetic */}
       <button
         ref={skipRef}
         type="button"
         onClick={handleSkip}
         aria-label="Skip intro and jump to profile"
-        className="pointer-events-auto absolute bottom-20 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black md:bottom-7"
+        className="pointer-events-auto absolute bottom-20 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/[0.08] px-3.5 py-1.5 text-xs font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_16px_rgba(0,0,0,0.12)] backdrop-blur-[4px] saturate-150 transition-colors duration-150 hover:bg-white/[0.16] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent dark:border-white/25 dark:bg-black/20 dark:hover:bg-white/[0.12] md:bottom-7"
       >
         <span>Skip</span>
         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />

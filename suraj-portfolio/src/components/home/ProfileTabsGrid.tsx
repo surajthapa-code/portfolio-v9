@@ -7,6 +7,8 @@ import {
   Bookmark,
   Clapperboard,
   Grid3X3,
+  Instagram,
+  Linkedin,
   Pin,
   Play,
   X,
@@ -50,21 +52,22 @@ const PINNED_POSTS: PinnedPostDisplay[] = [
   },
 ];
 
-const SAVED_SLOTS = [
+const SAVED_LINKS = [
   {
-    id: "saved-01",
-    title: "Reference Slot 01",
-    note: "Reserved for saved hook studies and visual references.",
+    id: "linkedin",
+    title: "LinkedIn",
+    handle: "linkedin.com/in/suraj-thapa-",
+    subtitle: "Career updates, work & strategy notes",
+    href: "https://www.linkedin.com/in/suraj-thapa-/",
+    Icon: Linkedin,
   },
   {
-    id: "saved-02",
-    title: "Reference Slot 02",
-    note: "Reserved for standout pacing and retention teardowns.",
-  },
-  {
-    id: "saved-03",
-    title: "Reference Slot 03",
-    note: "Reserved for high-converting creator script examples.",
+    id: "instagram",
+    title: "Instagram",
+    handle: "@socialsuraj_me",
+    subtitle: "Short-form content & experiments",
+    href: "https://www.instagram.com/socialsuraj_me",
+    Icon: Instagram,
   },
 ] as const;
 
@@ -254,6 +257,7 @@ function ProofCardGraphic({ slug }: { slug: string }) {
 export default function ProfileTabsGrid() {
   const [activeTab, setActiveTab] = useState<ProfileTab>("posts");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const activeReels = REELS_SLOTS.filter((reel) => Boolean(reel.videoUrl.trim()));
 
   const selectedPost = selectedSlug
     ? PINNED_POSTS.find((p) => p.slug === selectedSlug) ?? null
@@ -389,81 +393,58 @@ export default function ProfileTabsGrid() {
           role="tabpanel"
           id="panel-reels"
           aria-labelledby="tab-reels"
-          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3"
+          className="mt-8"
         >
-          {REELS_SLOTS.map((reel) => {
-            const hasVideo = Boolean(reel.videoUrl.trim());
-
-            if (!hasVideo) {
-              return (
-                <div
+          {activeReels.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-20 text-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-accent dark:border-[#262626] dark:bg-[#121212]">
+                <Clapperboard className="h-7 w-7" strokeWidth={1.5} />
+              </div>
+              <h3 className="mt-5 text-base font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
+                No reels posted yet
+              </h3>
+              <p className="mt-1.5 text-sm text-[#666666] dark:text-[#A8A8A8]">
+                Short-form reels will show up here soon.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+              {activeReels.map((reel) => (
+                <a
                   key={reel.id}
-                  className="flex aspect-[9/16] flex-col items-center justify-between rounded-xl border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-5 text-center dark:border-[#262626] dark:bg-[#121212]"
+                  href={reel.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex aspect-[9/16] flex-col justify-between rounded-xl border border-[#E5E5E5] bg-[#0A0A0A] p-5 text-[#FFFFFF] transition-colors duration-150 hover:border-accent-border hover:bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border dark:focus-visible:ring-offset-black"
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#A8A8A8]">
-                      9:16
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A3A3A3]">
+                      Reel
                     </span>
-                    <Clapperboard
-                      className="h-3.5 w-3.5 text-[#666666] dark:text-[#A8A8A8]"
+                    <ArrowUpRight
+                      className="h-4 w-4 text-[#A3A3A3] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-bright"
                       strokeWidth={1.75}
                     />
                   </div>
 
-                  <div className="flex flex-col items-center gap-2 px-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] dark:border-[#262626] dark:bg-black dark:text-[#FAFAFA]">
-                      <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={1.5} />
-                    </div>
-                    <p className="mt-2 text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
-                      {reel.title}
-                    </p>
-                    <p className="text-[11px] leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
-                      Reel slot — add link in src/data/reels.ts
-                    </p>
+                  <div className="flex flex-col items-center gap-3 text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF] text-[#0A0A0A] transition-transform duration-150 group-hover:scale-105">
+                      <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
+                    </span>
                   </div>
 
-                  <p className="text-[11px] leading-snug text-[#666666] dark:text-[#A8A8A8]">
-                    {reel.caption}
-                  </p>
-                </div>
-              );
-            }
-
-            return (
-              <a
-                key={reel.id}
-                href={reel.videoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex aspect-[9/16] flex-col justify-between rounded-xl border border-[#E5E5E5] bg-[#0A0A0A] p-5 text-[#FFFFFF] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A3A3A3]">
-                    Reel
-                  </span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#A3A3A3] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FFFFFF]"
-                    strokeWidth={1.75}
-                  />
-                </div>
-
-                <div className="flex flex-col items-center gap-3 text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF] text-[#0A0A0A] transition-transform duration-150 group-hover:scale-105">
-                    <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
-                    {reel.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A8A8A8]">
-                    {reel.caption}
-                  </p>
-                </div>
-              </a>
-            );
-          })}
+                  <div>
+                    <h3 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
+                      {reel.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#A8A8A8]">
+                      {reel.caption}
+                    </p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -473,23 +454,38 @@ export default function ProfileTabsGrid() {
           role="tabpanel"
           id="panel-saved"
           aria-labelledby="tab-saved"
-          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3"
+          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2"
         >
-          {SAVED_SLOTS.map((slot) => (
-            <div
-              key={slot.id}
-              className="flex aspect-[4/3] flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed border-[#D4D4D4] bg-[#FAFAFA] p-6 text-center dark:border-[#262626] dark:bg-[#121212]"
+          {SAVED_LINKS.map(({ id, title, handle, subtitle, href, Icon }) => (
+            <a
+              key={id}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col justify-between gap-6 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 transition-colors duration-150 hover:border-accent-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border dark:focus-visible:ring-offset-black"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] dark:border-[#262626] dark:bg-black dark:text-[#FAFAFA]">
-                <Bookmark className="h-4 w-4" strokeWidth={1.5} />
-              </span>
-              <p className="text-xs font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
-                {slot.title}
-              </p>
-              <p className="max-w-[200px] text-[11px] leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
-                {slot.note}
-              </p>
-            </div>
+              <div className="flex items-start justify-between gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-tint text-accent">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-[#666666] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent dark:text-[#A8A8A8]"
+                  strokeWidth={1.75}
+                />
+              </div>
+
+              <div>
+                <h3 className="text-base font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
+                  {title}
+                </h3>
+                <p className="mt-0.5 text-xs font-medium text-accent">
+                  {handle}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
+                  {subtitle}
+                </p>
+              </div>
+            </a>
           ))}
         </div>
       )}

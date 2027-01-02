@@ -23,8 +23,7 @@ export const HeroCharacterBody = forwardRef<
       aria-hidden="true"
       className={`pointer-events-none select-none dark:[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.45))] ${className}`.trim()}
     >
-      {/* Subtle monochrome ground shadow */}
-      <ellipse cx="786" cy="583" rx="112" ry="10" fill="#E5E5E5" className="dark:fill-[#1F1F1F]" />
+      {/* Subtle monochrome ground shadow handled by layered contact shadow in PhoneZoomIntro */}
 
       {/* Left Sneaker (back-right visually) */}
       <g stroke="#0A0A0A" strokeWidth="2.5" strokeLinejoin="round">

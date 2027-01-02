@@ -38,7 +38,7 @@ export default function RootLayout({
       <body className="font-sans bg-white text-[#0A0A0A] dark:bg-black dark:text-[#FAFAFA] transition-colors duration-200 selection:bg-black selection:text-white dark:selection:bg-[#FAFAFA] dark:selection:text-black min-h-screen flex flex-col">
         <ThemeProvider>
           <LeftRailNav />
-          <main className="flex-1 w-full md:pl-[72px] pb-16 md:pb-0">
+          <main className="flex-1 w-full pb-16 md:pb-0">
             <SmoothScroll>{children}</SmoothScroll>
           </main>
           <Footer />

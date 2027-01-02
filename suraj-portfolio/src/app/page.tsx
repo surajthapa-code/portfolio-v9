@@ -8,10 +8,12 @@ export default function HomePage() {
       <PhoneZoomIntro />
       <div
         id="profile-section"
-        className="relative z-20 -mt-[100dvh] bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
+        className="relative z-20 -mt-[100dvh] w-full bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
       >
-        <ProfileHeader />
-        <ProfileTabsGrid />
+        <div className="w-full md:pl-[88px]">
+          <ProfileHeader />
+          <ProfileTabsGrid />
+        </div>
       </div>
     </div>
   );
