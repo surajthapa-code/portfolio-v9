@@ -9,6 +9,7 @@ import {
   HeroCharacterFingers,
 } from "@/components/home/HeroCharacter";
 import HalftoneSkyBg from "@/components/home/HalftoneSkyBg";
+import Tooltip from "@/components/ui/Tooltip";
 
 export interface PhoneZoomIntroProps {
   children: ReactNode;
@@ -156,6 +157,7 @@ export default function PhoneZoomIntro({
         gsap.set(profileContent, {
           scale: 0.96,
           opacity: 0,
+          pointerEvents: "none",
           transformOrigin: "50% 28%",
         });
 
@@ -198,6 +200,10 @@ export default function PhoneZoomIntro({
               } else {
                 profileContent.style.willChange = "transform, opacity";
               }
+
+              // Keep hidden profile non-interactive while hero intro is active
+              profileContent.style.pointerEvents =
+                self.progress >= 0.82 ? "auto" : "none";
 
               // Transition floating Liquid Glass rail right as the phone screen fills the viewport
               setHeroSky(self.progress < 0.68);
@@ -366,6 +372,11 @@ export default function PhoneZoomIntro({
       skipBtn.style.visibility = "hidden";
     }
 
+    const profileContent = profileContentRef.current;
+    if (profileContent) {
+      profileContent.style.pointerEvents = "auto";
+    }
+
     if (scrollEndRef.current !== null && scrollEndRef.current > 0) {
       window.scrollTo({
         top: Math.ceil(scrollEndRef.current) + 2,
@@ -398,7 +409,7 @@ export default function PhoneZoomIntro({
       >
         <div
           ref={profileContentRef}
-          className="w-full md:pl-[88px]"
+          className="pointer-events-none w-full md:pl-[88px]"
         >
           {children}
         </div>
@@ -579,17 +590,21 @@ export default function PhoneZoomIntro({
         </div>
       </div>
 
-      {/* Skip button matching the floating crystal Liquid Glass aesthetic */}
-      <button
-        ref={skipRef}
-        type="button"
-        onClick={handleSkip}
-        aria-label="Skip intro and jump to profile"
-        className="pointer-events-auto fixed bottom-20 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/[0.08] px-3.5 py-1.5 text-xs font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_16px_rgba(0,0,0,0.12)] backdrop-blur-[4px] saturate-150 transition-colors duration-150 hover:bg-white/[0.16] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent dark:border-white/25 dark:bg-black/20 dark:hover:bg-white/[0.12] md:bottom-7"
-      >
-        <span>Skip</span>
-        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-      </button>
+      {/* Skip button matching LeftRailNav crystal-clear Liquid Glass material */}
+      <div className="pointer-events-none fixed bottom-20 right-6 z-40 md:bottom-7">
+        <Tooltip content="Jump straight to the profile" side="top" align="right">
+          <button
+            ref={skipRef}
+            type="button"
+            onClick={handleSkip}
+            aria-label="Skip intro and jump to profile"
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/[0.42] bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),inset_0_-1px_1.5px_rgba(255,255,255,0.22),0_8px_24px_rgba(0,0,0,0.14)] backdrop-blur-[3px] backdrop-saturate-[145%] transition-colors duration-150 hover:bg-white/[0.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent dark:bg-black/[0.16] dark:hover:bg-white/[0.14]"
+          >
+            <span>Skip</span>
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+          </button>
+        </Tooltip>
+      </div>
     </div>
   );
 }

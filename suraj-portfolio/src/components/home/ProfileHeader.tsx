@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import BotFace from "@/components/BotFace";
 import MessageDialog from "@/components/home/MessageDialog";
+import Tooltip from "@/components/ui/Tooltip";
 
 const EMAIL_ADDRESS = "surajthapa7787@gmail.com";
 const INTRO_VIDEO_URL = "https://lnkd.in/p/eV8xwx79";
@@ -97,20 +98,26 @@ export default function ProfileHeader({
         {/* Top-right Sky Glass toggle pill — fixed width & locked position */}
         {onToggleSkyGlass ? (
           <div className="mb-5 flex justify-end sm:absolute sm:right-6 sm:top-6 sm:mb-0">
-            <button
-              type="button"
-              onClick={onToggleSkyGlass}
-              aria-pressed={skyGlass}
-              aria-label={skyGlass ? "Switch to Clean mode" : "Switch to Sky Glass mode"}
-              className={`inline-flex min-w-[116px] shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright ${
-                skyGlass
-                  ? "border-white/80 bg-white/65 text-[#0A0A0A] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-[8px] hover:bg-white/85 dark:border-white/20 dark:bg-white/10 dark:text-[#FAFAFA] dark:shadow-none dark:hover:bg-white/20"
-                  : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-accent-border"
-              }`}
+            <Tooltip
+              content="Toggle between clean view and Liquid Glass sky"
+              side="bottom"
+              align="right"
             >
-              <Cloud className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.85} />
-              <span>Sky Glass</span>
-            </button>
+              <button
+                type="button"
+                onClick={onToggleSkyGlass}
+                aria-pressed={skyGlass}
+                aria-label={skyGlass ? "Switch to Clean mode" : "Switch to Sky Glass mode"}
+                className={`inline-flex min-w-[116px] shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright ${
+                  skyGlass
+                    ? "border-white/80 bg-white/65 text-[#0A0A0A] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-[8px] hover:bg-white/85 dark:border-white/20 dark:bg-white/10 dark:text-[#FAFAFA] dark:shadow-none dark:hover:bg-white/20"
+                    : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-accent-border"
+                }`}
+              >
+                <Cloud className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.85} />
+                <span>Sky Glass</span>
+              </button>
+            </Tooltip>
           </div>
         ) : null}
 
@@ -207,59 +214,75 @@ export default function ProfileHeader({
             {/* Action buttons */}
             <div className="mt-6 flex max-w-md flex-col gap-2">
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-live="polite"
-                  className={`inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border px-4 text-[13px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
-                    skyGlass
-                      ? "border-white/80 bg-white/60 text-[#0A0A0A] hover:bg-white/85 dark:border-white/20 dark:bg-white/10 dark:text-[#FAFAFA] dark:hover:bg-white/20"
-                      : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-accent-border"
-                  }`}
+                <Tooltip
+                  content="Copies surajthapa7787@gmail.com to your clipboard"
+                  className="w-full"
                 >
-                  {copied ? (
-                    <>
-                      <span>Copied</span>
-                      <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.25} />
-                    </>
-                  ) : (
-                    <>
-                      <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      <span>Email</span>
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href={INTRO_VIDEO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border px-4 text-[13px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
-                    skyGlass
-                      ? "border-white/80 bg-white/60 text-[#0A0A0A] hover:bg-white/85 dark:border-white/20 dark:bg-white/10 dark:text-[#FAFAFA] dark:hover:bg-white/20"
-                      : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-accent-border"
-                  }`}
-                >
-                  <span>60s Intro</span>
-                  <ArrowUpRight
-                    className={`h-3.5 w-3.5 ${
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-live="polite"
+                    className={`inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border px-4 text-[13px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
                       skyGlass
-                        ? "text-[#2B3B48] dark:text-[#C8D6E0]"
-                        : "text-[#666666] dark:text-[#A8A8A8]"
+                        ? "border-white/80 bg-white/60 text-[#0A0A0A] hover:bg-white/85 dark:border-white/20 dark:bg-white/10 dark:text-[#FAFAFA] dark:hover:bg-white/20"
+                        : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-accent-border"
                     }`}
-                    strokeWidth={1.75}
-                  />
-                </a>
+                  >
+                    {copied ? (
+                      <>
+                        <span>Copied</span>
+                        <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.25} />
+                      </>
+                    ) : (
+                      <>
+                        <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <span>Email</span>
+                      </>
+                    )}
+                  </button>
+                </Tooltip>
+
+                <Tooltip
+                  content="Watch my 60-second intro video on LinkedIn"
+                  className="w-full"
+                >
+                  <a
+                    href={INTRO_VIDEO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border px-4 text-[13px] font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
+                      skyGlass
+                        ? "border-white/80 bg-white/60 text-[#0A0A0A] hover:bg-white/85 dark:border-white/20 dark:bg-white/10 dark:text-[#FAFAFA] dark:hover:bg-white/20"
+                        : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-accent-border"
+                    }`}
+                  >
+                    <span>60s Intro</span>
+                    <ArrowUpRight
+                      className={`h-3.5 w-3.5 ${
+                        skyGlass
+                          ? "text-[#2B3B48] dark:text-[#C8D6E0]"
+                          : "text-[#666666] dark:text-[#A8A8A8]"
+                      }`}
+                      strokeWidth={1.75}
+                    />
+                  </a>
+                </Tooltip>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setMessageOpen(true)}
-                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-[13px] font-semibold tracking-[0.01em] text-accent-fg transition-colors duration-150 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
+              <Tooltip
+                content="Send a direct message straight to my email"
+                side="bottom"
+                className="w-full"
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.9} />
-                <span>Message</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setMessageOpen(true)}
+                  className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-[13px] font-semibold tracking-[0.01em] text-accent-fg transition-colors duration-150 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={1.9} />
+                  <span>Message</span>
+                </button>
+              </Tooltip>
             </div>
           </div>
         </div>
