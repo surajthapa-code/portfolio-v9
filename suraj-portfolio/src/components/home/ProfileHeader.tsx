@@ -2,8 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Briefcase, Check, Mail, Trophy, User, type LucideIcon } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Check,
+  Mail,
+  MessageCircle,
+  Trophy,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 import BotFace from "@/components/BotFace";
+import MessageDialog from "@/components/home/MessageDialog";
 
 const EMAIL_ADDRESS = "surajthapa7787@gmail.com";
 const INTRO_VIDEO_URL = "https://lnkd.in/p/eV8xwx79";
@@ -23,6 +33,7 @@ const HIGHLIGHTS: { label: string; href: string; Icon: LucideIcon }[] = [
 
 export default function ProfileHeader() {
   const [copied, setCopied] = useState(false);
+  const [messageOpen, setMessageOpen] = useState(false);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -111,35 +122,46 @@ export default function ProfileHeader() {
           </div>
 
           {/* Action buttons */}
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+          <div className="mt-6 flex max-w-md flex-col gap-2">
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-live="polite"
+                className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
+              >
+                {copied ? (
+                  <>
+                    <span>Copied</span>
+                    <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
+                  </>
+                ) : (
+                  <>
+                    <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span>Email</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href={INTRO_VIDEO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
+              >
+                <span>60s Intro</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#666666] dark:text-[#A8A8A8]" strokeWidth={1.75} />
+              </a>
+            </div>
+
             <button
               type="button"
-              onClick={handleCopyEmail}
-              aria-live="polite"
-              className="inline-flex h-9 min-w-[116px] items-center justify-center gap-1.5 rounded-lg border border-[#0A0A0A] bg-[#0A0A0A] px-4 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#222222] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
+              onClick={() => setMessageOpen(true)}
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] px-4 text-[13px] font-semibold tracking-[0.01em] text-[#FFFFFF] transition-opacity duration-150 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:bg-[#FAFAFA] dark:text-[#000000] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
             >
-              {copied ? (
-                <>
-                  <span>Copied</span>
-                  <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
-                </>
-              ) : (
-                <>
-                  <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Email</span>
-                </>
-              )}
+              <MessageCircle className="h-4 w-4" strokeWidth={1.9} />
+              <span>Message</span>
             </button>
-
-            <a
-              href={INTRO_VIDEO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
-            >
-              <span>60s Intro</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#666666] dark:text-[#A8A8A8]" strokeWidth={1.75} />
-            </a>
           </div>
         </div>
       </div>
@@ -166,6 +188,11 @@ export default function ProfileHeader() {
           </Link>
         ))}
       </nav>
+
+      <MessageDialog
+        open={messageOpen}
+        onClose={() => setMessageOpen(false)}
+      />
     </section>
   );
 }

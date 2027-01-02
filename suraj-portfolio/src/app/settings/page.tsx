@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageTransition from "@/components/layout/PageTransition";
 import AppearanceSettings from "@/components/settings/AppearanceSettings";
+import FeedbackDialog from "@/components/settings/FeedbackDialog";
 
 export const metadata: Metadata = {
   title: "Settings",
@@ -17,6 +18,7 @@ export default function SettingsPage() {
       </div>
 
       <AppearanceSettings />
+      <FeedbackDialog />
     </PageTransition>
   );
 }
