@@ -26,6 +26,9 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
   const phoneAnchorRef = useRef<HTMLDivElement | null>(null);
   const phoneRef = useRef<HTMLDivElement | null>(null);
   const phoneScreenRef = useRef<HTMLDivElement | null>(null);
+  const wireframeRef = useRef<HTMLDivElement | null>(null);
+  const homeIndicatorRef = useRef<HTMLDivElement | null>(null);
+  const fingersRef = useRef<SVGSVGElement | null>(null);
   const promptRef = useRef<HTMLDivElement | null>(null);
   const skipRef = useRef<HTMLButtonElement | null>(null);
   const islandRef = useRef<HTMLDivElement | null>(null);
@@ -57,6 +60,9 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
     const phoneAnchor = phoneAnchorRef.current;
     const phone = phoneRef.current;
     const phoneScreen = phoneScreenRef.current;
+    const wireframe = wireframeRef.current;
+    const homeIndicator = homeIndicatorRef.current;
+    const fingers = fingersRef.current;
     const prompt = promptRef.current;
     const skipBtn = skipRef.current;
     const island = islandRef.current;
@@ -73,6 +79,9 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
       !phoneAnchor ||
       !phone ||
       !phoneScreen ||
+      !wireframe ||
+      !homeIndicator ||
+      !fingers ||
       !prompt ||
       !skipBtn ||
       !island
@@ -135,8 +144,11 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
         gsap.set(skyRoot, { opacity: 1 });
         gsap.set(farCloud, { x: 0, y: 0, scale: 1 });
         gsap.set(nearCloud, { x: 0, y: 0, scale: 1 });
+        gsap.set(wireframe, { opacity: 1 });
+        gsap.set(homeIndicator, { opacity: 1 });
+        gsap.set(fingers, { opacity: 1 });
         gsap.set(profileContent, {
-          scale: 0.94,
+          scale: 0.96,
           opacity: 0,
           transformOrigin: "50% 28%",
         });
@@ -184,15 +196,15 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
           },
         });
 
-        // 0% -> 30%: fade out prompt text, cue, dynamic island & early skip button
+        // 12% -> 36%: dissolve wireframe, prompt text, cue & home bar before phone zooms past ~1.8x
         tl.to(
-          prompt,
+          [prompt, wireframe, homeIndicator],
           {
             opacity: 0,
-            duration: 0.28,
+            duration: 0.24,
             ease: "power2.out",
           },
-          0
+          0.12
         )
           .to(
             skipBtn,
@@ -207,10 +219,20 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
             island,
             {
               opacity: 0,
-              duration: 0.26,
+              duration: 0.24,
               ease: "power1.out",
             },
-            0.04
+            0.06
+          )
+          // 28% -> 48%: fade foreground gripping fingers so magnified outlines never linger
+          .to(
+            fingers,
+            {
+              opacity: 0,
+              duration: 0.2,
+              ease: "power2.in",
+            },
+            0.28
           );
 
         // 0% -> 68%: Halftone sky 2-layer scroll parallax
@@ -284,24 +306,24 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
           0
         );
 
-        // 62% -> 92%: Real profile UI emerges IN PLACE directly out of the phone screen
+        // 58% -> 86%: Real profile UI emerges IN PLACE directly out of the pure phone screen
         tl.to(
           profileContent,
           {
             scale: 1,
             opacity: 1,
-            duration: 0.3,
+            duration: 0.28,
             ease: "power2.out",
           },
-          0.62
+          0.58
         ).to(
           overlay,
           {
             opacity: 0,
-            duration: 0.28,
+            duration: 0.26,
             ease: "power2.out",
           },
-          0.64
+          0.6
         );
 
         ScrollTrigger.refresh();
@@ -438,9 +460,11 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
 
                   {/* Ultra-subtle faint monochrome profile wireframe lines */}
                   <div
+                    ref={wireframeRef}
                     aria-hidden="true"
-                    className="flex flex-1 flex-col px-[8%] pt-[10%] opacity-[0.06] dark:opacity-[0.09]"
+                    className="flex flex-1 flex-col"
                   >
+                    <div className="flex flex-1 flex-col px-[8%] pt-[10%] opacity-[0.06] dark:opacity-[0.09]">
                     <div className="flex items-center gap-[8%]">
                       <div className="aspect-square w-[22%] shrink-0 rounded-full border border-[#0A0A0A] bg-[#0A0A0A] dark:border-[#FAFAFA] dark:bg-[#FAFAFA]" />
                       <div className="flex-1 space-y-1.5">
@@ -491,6 +515,7 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
                         />
                       ))}
                     </div>
+                    </div>
                   </div>
 
                   {/* Centered Scroll to reveal cue */}
@@ -511,13 +536,17 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
 
                   {/* Home indicator bar */}
                   <div
+                    ref={homeIndicatorRef}
                     aria-hidden="true"
                     className="relative z-10 mx-auto mb-[4%] h-[3px] w-[36%] rounded-full bg-[#0A0A0A]/20 dark:bg-[#FAFAFA]/25"
                   />
                 </div>
 
                 {/* Foreground curled fingertips & thumb locked 1:1 to phoneRef transform (desktop only) */}
-                <HeroCharacterFingers className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full md:block" />
+                <HeroCharacterFingers
+                  ref={fingersRef}
+                  className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full md:block"
+                />
               </div>
             </div>
           </div>
