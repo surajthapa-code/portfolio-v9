@@ -100,30 +100,50 @@ export function BotFace({ className = "", label }: BotFaceProps) {
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
-      {/* Left ear */}
+      {/* Left ear — deeper warm terracotta gradient for subtle depth */}
       <div
-        className="absolute left-[4px] top-[2px] z-0 h-[8px] w-[7px] -rotate-[18deg] rounded-t-full border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:-translate-y-[0.5px] group-hover:-rotate-[24deg] dark:border-[#FAFAFA] dark:bg-[#121212]"
+        className="absolute left-[4px] top-[2px] z-0 h-[8px] w-[7px] -rotate-[18deg] rounded-t-full border border-[#9E351A]/60 shadow-[inset_0_1px_1px_rgba(255,210,192,0.45)] transition-transform duration-200 ease-out group-hover:-translate-y-[0.5px] group-hover:-rotate-[24deg] dark:border-[#FF9A76]/30"
+        style={{
+          background: "linear-gradient(160deg, #E76F51 0%, #B83E1E 100%)",
+        }}
         aria-hidden="true"
       />
 
-      {/* Right ear */}
+      {/* Right ear — deeper warm terracotta gradient for subtle depth */}
       <div
-        className="absolute right-[4px] top-[2px] z-0 h-[8px] w-[7px] rotate-[18deg] rounded-t-full border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:-translate-y-[0.5px] group-hover:rotate-[24deg] dark:border-[#FAFAFA] dark:bg-[#121212]"
+        className="absolute right-[4px] top-[2px] z-0 h-[8px] w-[7px] rotate-[18deg] rounded-t-full border border-[#9E351A]/60 shadow-[inset_0_1px_1px_rgba(255,210,192,0.45)] transition-transform duration-200 ease-out group-hover:-translate-y-[0.5px] group-hover:rotate-[24deg] dark:border-[#FF9A76]/30"
+        style={{
+          background: "linear-gradient(160deg, #E76F51 0%, #B83E1E 100%)",
+        }}
         aria-hidden="true"
       />
 
-      {/* Rounded head shell */}
+      {/* Rounded head shell — 3-tone dimensional Warm Coral-Orange */}
       <div
         ref={headRef}
-        className="relative z-10 flex h-[21px] w-[26px] items-center justify-center overflow-hidden rounded-[9.5px] border-[1.5px] border-black bg-white transition-[transform,box-shadow] duration-200 ease-out group-hover:scale-[1.04] group-hover:ring-2 group-hover:ring-accent-bright/60 dark:border-[#FAFAFA] dark:bg-[#121212]"
+        className="relative z-10 flex h-[21px] w-[26px] items-center justify-center overflow-hidden rounded-[9.5px] border border-[#B84021]/60 shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.45),inset_0_-2px_3px_rgba(115,26,8,0.32),0_4px_12px_rgba(231,111,81,0.28),0_1px_2px_rgba(0,0,0,0.14)] transition-[transform,box-shadow] duration-200 ease-out group-hover:scale-[1.04] group-hover:shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.5),inset_0_-2px_3px_rgba(115,26,8,0.32),0_6px_16px_rgba(231,111,81,0.38),0_2px_4px_rgba(0,0,0,0.16)] dark:border-[#FF9A76]/35"
+        style={{
+          background:
+            "linear-gradient(145deg, #FF9A76 0%, #E76F51 48%, #C44929 100%)",
+        }}
         aria-hidden="true"
       >
         {/* Eye-track wrapper receives cursor translation directly via rAF */}
         <div ref={trackRef} className="will-change-transform">
           {/* Inner wrapper handles hover scale separately from cursor tracking and blink scaleY */}
           <div className="flex items-center gap-[5px] transition-transform duration-200 ease-out group-hover:scale-[1.08]">
-            <div className="bot-face-eye h-[7px] w-[3.5px] rounded-full bg-black dark:bg-[#FAFAFA]" />
-            <div className="bot-face-eye h-[7px] w-[3.5px] rounded-full bg-black dark:bg-[#FAFAFA]" />
+            <div className="bot-face-eye relative h-[7px] w-[3.5px] rounded-full bg-[#140C09]">
+              <span
+                aria-hidden="true"
+                className="absolute left-[0.5px] top-[1px] h-[2px] w-[2px] rounded-full bg-white/95"
+              />
+            </div>
+            <div className="bot-face-eye relative h-[7px] w-[3.5px] rounded-full bg-[#140C09]">
+              <span
+                aria-hidden="true"
+                className="absolute left-[0.5px] top-[1px] h-[2px] w-[2px] rounded-full bg-white/95"
+              />
+            </div>
           </div>
         </div>
       </div>
