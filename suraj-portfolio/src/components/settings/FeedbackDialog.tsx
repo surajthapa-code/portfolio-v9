@@ -58,8 +58,11 @@ export default function FeedbackDialog() {
     if (!open) return;
 
     openedAtRef.current = Date.now();
-    const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new CustomEvent("lenis:stop"));
 
     const focusTimer = window.setTimeout(() => {
       emailRef.current?.focus();
@@ -76,7 +79,9 @@ export default function FeedbackDialog() {
     return () => {
       window.clearTimeout(focusTimer);
       window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      window.dispatchEvent(new CustomEvent("lenis:start"));
     };
   }, [open, handleClose]);
 
@@ -159,6 +164,7 @@ export default function FeedbackDialog() {
           <AnimatePresence>
             {open && (
               <div
+                data-lenis-prevent
                 className="fixed inset-0 z-[100] flex items-center justify-center p-4"
                 role="dialog"
                 aria-modal="true"
@@ -174,11 +180,12 @@ export default function FeedbackDialog() {
                 />
 
                 <motion.div
+                  data-lenis-prevent
                   initial={{ opacity: 0, scale: 0.96, y: 8 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97, y: 6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 shadow-2xl dark:border-[#262626] dark:bg-[#121212]"
+                  className="relative z-10 max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 shadow-2xl dark:border-[#262626] dark:bg-[#121212]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>

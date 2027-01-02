@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Film } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import PageTransition from "@/components/layout/PageTransition";
 import { getProjectBySlug, PROJECTS } from "@/data/projects";
 
@@ -91,21 +91,8 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
         </div>
       </div>
 
-      {/* Media Placeholder Slot */}
-      <div className="my-10 rounded-2xl border border-dashed border-[#E5E5E5] bg-[#FFFFFF] px-6 py-12 text-center dark:border-[#262626] dark:bg-[#121212]">
-        <Film className="mx-auto mb-3 h-5 w-5 text-[#666666] dark:text-[#A8A8A8]" />
-        <div className="text-sm font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
-          Media Placeholder Slot
-        </div>
-        <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
-          Add <code className="rounded border border-[#E5E5E5] px-1.5 py-0.5 dark:border-[#262626]">mediaUrl</code> to{" "}
-          <code className="rounded border border-[#E5E5E5] px-1.5 py-0.5 dark:border-[#262626]">{project.slug}</code> in{" "}
-          <code className="rounded border border-[#E5E5E5] px-1.5 py-0.5 dark:border-[#262626]">src/data/projects.ts</code> to drop in GitHub links, project screenshots, or reels here.
-        </p>
-      </div>
-
       {/* Next Proof */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-8 dark:border-[#262626]">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-8 dark:border-[#262626]">
         <span className="text-xs uppercase tracking-[0.14em] text-[#666666] dark:text-[#A8A8A8]">
           Next
         </span>

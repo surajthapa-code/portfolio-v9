@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PROJECT_CATEGORIES, PROJECTS } from "@/data/projects";
 
 export default function WorkArchiveClient() {
@@ -93,16 +93,6 @@ export default function WorkArchiveClient() {
             </motion.article>
           ))}
         </AnimatePresence>
-      </div>
-
-      {/* Future Proof Placeholder Card */}
-      <div className="mt-10 rounded-2xl border border-dashed border-[#E5E5E5] bg-[#FFFFFF] px-6 py-10 text-center dark:border-[#262626] dark:bg-[#121212]">
-        <div className="mx-auto mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E5] text-[#0A0A0A] dark:border-[#262626] dark:text-[#FAFAFA]">
-          <Plus className="h-4 w-4" />
-        </div>
-        <h3 className="text-sm font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
-          Next proof goes here
-        </h3>
       </div>
     </div>
   );

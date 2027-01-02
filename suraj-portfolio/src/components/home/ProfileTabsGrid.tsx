@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowUpRight,
   Bookmark,
@@ -263,7 +264,12 @@ export default function ProfileTabsGrid({
 }: ProfileTabsGridProps) {
   const [activeTab, setActiveTab] = useState<ProfileTab>("posts");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
   const activeReels = REELS_SLOTS.filter((reel) => Boolean(reel.videoUrl.trim()));
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const selectedPost = selectedSlug
     ? PINNED_POSTS.find((p) => p.slug === selectedSlug) ?? null
@@ -281,12 +287,17 @@ export default function ProfileTabsGrid({
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new CustomEvent("lenis:stop"));
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      window.dispatchEvent(new CustomEvent("lenis:start"));
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedSlug]);
@@ -389,15 +400,6 @@ export default function ProfileTabsGrid({
                   <div className="mt-auto">
                     <p className="tabular-nums text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
                       {post.stat}
-                    </p>
-                    <p
-                      className={`mt-1 text-[11px] font-medium uppercase tracking-[0.08em] ${
-                        skyGlass
-                          ? "text-[#2B3B48] dark:text-[#C8D6E0]"
-                          : "text-[#666666] dark:text-[#A8A8A8]"
-                      }`}
-                    >
-                      Proof image slot
                     </p>
                   </div>
                 </div>
@@ -566,106 +568,121 @@ export default function ProfileTabsGrid({
         )}
       </div>
 
-      {/* Post detail modal overlay */}
-      {selectedPost && selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="post-modal-title"
-          onClick={() => setSelectedSlug(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0A0A]/70 p-4 dark:bg-black/80 sm:p-6"
-        >
-          <div
-            onClick={(event) => event.stopPropagation()}
-            className="relative grid max-h-[90vh] w-full max-w-3xl grid-cols-1 overflow-y-auto rounded-2xl border border-[#0A0A0A] bg-[#FFFFFF] dark:border-[#262626] dark:bg-[#121212] md:grid-cols-2"
-          >
-            {/* Close button */}
-            <button
-              type="button"
+      {/* Post detail modal overlay rendered via portal directly into document.body */}
+      {mounted && selectedPost && selectedProject
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="post-modal-title"
+              data-lenis-prevent
               onClick={() => setSelectedSlug(null)}
-              aria-label="Close modal"
-              className="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] dark:border-[#262626] dark:bg-black dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA]"
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0A0A]/70 p-4 backdrop-blur-sm dark:bg-black/80 sm:p-6"
             >
-              <X className="h-4 w-4" strokeWidth={1.75} />
-            </button>
-
-            {/* Left visual/proof slot */}
-            <div className="flex flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-7 dark:border-[#262626] dark:bg-[#0A0A0A] md:border-b-0 md:border-r">
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.1em] text-accent">
-                  {selectedProject.category} · {selectedProject.year}
-                </span>
-                <Pin className="h-3.5 w-3.5 rotate-45 text-complement" strokeWidth={2} />
-              </div>
-
-              <div className="my-10 md:my-0">
-                <p className="tabular-nums text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-4xl">
-                  {selectedPost.stat}
-                </p>
-                <p className="mt-2 text-sm text-[#666666] dark:text-[#A8A8A8]">
-                  {selectedPost.subtitle}
-                </p>
-              </div>
-
-              <div className="rounded-lg border border-dashed border-[#D4D4D4] bg-[#FFFFFF] px-3.5 py-2.5 text-[11px] font-medium text-[#666666] dark:border-[#262626] dark:bg-[#121212] dark:text-[#A8A8A8]">
-                Visual proof slot — drop screenshot or reel frame here
-              </div>
-            </div>
-
-            {/* Right breakdown */}
-            <div className="flex flex-col justify-between p-7">
-              <div className="space-y-4">
-                <h2
-                  id="post-modal-title"
-                  className="pr-8 text-xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]"
+              <div
+                data-lenis-prevent
+                onClick={(event) => event.stopPropagation()}
+                className="relative grid max-h-[85vh] w-full max-w-3xl grid-cols-1 overflow-y-auto rounded-2xl border border-[#0A0A0A] bg-[#FFFFFF] dark:border-[#262626] dark:bg-[#121212] md:grid-cols-2"
+              >
+                {/* Close button */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlug(null)}
+                  aria-label="Close modal"
+                  className="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] dark:border-[#262626] dark:bg-black dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA]"
                 >
-                  {selectedProject.title}
-                </h2>
+                  <X className="h-4 w-4" strokeWidth={1.75} />
+                </button>
 
-                <div className="space-y-3 text-xs leading-relaxed">
-                  <div>
-                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
-                      Challenge
-                    </p>
-                    <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
-                      {selectedProject.challenge}
-                    </p>
+                {/* Left visual/proof slot */}
+                <div className="flex flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-7 dark:border-[#262626] dark:bg-[#0A0A0A] md:border-b-0 md:border-r">
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.1em] text-accent">
+                      {selectedProject.category} · {selectedProject.year}
+                    </span>
+                    <Pin className="h-3.5 w-3.5 rotate-45 text-complement" strokeWidth={2} />
                   </div>
 
-                  <div>
-                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
-                      Approach
-                    </p>
-                    <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
-                      {selectedProject.approach}
-                    </p>
+                  <div className="my-8 flex flex-col gap-6 md:my-0">
+                    <ProofCardGraphic slug={selectedProject.slug} />
+                    <div>
+                      <p className="tabular-nums text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-4xl">
+                        {selectedPost.stat}
+                      </p>
+                      <p className="mt-2 text-sm text-[#666666] dark:text-[#A8A8A8]">
+                        {selectedPost.subtitle}
+                      </p>
+                    </div>
                   </div>
 
-                  <div>
-                    <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
-                      Outcome
-                    </p>
-                    <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
-                      {selectedProject.outcome}
-                    </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-medium text-accent"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right breakdown */}
+                <div className="flex flex-col justify-between p-7">
+                  <div className="space-y-4">
+                    <h2
+                      id="post-modal-title"
+                      className="pr-8 text-xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]"
+                    >
+                      {selectedProject.title}
+                    </h2>
+
+                    <div className="space-y-3 text-xs leading-relaxed">
+                      <div>
+                        <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
+                          Challenge
+                        </p>
+                        <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
+                          {selectedProject.challenge}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
+                          Approach
+                        </p>
+                        <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
+                          {selectedProject.approach}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#FAFAFA]">
+                          Outcome
+                        </p>
+                        <p className="mt-1 text-[#666666] dark:text-[#A8A8A8]">
+                          {selectedProject.outcome}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex items-center gap-3 border-t border-[#E5E5E5] pt-4 dark:border-[#262626]">
+                    <Link
+                      href={`/work/${selectedProject.slug}`}
+                      onClick={() => setSelectedSlug(null)}
+                      className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-medium text-accent-fg transition-colors hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#121212]"
+                    >
+                      <span>Open full case study</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </Link>
                   </div>
                 </div>
               </div>
-
-              <div className="mt-6 flex items-center gap-3 border-t border-[#E5E5E5] pt-4 dark:border-[#262626]">
-                <Link
-                  href={`/work/${selectedProject.slug}`}
-                  onClick={() => setSelectedSlug(null)}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-medium text-accent-fg transition-colors hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#121212]"
-                >
-                  <span>Open full case study</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </div>,
+            document.body
+          )
+        : null}
     </section>
   );
 }

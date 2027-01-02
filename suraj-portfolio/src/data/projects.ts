@@ -1,4 +1,4 @@
-import type { ProjectCaseStudy, ProjectCategory, ShowcaseSlot } from "@/types/portfolio";
+import type { ProjectCaseStudy, ProjectCategory } from "@/types/portfolio";
 
 export const PROJECT_CATEGORIES: readonly ("All" | ProjectCategory)[] = [
   "All",
@@ -71,23 +71,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "End-to-End Product Thinking",
     ],
     tags: ["Full-Stack", "Web Development", "Hackathons"],
-  },
-];
-
-export const SHOWCASE_SLOTS: ShowcaseSlot[] = [
-  {
-    id: "slot-reel",
-    title: "Featured Reel / Video Proof Slot",
-    subtitle:
-      "Add an embedded Instagram Reel, YouTube Short, or client video breakdown by updating src/data/projects.ts.",
-    kind: "video",
-  },
-  {
-    id: "slot-analytics",
-    title: "Analytics Screenshot / Result Slot",
-    subtitle:
-      "Drop Instagram Insights, YouTube retention graphs, or sales proof screenshots into public/proof/.",
-    kind: "analytics",
   },
 ];
 

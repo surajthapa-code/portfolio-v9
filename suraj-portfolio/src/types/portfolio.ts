@@ -47,13 +47,6 @@ export interface ProjectCaseStudy {
   externalLink?: string;
 }
 
-export interface ShowcaseSlot {
-  id: string;
-  title: string;
-  subtitle: string;
-  kind: "video" | "analytics" | "case-study";
-}
-
 export interface TimelineEntry {
   year: string;
   title: string;
