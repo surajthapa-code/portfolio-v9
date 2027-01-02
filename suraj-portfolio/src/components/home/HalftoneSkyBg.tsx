@@ -209,6 +209,7 @@ export interface HalftoneSkyBgProps {
   farLayerRef?: RefObject<HTMLDivElement>;
   nearLayerRef?: RefObject<HTMLDivElement>;
   className?: string;
+  scrollParallax?: boolean;
 }
 
 export default function HalftoneSkyBg({
@@ -216,16 +217,24 @@ export default function HalftoneSkyBg({
   farLayerRef,
   nearLayerRef,
   className = "inset-0",
+  scrollParallax = false,
 }: HalftoneSkyBgProps) {
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const internalFarRef = useRef<HTMLDivElement | null>(null);
+  const internalNearRef = useRef<HTMLDivElement | null>(null);
   const farCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const nearCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [inView, setInView] = useState(true);
 
-  // Pause gentle CSS ambient drift when scrolled off-screen
+  // Pause gentle CSS ambient drift when scrolled off-screen (never pause for fixed scrollParallax backdrop)
   useEffect(() => {
+    if (scrollParallax) {
+      setInView(true);
+      return;
+    }
+
     const target = wrapperRef.current;
     if (!target || typeof IntersectionObserver === "undefined") return;
 
@@ -238,7 +247,75 @@ export default function HalftoneSkyBg({
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, []);
+  }, [scrollParallax]);
+
+  // Live passive scroll-linked 2-layer parallax (zero React state re-renders)
+  useEffect(() => {
+    if (!scrollParallax) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let rafId: number | null = null;
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+
+    const applyParallax = () => {
+      const farEl = internalFarRef.current;
+      const nearEl = internalNearRef.current;
+      const diff = targetY - currentY;
+      currentY += diff * 0.14;
+
+      const settled = Math.abs(diff) < 0.25;
+      if (settled) currentY = targetY;
+
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const progress = Math.max(0, Math.min(1, currentY / maxScroll));
+
+      if (farEl) {
+        const fx = -Math.min(48, Math.max(0, currentY * 0.04));
+        const fy = -Math.min(90, Math.max(0, currentY * 0.08));
+        const fs = 1 + progress * 0.05;
+        farEl.style.transform = `translate3d(${fx.toFixed(2)}px, ${fy.toFixed(2)}px, 0) scale(${fs.toFixed(4)})`;
+      }
+
+      if (nearEl) {
+        const nx = -Math.min(92, Math.max(0, currentY * 0.09));
+        const ny = -Math.min(150, Math.max(0, currentY * 0.16));
+        const ns = 1 + progress * 0.1;
+        nearEl.style.transform = `translate3d(${nx.toFixed(2)}px, ${ny.toFixed(2)}px, 0) scale(${ns.toFixed(4)})`;
+      }
+
+      if (!settled) {
+        rafId = window.requestAnimationFrame(applyParallax);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const schedule = () => {
+      targetY = window.scrollY;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(applyParallax);
+      }
+    };
+
+    applyParallax();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [scrollParallax]);
 
   // Render crisp Retina/4K fine halftone dot-matrix cumulus clouds
   useEffect(() => {
@@ -273,17 +350,37 @@ export default function HalftoneSkyBg({
     }
   };
 
+  const setFarRef = (node: HTMLDivElement | null) => {
+    internalFarRef.current = node;
+    if (farLayerRef && "current" in farLayerRef) {
+      (farLayerRef as { current: HTMLDivElement | null }).current = node;
+    }
+  };
+
+  const setNearRef = (node: HTMLDivElement | null) => {
+    internalNearRef.current = node;
+    if (nearLayerRef && "current" in nearLayerRef) {
+      (nearLayerRef as { current: HTMLDivElement | null }).current = node;
+    }
+  };
+
   const driftPlayState = inView ? "running" : "paused";
+
+  const hasExplicitPosition = /\b(fixed|absolute|sticky|relative)\b/.test(
+    className
+  );
 
   return (
     <div
       ref={setRootRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute z-0 select-none overflow-hidden ${className}`.trim()}
+      className={`pointer-events-none ${
+        hasExplicitPosition ? "" : "absolute"
+      } z-0 select-none overflow-hidden ${className}`.trim()}
     >
-      {/* Far sky gradient + far halftone cumulus layer (GSAP drives parallax transform here) */}
+      {/* Far sky gradient + far halftone cumulus layer (GSAP or live scroll parallax) */}
       <div
-        ref={farLayerRef}
+        ref={setFarRef}
         className="pointer-events-none absolute -inset-[12%] will-change-transform"
         style={{
           background: isDark
@@ -299,9 +396,9 @@ export default function HalftoneSkyBg({
         </div>
       </div>
 
-      {/* Closer foreground halftone cloud layer (faster GSAP scroll parallax) */}
+      {/* Closer foreground halftone cloud layer (faster parallax) */}
       <div
-        ref={nearLayerRef}
+        ref={setNearRef}
         className="pointer-events-none absolute -inset-[14%] will-change-transform"
       >
         <div

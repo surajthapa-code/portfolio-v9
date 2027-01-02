@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const FOOTER_LINKS = [
   {
@@ -16,8 +20,32 @@ const FOOTER_LINKS = [
 ] as const;
 
 export default function Footer() {
+  const pathname = usePathname();
+  const [skyGlass, setSkyGlass] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setSkyGlass(false);
+      return;
+    }
+
+    const sync = () => {
+      setSkyGlass(document.documentElement.dataset.profileSkyGlass === "true");
+    };
+
+    sync();
+    window.addEventListener("hero-sky-change", sync);
+    return () => window.removeEventListener("hero-sky-change", sync);
+  }, [pathname]);
+
   return (
-    <footer className="border-t border-[#E5E5E5] bg-[#FFFFFF] pb-16 transition-colors duration-200 dark:border-[#262626] dark:bg-black md:pb-0 md:pl-[88px]">
+    <footer
+      className={`relative z-10 border-t pb-16 transition-colors duration-200 md:pb-0 md:pl-[88px] ${
+        skyGlass
+          ? "border-white/50 bg-white/60 backdrop-blur-[12px] backdrop-saturate-[150%] dark:border-white/15 dark:bg-[#040D14]/65"
+          : "border-[#E5E5E5] bg-[#FFFFFF] dark:border-[#262626] dark:bg-black"
+      }`}
+    >
       <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-6 py-10 sm:flex-row sm:items-center">
         <Link
           href="/"
@@ -26,7 +54,13 @@ export default function Footer() {
           Suraj
         </Link>
 
-        <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#666666] dark:text-[#A8A8A8]">
+        <div
+          className={`flex flex-wrap items-center gap-6 text-xs font-medium ${
+            skyGlass
+              ? "text-[#2B3B48] dark:text-[#C8D6E0]"
+              : "text-[#666666] dark:text-[#A8A8A8]"
+          }`}
+        >
           <a
             href="mailto:surajthapa7787@gmail.com"
             className="transition-colors hover:text-[#0A0A0A] dark:hover:text-[#FAFAFA]"

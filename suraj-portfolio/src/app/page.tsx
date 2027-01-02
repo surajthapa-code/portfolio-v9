@@ -1,12 +1,5 @@
-import PhoneZoomIntro from "@/components/home/PhoneZoomIntro";
-import ProfileHeader from "@/components/home/ProfileHeader";
-import ProfileTabsGrid from "@/components/home/ProfileTabsGrid";
+import HomeProfileClient from "@/components/home/HomeProfileClient";
 
 export default function HomePage() {
-  return (
-    <PhoneZoomIntro>
-      <ProfileHeader />
-      <ProfileTabsGrid />
-    </PhoneZoomIntro>
-  );
+  return <HomeProfileClient />;
 }

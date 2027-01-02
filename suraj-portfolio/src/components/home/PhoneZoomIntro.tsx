@@ -12,9 +12,13 @@ import HalftoneSkyBg from "@/components/home/HalftoneSkyBg";
 
 export interface PhoneZoomIntroProps {
   children: ReactNode;
+  skyGlass?: boolean;
 }
 
-export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
+export default function PhoneZoomIntro({
+  children,
+  skyGlass = false,
+}: PhoneZoomIntroProps) {
   const profilePinRef = useRef<HTMLDivElement | null>(null);
   const profileContentRef = useRef<HTMLDivElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -36,11 +40,13 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
 
   useEffect(() => {
     const setHeroSky = (active: boolean) => {
-      const next = active ? "true" : "false";
+      const effective =
+        active || document.documentElement.dataset.profileSkyGlass === "true";
+      const next = effective ? "true" : "false";
       if (document.documentElement.dataset.heroSky === next) return;
       document.documentElement.dataset.heroSky = next;
       window.dispatchEvent(
-        new CustomEvent("hero-sky-change", { detail: active })
+        new CustomEvent("hero-sky-change", { detail: effective })
       );
     };
 
@@ -181,7 +187,17 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
             onUpdate: (self) => {
               scrollEndRef.current = self.end;
               const introDone = self.progress >= 0.92;
+              const revealSettled = self.progress >= 0.88;
               const skipHidden = self.progress >= 0.16;
+
+              // Clear transform/will-change once revealed so backdrop-filter composites cleanly against fixed sky
+              if (revealSettled) {
+                profileContent.style.transform = "none";
+                profileContent.style.opacity = "1";
+                profileContent.style.willChange = "auto";
+              } else {
+                profileContent.style.willChange = "transform, opacity";
+              }
 
               // Transition floating Liquid Glass rail right as the phone screen fills the viewport
               setHeroSky(self.progress < 0.68);
@@ -337,9 +353,11 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
   }, []);
 
   const handleSkip = () => {
-    document.documentElement.dataset.heroSky = "false";
+    const keepGlass =
+      document.documentElement.dataset.profileSkyGlass === "true";
+    document.documentElement.dataset.heroSky = keepGlass ? "true" : "false";
     window.dispatchEvent(
-      new CustomEvent("hero-sky-change", { detail: false })
+      new CustomEvent("hero-sky-change", { detail: keepGlass })
     );
 
     const skipBtn = skipRef.current;
@@ -363,16 +381,24 @@ export default function PhoneZoomIntro({ children }: PhoneZoomIntroProps) {
   };
 
   return (
-    <div className="relative w-full bg-[#FFFFFF] text-[#0A0A0A] transition-colors duration-200 dark:bg-black dark:text-[#FAFAFA]">
+    <div
+      className={`relative w-full transition-colors duration-200 ${
+        skyGlass
+          ? "bg-transparent text-white"
+          : "bg-[#FFFFFF] text-[#0A0A0A] dark:bg-black dark:text-[#FAFAFA]"
+      }`}
+    >
       {/* Pinned real profile UI — sits IN PLACE directly behind the expanding phone screen */}
       <div
         ref={profilePinRef}
         id="profile-section"
-        className="relative z-10 min-h-[100dvh] w-full bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
+        className={`relative z-10 min-h-[100dvh] w-full transition-colors duration-200 ${
+          skyGlass ? "bg-transparent" : "bg-[#FFFFFF] dark:bg-black"
+        }`}
       >
         <div
           ref={profileContentRef}
-          className="w-full will-change-transform md:pl-[88px]"
+          className="w-full md:pl-[88px]"
         >
           {children}
         </div>

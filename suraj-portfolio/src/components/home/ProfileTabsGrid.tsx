@@ -254,7 +254,13 @@ function ProofCardGraphic({ slug }: { slug: string }) {
   );
 }
 
-export default function ProfileTabsGrid() {
+export interface ProfileTabsGridProps {
+  skyGlass?: boolean;
+}
+
+export default function ProfileTabsGrid({
+  skyGlass = false,
+}: ProfileTabsGridProps) {
   const [activeTab, setActiveTab] = useState<ProfileTab>("posts");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const activeReels = REELS_SLOTS.filter((reel) => Boolean(reel.videoUrl.trim()));
@@ -288,207 +294,277 @@ export default function ProfileTabsGrid() {
   return (
     <section
       aria-label="Portfolio Feed"
-      className="mx-auto w-full max-w-4xl px-6 pb-20"
+      className="mx-auto mt-6 w-full max-w-4xl px-4 pb-20 transition-colors duration-200 sm:px-6"
     >
-      {/* Tab bar */}
       <div
-        role="tablist"
-        aria-label="Profile sections"
-        className="flex items-center justify-center gap-10 border-b border-[#E5E5E5] dark:border-[#262626] sm:gap-14"
+        className={`rounded-3xl border p-6 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 sm:p-8 ${
+          skyGlass
+            ? "liquid-glass-surface border-white/80 dark:border-white/20"
+            : "border-transparent bg-transparent"
+        }`}
       >
-        {TABS.map(({ id, label, Icon }) => {
-          const isActive = activeTab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-controls={`panel-${id}`}
-              id={`tab-${id}`}
-              onClick={() => setActiveTab(id)}
-              className={`-mb-px inline-flex items-center gap-2 border-b-2 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
-                isActive
-                  ? "border-accent text-accent"
-                  : "border-transparent text-[#666666] hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:text-[#FAFAFA]"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" strokeWidth={isActive ? 2 : 1.75} />
-              <span>{label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Posts panel (default) */}
-      {activeTab === "posts" && (
+        {/* Tab bar */}
         <div
-          role="tabpanel"
-          id="panel-posts"
-          aria-labelledby="tab-posts"
-          className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3"
+          role="tablist"
+          aria-label="Profile sections"
+          className={`flex items-center justify-center gap-10 border-b sm:gap-14 ${
+            skyGlass
+              ? "border-[#0B63B8]/15 dark:border-white/15"
+              : "border-[#E5E5E5] dark:border-[#262626]"
+          }`}
         >
-          {PINNED_POSTS.map((post) => (
-            <button
-              key={post.slug}
-              type="button"
-              onClick={() => setSelectedSlug(post.slug)}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] text-left transition-colors duration-150 hover:border-accent-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border dark:focus-visible:ring-offset-black"
-            >
-              {/* Subtle image-ready area */}
-              <div className="relative flex aspect-[4/3] w-full flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-4 transition-colors duration-150 group-hover:bg-[#EFEFEF] dark:border-[#262626] dark:bg-[#0A0A0A] dark:group-hover:bg-[#1A1A1A]">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-accent">
-                    {post.label}
-                  </span>
-                  <span
-                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-complement dark:border-[#262626] dark:bg-[#121212]"
-                    aria-label="Pinned post"
-                  >
-                    <Pin className="h-3 w-3 rotate-45" strokeWidth={2} />
-                  </span>
-                </div>
-
-                <div className="my-2 flex flex-1 items-center">
-                  <ProofCardGraphic slug={post.slug} />
-                </div>
-
-                <div className="mt-auto">
-                  <p className="tabular-nums text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
-                    {post.stat}
-                  </p>
-                  <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#A8A8A8]">
-                    Proof image slot
-                  </p>
-                </div>
-              </div>
-
-              {/* Card caption */}
-              <div className="flex flex-1 flex-col justify-between p-4">
-                <div>
-                  <h2 className="text-[15px] font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
-                    {post.title}
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
-                    {post.subtitle}
-                  </p>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between text-[11px] font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
-                  <span>View breakdown</span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 text-[#666666] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent dark:text-[#A8A8A8]"
-                    strokeWidth={1.75}
-                  />
-                </div>
-              </div>
-            </button>
-          ))}
+          {TABS.map(({ id, label, Icon }) => {
+            const isActive = activeTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={`panel-${id}`}
+                id={`tab-${id}`}
+                onClick={() => setActiveTab(id)}
+                className={`-mb-px inline-flex items-center gap-2 border-b-2 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
+                  isActive
+                    ? "border-accent text-accent"
+                    : skyGlass
+                      ? "border-transparent text-[#2B3B48] hover:text-[#0A0A0A] dark:text-[#C8D6E0] dark:hover:text-[#FAFAFA]"
+                      : "border-transparent text-[#666666] hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:text-[#FAFAFA]"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" strokeWidth={isActive ? 2 : 1.75} />
+                <span>{label}</span>
+              </button>
+            );
+          })}
         </div>
-      )}
 
-      {/* Reels panel */}
-      {activeTab === "reels" && (
-        <div
-          role="tabpanel"
-          id="panel-reels"
-          aria-labelledby="tab-reels"
-          className="mt-8"
-        >
-          {activeReels.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-accent dark:border-[#262626] dark:bg-[#121212]">
-                <Clapperboard className="h-7 w-7" strokeWidth={1.5} />
-              </div>
-              <h3 className="mt-5 text-base font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
-                No reels posted yet
-              </h3>
-              <p className="mt-1.5 text-sm text-[#666666] dark:text-[#A8A8A8]">
-                Short-form reels will show up here soon.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-              {activeReels.map((reel) => (
-                <a
-                  key={reel.id}
-                  href={reel.videoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex aspect-[9/16] flex-col justify-between rounded-xl border border-[#E5E5E5] bg-[#0A0A0A] p-5 text-[#FFFFFF] transition-colors duration-150 hover:border-accent-border hover:bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border dark:focus-visible:ring-offset-black"
+        {/* Posts panel (default) */}
+        {activeTab === "posts" && (
+          <div
+            role="tabpanel"
+            id="panel-posts"
+            aria-labelledby="tab-posts"
+            className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3"
+          >
+            {PINNED_POSTS.map((post) => (
+              <button
+                key={post.slug}
+                type="button"
+                onClick={() => setSelectedSlug(post.slug)}
+                className={`group flex flex-col overflow-hidden text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
+                  skyGlass
+                    ? "liquid-glass-surface rounded-2xl border-white/80 hover:border-accent-border dark:border-white/20 dark:hover:border-accent-border"
+                    : "rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border"
+                }`}
+              >
+                {/* Subtle image-ready area */}
+                <div
+                  className={`relative flex aspect-[4/3] w-full flex-col justify-between border-b p-4 transition-colors duration-150 ${
+                    skyGlass
+                      ? "border-[#0B63B8]/10 bg-white/45 group-hover:bg-white/60 dark:border-white/15 dark:bg-white/[0.05] dark:group-hover:bg-white/[0.10]"
+                      : "border-[#E5E5E5] bg-[#F5F5F5] group-hover:bg-[#EFEFEF] dark:border-[#262626] dark:bg-[#0A0A0A] dark:group-hover:bg-[#1A1A1A]"
+                  }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A3A3A3]">
-                      Reel
+                    <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-accent">
+                      {post.label}
                     </span>
+                    <span
+                      className={`flex h-6 w-6 items-center justify-center rounded-full border text-complement ${
+                        skyGlass
+                          ? "border-white/80 bg-white/70 dark:border-white/20 dark:bg-white/10"
+                          : "border-[#E5E5E5] bg-[#FFFFFF] dark:border-[#262626] dark:bg-[#121212]"
+                      }`}
+                      aria-label="Pinned post"
+                    >
+                      <Pin className="h-3 w-3 rotate-45" strokeWidth={2} />
+                    </span>
+                  </div>
+
+                  <div className="my-2 flex flex-1 items-center">
+                    <ProofCardGraphic slug={post.slug} />
+                  </div>
+
+                  <div className="mt-auto">
+                    <p className="tabular-nums text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
+                      {post.stat}
+                    </p>
+                    <p
+                      className={`mt-1 text-[11px] font-medium uppercase tracking-[0.08em] ${
+                        skyGlass
+                          ? "text-[#2B3B48] dark:text-[#C8D6E0]"
+                          : "text-[#666666] dark:text-[#A8A8A8]"
+                      }`}
+                    >
+                      Proof image slot
+                    </p>
+                  </div>
+                </div>
+
+                {/* Card caption */}
+                <div className="flex flex-1 flex-col justify-between p-4">
+                  <div>
+                    <h2 className="text-[15px] font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
+                      {post.title}
+                    </h2>
+                    <p
+                      className={`mt-1.5 text-xs leading-relaxed ${
+                        skyGlass
+                          ? "text-[#2B3B48] dark:text-[#C8D6E0]"
+                          : "text-[#666666] dark:text-[#A8A8A8]"
+                      }`}
+                    >
+                      {post.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between text-[11px] font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
+                    <span>View breakdown</span>
                     <ArrowUpRight
-                      className="h-4 w-4 text-[#A3A3A3] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-bright"
+                      className={`h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent ${
+                        skyGlass
+                          ? "text-[#2B3B48] dark:text-[#C8D6E0]"
+                          : "text-[#666666] dark:text-[#A8A8A8]"
+                      }`}
                       strokeWidth={1.75}
                     />
                   </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
 
-                  <div className="flex flex-col items-center gap-3 text-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF] text-[#0A0A0A] transition-transform duration-150 group-hover:scale-105">
-                      <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
-                      {reel.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A8A8A8]">
-                      {reel.caption}
-                    </p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Saved panel */}
-      {activeTab === "saved" && (
-        <div
-          role="tabpanel"
-          id="panel-saved"
-          aria-labelledby="tab-saved"
-          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2"
-        >
-          {SAVED_LINKS.map(({ id, title, handle, subtitle, href, Icon }) => (
-            <a
-              key={id}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between gap-6 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 transition-colors duration-150 hover:border-accent-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border dark:focus-visible:ring-offset-black"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-tint text-accent">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-                <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-[#666666] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent dark:text-[#A8A8A8]"
-                  strokeWidth={1.75}
-                />
-              </div>
-
-              <div>
-                <h3 className="text-base font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
-                  {title}
+        {/* Reels panel */}
+        {activeTab === "reels" && (
+          <div
+            role="tabpanel"
+            id="panel-reels"
+            aria-labelledby="tab-reels"
+            className="mt-8"
+          >
+            {activeReels.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-20 text-center">
+                <div
+                  className={`flex h-16 w-16 items-center justify-center rounded-full border text-accent ${
+                    skyGlass
+                      ? "border-white/80 bg-white/60 dark:border-white/20 dark:bg-white/10"
+                      : "border-[#E5E5E5] bg-[#FAFAFA] dark:border-[#262626] dark:bg-[#121212]"
+                  }`}
+                >
+                  <Clapperboard className="h-7 w-7" strokeWidth={1.5} />
+                </div>
+                <h3 className="mt-5 text-base font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
+                  No reels posted yet
                 </h3>
-                <p className="mt-0.5 text-xs font-medium text-accent">
-                  {handle}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#666666] dark:text-[#A8A8A8]">
-                  {subtitle}
+                <p
+                  className={`mt-1.5 text-sm ${
+                    skyGlass
+                      ? "text-[#2B3B48] dark:text-[#C8D6E0]"
+                      : "text-[#666666] dark:text-[#A8A8A8]"
+                  }`}
+                >
+                  Short-form reels will show up here soon.
                 </p>
               </div>
-            </a>
-          ))}
-        </div>
-      )}
+            ) : (
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                {activeReels.map((reel) => (
+                  <a
+                    key={reel.id}
+                    href={reel.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex aspect-[9/16] flex-col justify-between rounded-xl border border-[#E5E5E5] bg-[#0A0A0A] p-5 text-[#FFFFFF] transition-colors duration-150 hover:border-accent-border hover:bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border dark:focus-visible:ring-offset-black"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A3A3A3]">
+                        Reel
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-[#A3A3A3] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-bright"
+                        strokeWidth={1.75}
+                      />
+                    </div>
+
+                    <div className="flex flex-col items-center gap-3 text-center">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFFFFF]/30 bg-[#FFFFFF] text-[#0A0A0A] transition-transform duration-150 group-hover:scale-105">
+                        <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
+                        {reel.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#A8A8A8]">
+                        {reel.caption}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Saved panel */}
+        {activeTab === "saved" && (
+          <div
+            role="tabpanel"
+            id="panel-saved"
+            aria-labelledby="tab-saved"
+            className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2"
+          >
+            {SAVED_LINKS.map(({ id, title, handle, subtitle, href, Icon }) => (
+              <a
+                key={id}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group flex flex-col justify-between gap-6 p-6 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
+                  skyGlass
+                    ? "liquid-glass-surface rounded-2xl border-white/80 hover:border-accent-border dark:border-white/20 dark:hover:border-accent-border"
+                    : "rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-tint text-accent">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  </span>
+                  <ArrowUpRight
+                    className={`h-4 w-4 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent ${
+                      skyGlass
+                        ? "text-[#2B3B48] dark:text-[#C8D6E0]"
+                        : "text-[#666666] dark:text-[#A8A8A8]"
+                    }`}
+                    strokeWidth={1.75}
+                  />
+                </div>
+
+                <div>
+                  <h3 className="text-base font-semibold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
+                    {title}
+                  </h3>
+                  <p className="mt-0.5 text-xs font-medium text-accent">
+                    {handle}
+                  </p>
+                  <p
+                    className={`mt-2 text-xs leading-relaxed ${
+                      skyGlass
+                        ? "text-[#2B3B48] dark:text-[#C8D6E0]"
+                        : "text-[#666666] dark:text-[#A8A8A8]"
+                    }`}
+                  >
+                    {subtitle}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Post detail modal overlay */}
       {selectedPost && selectedProject && (
