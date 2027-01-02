@@ -10,7 +10,6 @@ export const SITE_CONFIG = {
   availabilityText: "Available for Creative Strategy & Content Growth Roles",
   location: "Punjab, India",
   workScope: "Remote Worldwide & India",
-  email: "surajthapa7787@gmail.com",
   introVideoUrl: "https://lnkd.in/p/eV8xwx79",
 } as const;
 

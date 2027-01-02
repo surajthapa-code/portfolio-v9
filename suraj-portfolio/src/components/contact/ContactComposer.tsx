@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-
-const EMAIL = "surajthapa7787@gmail.com";
+import { getContactEmail } from "@/lib/contactEmail";
 
 const VERIFIED_LINKS = [
   {
@@ -25,20 +24,23 @@ const VERIFIED_LINKS = [
 
 export default function ContactComposer() {
   const [copied, setCopied] = useState(false);
+  const [email, setEmail] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    setEmail(getContactEmail());
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, []);
 
   const handleCopy = async () => {
+    const address = email ?? getContactEmail();
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(address);
     } catch {
       const textarea = document.createElement("textarea");
-      textarea.value = EMAIL;
+      textarea.value = address;
       textarea.setAttribute("readonly", "");
       textarea.style.position = "absolute";
       textarea.style.left = "-9999px";
@@ -66,12 +68,18 @@ export default function ContactComposer() {
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href={`mailto:${EMAIL}`}
-            className="text-lg font-medium tracking-[-0.02em] text-[#0A0A0A] underline decoration-[#E5E5E5] underline-offset-4 transition-colors hover:decoration-accent dark:text-[#FAFAFA] dark:decoration-[#262626] dark:hover:decoration-accent sm:text-2xl"
-          >
-            {EMAIL}
-          </a>
+          {email ? (
+            <a
+              href={`mailto:${email}`}
+              className="text-lg font-medium tracking-[-0.02em] text-[#0A0A0A] underline decoration-[#E5E5E5] underline-offset-4 transition-colors hover:decoration-accent dark:text-[#FAFAFA] dark:decoration-[#262626] dark:hover:decoration-accent sm:text-2xl"
+            >
+              {email}
+            </a>
+          ) : (
+            <span className="text-lg font-medium tracking-[-0.02em] text-[#666666] dark:text-[#A8A8A8] sm:text-2xl">
+              Loading email…
+            </span>
+          )}
           <button
             type="button"
             onClick={handleCopy}

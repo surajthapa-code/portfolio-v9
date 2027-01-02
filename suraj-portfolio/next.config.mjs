@@ -24,6 +24,22 @@ const nextConfig = {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains; preload",
           },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://hcaptcha.com https://*.hcaptcha.com",
+              "style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com",
+              "img-src 'self' data: blob: https://*.hcaptcha.com",
+              "font-src 'self' data:",
+              "frame-src https://hcaptcha.com https://*.hcaptcha.com",
+              "connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com",
+              "base-uri 'self'",
+              "form-action 'self' https://api.web3forms.com",
+              "frame-ancestors 'none'",
+              "object-src 'none'",
+            ].join("; "),
+          },
         ],
       },
     ];

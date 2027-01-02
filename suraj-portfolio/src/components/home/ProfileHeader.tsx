@@ -17,8 +17,8 @@ import {
 import BotFace from "@/components/BotFace";
 import MessageDialog from "@/components/home/MessageDialog";
 import Tooltip from "@/components/ui/Tooltip";
+import { getContactEmail } from "@/lib/contactEmail";
 
-const EMAIL_ADDRESS = "surajthapa7787@gmail.com";
 const INTRO_VIDEO_URL = "https://lnkd.in/p/eV8xwx79";
 
 const PROFILE_STATS = [
@@ -109,11 +109,12 @@ export default function ProfileHeader({
   }, [onToggleSkyGlass]);
 
   const handleCopyEmail = async () => {
+    const email = getContactEmail();
     try {
-      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      await navigator.clipboard.writeText(email);
     } catch {
       const textarea = document.createElement("textarea");
-      textarea.value = EMAIL_ADDRESS;
+      textarea.value = email;
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
@@ -274,7 +275,7 @@ export default function ProfileHeader({
             <div className="mt-6 flex max-w-md flex-col gap-2">
               <div className="grid grid-cols-2 gap-2">
                 <Tooltip
-                  content="Copies surajthapa7787@gmail.com to your clipboard"
+                  content="Copies my email address to your clipboard"
                   className="w-full"
                 >
                   <button
@@ -349,7 +350,7 @@ export default function ProfileHeader({
         {/* Highlights row */}
         <nav
           aria-label="Profile Highlights"
-          className="mt-10 flex items-center gap-6 overflow-x-auto pb-1 sm:gap-9"
+          className="mt-8 -mb-2 flex items-center gap-6 overflow-x-auto px-1 py-2 sm:gap-9"
         >
           {HIGHLIGHTS.map(({ label, href, Icon }) => (
             <Link

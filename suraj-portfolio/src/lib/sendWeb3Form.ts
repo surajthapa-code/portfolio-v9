@@ -235,13 +235,10 @@ export async function sendWeb3Form(
 
     recordLocalSend(Date.now());
     return { ok: true };
-  } catch (error) {
+  } catch {
     return {
       ok: false,
-      error:
-        error instanceof Error && error.message
-          ? error.message
-          : "Network error. Please check your connection and try again.",
+      error: "Network error. Please check your connection and try again.",
     };
   }
 }

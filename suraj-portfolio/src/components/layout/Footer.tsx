@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getContactEmail } from "@/lib/contactEmail";
 
 const FOOTER_LINKS = [
   {
@@ -22,6 +23,11 @@ const FOOTER_LINKS = [
 export default function Footer() {
   const pathname = usePathname();
   const [skyGlass, setSkyGlass] = useState(false);
+  const [email, setEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    setEmail(getContactEmail());
+  }, []);
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -61,12 +67,21 @@ export default function Footer() {
               : "text-[#666666] dark:text-[#A8A8A8]"
           }`}
         >
-          <a
-            href="mailto:surajthapa7787@gmail.com"
-            className="transition-colors hover:text-[#0A0A0A] dark:hover:text-[#FAFAFA]"
-          >
-            surajthapa7787@gmail.com
-          </a>
+          {email ? (
+            <a
+              href={`mailto:${email}`}
+              className="transition-colors hover:text-[#0A0A0A] dark:hover:text-[#FAFAFA]"
+            >
+              {email}
+            </a>
+          ) : (
+            <Link
+              href="/contact"
+              className="transition-colors hover:text-[#0A0A0A] dark:hover:text-[#FAFAFA]"
+            >
+              Email
+            </Link>
+          )}
           {FOOTER_LINKS.map((item) => (
             <a
               key={item.href}

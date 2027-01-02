@@ -90,15 +90,17 @@ function isAllowedOrigin(request: Request): boolean {
   return false;
 }
 
+const IP_REGEX = /^[0-9a-fA-F:.]{3,45}$/;
+
 function getClientIp(request: Request): string {
   const forwardedFor = request.headers.get("x-forwarded-for");
   if (forwardedFor) {
     const first = forwardedFor.split(",")[0].trim();
-    if (first) return first;
+    if (first && IP_REGEX.test(first)) return first;
   }
 
   const realIp = request.headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
+  if (realIp && IP_REGEX.test(realIp)) return realIp;
 
   return "unknown";
 }
@@ -126,6 +128,19 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: "Request origin is not allowed." },
       { status: 403 }
+    );
+  }
+
+  const body = (await request.json().catch(() => null)) as
+    | { type?: unknown }
+    | null;
+  if (
+    !body ||
+    (body.type !== "feedback" && body.type !== "message")
+  ) {
+    return NextResponse.json(
+      { ok: false, error: "Invalid request payload." },
+      { status: 400 }
     );
   }
 
