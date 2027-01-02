@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Bookmark,
@@ -82,176 +83,367 @@ const TABS: {
   { id: "saved", label: "Saved", Icon: Bookmark },
 ];
 
-function ProofCardGraphic({ slug }: { slug: string }) {
+const CLI_LINES: { prompt?: string; text: string; tone: "default" | "accent" | "coral" }[] = [
+  { prompt: ">", text: "bun run build", tone: "default" },
+  { text: "compiling app router...", tone: "default" },
+  { text: 'const hackathons = "2x 1st";', tone: "accent" },
+  { prompt: "✓", text: "zero type errors", tone: "accent" },
+  { text: "ship(fullStackApp);", tone: "default" },
+  { text: "WARN: sleep_not_found", tone: "coral" },
+  { prompt: ">", text: "git push origin main", tone: "default" },
+  { text: "bundle: 84.2 kB gzipped", tone: "default" },
+  { text: "status: 200 OK", tone: "accent" },
+  { text: "const stack = ['next','ts'];", tone: "default" },
+  { prompt: "✓", text: "lighthouse: 99 perf", tone: "accent" },
+  { text: "deploy -> edge: ready", tone: "default" },
+  { text: "refactor: -340 dead lines", tone: "coral" },
+  { prompt: ">", text: "next_idea.init()", tone: "accent" },
+];
+
+const REST_BAR_HEIGHTS = [30, 44, 36, 62, 48, 76, 56, 40, 66] as const;
+
+function ProofCardGraphic({
+  slug,
+  isHovered = false,
+}: {
+  slug: string;
+  isHovered?: boolean;
+}) {
+  const [activeBarIndex, setActiveBarIndex] = useState<number | null>(null);
+  const [cliHistory, setCliHistory] = useState<{ id: number; line: (typeof CLI_LINES)[number] }[]>([]);
+
+  // Reset active bar cleanly when hover ends
+  useEffect(() => {
+    if (!isHovered) {
+      setActiveBarIndex(null);
+    }
+  }, [isHovered]);
+
+  // Continuous live CLI line stream while hovering the Builder card
+  useEffect(() => {
+    if (slug !== "full-stack-and-hackathons") return;
+    if (!isHovered) {
+      setCliHistory([]);
+      return;
+    }
+
+    let index = 0;
+    let id = 1;
+
+    // Seed first two lines immediately for instant feedback
+    setCliHistory([
+      { id: id++, line: CLI_LINES[0] },
+      { id: id++, line: CLI_LINES[1] },
+    ]);
+    index = 2;
+
+    const timer = window.setInterval(() => {
+      const nextLine = CLI_LINES[index % CLI_LINES.length];
+      index += 1;
+      const nextId = id++;
+      setCliHistory((prev) => [...prev.slice(-4), { id: nextId, line: nextLine }]);
+    }, 320);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [slug, isHovered]);
+
   if (slug === "local-retail-zero-to-sales") {
+    // 3-beat growth curve: rise slightly -> brief Coral-Orange dip -> Cerulean breakout surge
+    const restPath = "M12 58 L46 50 L82 54 L122 44 L164 34";
+    const hoverPath = "M12 58 L46 44 L82 58 L122 24 L164 8";
+
+    const dipRestPath = "M46 50 L82 54";
+    const dipHoverPath = "M46 44 L82 58";
+
+    const nodes = [
+      { cx: 46, restCy: 50, hoverCy: 44, r: 2.9, kind: "normal" as const, delay: 0.03 },
+      { cx: 82, restCy: 54, hoverCy: 58, r: 3.4, kind: "dip" as const, delay: 0.08 },
+      { cx: 122, restCy: 44, hoverCy: 24, r: 3.2, kind: "peak" as const, delay: 0.14 },
+      { cx: 164, restCy: 34, hoverCy: 8, r: 3.5, kind: "peak" as const, delay: 0.2 },
+    ];
+
     return (
-      <svg
-        viewBox="0 0 180 76"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="pointer-events-none h-16 w-full select-none opacity-70 transition-opacity duration-200 group-hover:opacity-100"
-      >
-        <line
-          x1="8"
-          y1="66"
-          x2="172"
-          y2="66"
-          className="stroke-[#D4D4D4] dark:stroke-[#2A2A2A]"
-          strokeWidth="1"
-        />
-        <line
-          x1="8"
-          y1="42"
-          x2="172"
-          y2="42"
-          className="stroke-[#E0E0E0] dark:stroke-[#222222]"
-          strokeWidth="1"
-          strokeDasharray="3 3"
-        />
-        <path
-          d="M12 61 L50 50 L86 44 L126 24 L164 12"
-          className="stroke-[#0A0A0A] dark:stroke-[#E5E5E5]"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M12 61 L50 50 L86 44 L126 24 L164 12"
-          stroke="#1DACD6"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="opacity-65 transition-opacity duration-200 group-hover:opacity-100"
-        />
-        <circle cx="50" cy="50" r="2.75" className="fill-[#FFFFFF] stroke-[#0A0A0A] dark:fill-[#0A0A0A] dark:stroke-[#E5E5E5]" strokeWidth="1.5" />
-        <circle cx="86" cy="44" r="2.75" className="fill-[#FFFFFF] stroke-[#0A0A0A] dark:fill-[#0A0A0A] dark:stroke-[#E5E5E5]" strokeWidth="1.5" />
-        <circle cx="126" cy="24" r="3" fill="#1DACD6" />
-        <circle cx="164" cy="12" r="4" fill="#1DACD6" className="opacity-25" />
-        <circle cx="164" cy="12" r="2.75" fill="#1DACD6" />
-      </svg>
+      <div className="relative flex h-16 w-full items-center justify-center overflow-visible">
+        <svg
+          viewBox="0 0 180 76"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          className="pointer-events-none h-full w-full select-none overflow-visible"
+        >
+          <line
+            x1="8"
+            y1="68"
+            x2="172"
+            y2="68"
+            className="stroke-[#D4D4D4] dark:stroke-[#2A2A2A]"
+            strokeWidth="1"
+          />
+          <line
+            x1="8"
+            y1="44"
+            x2="172"
+            y2="44"
+            className="stroke-[#E0E0E0] dark:stroke-[#222222]"
+            strokeWidth="1"
+            strokeDasharray="3 3"
+          />
+
+          {/* Soft cerulean area fill under the breakout curve */}
+          <motion.path
+            initial={false}
+            animate={{
+              d: isHovered
+                ? `${hoverPath} L164 68 L12 68 Z`
+                : `${restPath} L164 68 L12 68 Z`,
+              opacity: isHovered ? 0.16 : 0.04,
+            }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            fill="#1DACD6"
+          />
+
+          {/* Main Cerulean / monochrome growth line */}
+          <motion.path
+            initial={false}
+            animate={{
+              d: isHovered ? hoverPath : restPath,
+              stroke: isHovered ? "#1DACD6" : "#737373",
+            }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            strokeWidth={isHovered ? 2.2 : 1.6}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Brief Warm Coral-Orange dip segment highlight */}
+          <motion.path
+            initial={false}
+            animate={{
+              d: isHovered ? dipHoverPath : dipRestPath,
+              opacity: isHovered ? 1 : 0.45,
+            }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            stroke="#E76F51"
+            strokeWidth={isHovered ? 2.5 : 1.6}
+            strokeLinecap="round"
+          />
+
+          {/* Glowing coral halo around the brief dip node */}
+          {isHovered ? (
+            <circle
+              cx={82}
+              cy={58}
+              r="7.5"
+              fill="#E76F51"
+              className="opacity-25"
+            />
+          ) : null}
+
+          {/* Data nodes */}
+          {nodes.map((node) => (
+            <motion.circle
+              key={node.cx}
+              cx={node.cx}
+              r={node.r}
+              initial={false}
+              animate={{
+                cy: isHovered ? node.hoverCy : node.restCy,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 320,
+                damping: 20,
+                delay: isHovered ? node.delay : 0,
+              }}
+              fill={
+                node.kind === "dip"
+                  ? "#E76F51"
+                  : node.kind === "peak" || isHovered
+                    ? "#1DACD6"
+                    : undefined
+              }
+              className={
+                node.kind === "normal" && !isHovered
+                  ? "fill-[#FFFFFF] stroke-[#0A0A0A] dark:fill-[#0A0A0A] dark:stroke-[#E5E5E5]"
+                  : ""
+              }
+              strokeWidth={node.kind === "normal" && !isHovered ? 1.5 : 0}
+            />
+          ))}
+
+          {/* Cerulean pulse ring around the breakout peak node */}
+          {isHovered ? (
+            <circle
+              cx={164}
+              cy={8}
+              r="5.2"
+              stroke="#1DACD6"
+              strokeWidth="1.5"
+              fill="none"
+              className="growth-peak-pulse"
+              style={{ transformBox: "fill-box", transformOrigin: "center" }}
+            />
+          ) : null}
+        </svg>
+      </div>
     );
   }
 
   if (slug === "youtube-45k-growth") {
-    const bars = [
-      { x: 14, h: 18 },
-      { x: 32, h: 28 },
-      { x: 50, h: 22 },
-      { x: 68, h: 42 },
-      { x: 86, h: 34 },
-      { x: 104, h: 52 },
-      { x: 122, h: 40 },
-      { x: 140, h: 30 },
-      { x: 158, h: 46 },
-    ];
+    const outerOffsets = [28, 36, 24, 34, 26, 38, 28, 32, 26];
+
     return (
-      <svg
-        viewBox="0 0 180 76"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
+      <div
         aria-hidden="true"
-        className="pointer-events-none h-16 w-full select-none opacity-70 transition-opacity duration-200 group-hover:opacity-100"
+        onMouseLeave={() => setActiveBarIndex(null)}
+        className="flex h-16 w-full select-none flex-col justify-end px-1"
       >
-        <line
-          x1="8"
-          y1="66"
-          x2="172"
-          y2="66"
-          className="stroke-[#D4D4D4] dark:stroke-[#2A2A2A]"
-          strokeWidth="1"
-        />
-        {bars.map((bar, index) => {
-          const isPeak = index === 5 || index === 8;
-          return (
-            <rect
-              key={bar.x}
-              x={bar.x}
-              y={64 - bar.h}
-              width="8"
-              height={bar.h}
-              rx="4"
-              fill={isPeak ? "#1DACD6" : undefined}
-              className={
-                isPeak
-                  ? "opacity-75 transition-opacity duration-200 group-hover:opacity-100"
-                  : "fill-[#CFCFCF] dark:fill-[#2C2C2C]"
+        <div className="flex h-[56px] w-full items-end justify-between gap-1.5">
+          {REST_BAR_HEIGHTS.map((restH, index) => {
+            const hasActive = activeBarIndex !== null;
+            const distance =
+              activeBarIndex === null ? 99 : Math.abs(index - activeBarIndex);
+
+            let heightPct: number = restH;
+            let barColor =
+              index === 5 || index === 8
+                ? "bg-[#1DACD6]"
+                : "bg-[#CFCFCF] dark:bg-[#2C2C2C]";
+
+            if (hasActive) {
+              if (distance === 0) {
+                heightPct = 96;
+                barColor = "bg-[#1DACD6]";
+              } else if (distance === 1) {
+                heightPct = 72;
+                barColor = "bg-[#47C2E6]";
+              } else if (distance === 2) {
+                heightPct = 52;
+                barColor = "bg-[#47C2E6]/80";
+              } else {
+                heightPct = outerOffsets[index];
+                // Tint the lowest dip bar(s) subtly in complementary Warm Coral-Orange
+                barColor =
+                  heightPct <= 26
+                    ? "bg-[#E76F51]"
+                    : "bg-[#CFCFCF]/90 dark:bg-[#333333]";
               }
-            />
-          );
-        })}
-        <path
-          d="M18 46 Q46 32, 72 28 T108 16 T162 20"
-          className="stroke-[#0A0A0A] dark:stroke-[#E5E5E5]"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
+            }
+
+            return (
+              <div
+                key={index}
+                onMouseEnter={() => setActiveBarIndex(index)}
+                className="flex h-full flex-1 items-end justify-center"
+              >
+                <div
+                  className={`w-full max-w-[10px] rounded-full transition-all duration-200 ease-out ${barColor}`}
+                  style={{ height: `${heightPct}%` }}
+                />
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-1 h-[1px] w-full bg-[#D4D4D4] dark:bg-[#2A2A2A]" />
+      </div>
     );
   }
 
   return (
-    <svg
-      viewBox="0 0 180 76"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <div
       aria-hidden="true"
-      className="pointer-events-none h-16 w-full select-none opacity-70 transition-opacity duration-200 group-hover:opacity-100"
+      className="pointer-events-none relative flex h-16 w-full select-none items-center justify-center overflow-hidden rounded-lg px-2"
     >
-      {/* Subtle architectural grid */}
-      <g className="stroke-[#DCDCDC] dark:stroke-[#262626]" strokeWidth="1">
-        <line x1="16" y1="18" x2="164" y2="18" />
-        <line x1="16" y1="40" x2="164" y2="40" />
-        <line x1="16" y1="62" x2="164" y2="62" />
-        <line x1="38" y1="10" x2="38" y2="70" />
-        <line x1="90" y1="10" x2="90" y2="70" />
-        <line x1="142" y1="10" x2="142" y2="70" />
-      </g>
-      {/* Crisp < /> geometry */}
-      <path
-        d="M52 28 L38 40 L52 52"
-        className="stroke-[#0A0A0A] dark:stroke-[#FAFAFA]"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      {/* Subtle architectural gridlines */}
+      <div
+        className="absolute inset-0 opacity-35 dark:opacity-25"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(128,128,128,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(128,128,128,0.22) 1px, transparent 1px)",
+          backgroundSize: "24px 20px",
+        }}
       />
-      <path
-        d="M78 24 L62 56"
-        stroke="#1DACD6"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        className="opacity-75 transition-opacity duration-200 group-hover:opacity-100"
-      />
-      <path
-        d="M88 28 L102 40 L88 52"
-        className="stroke-[#0A0A0A] dark:stroke-[#FAFAFA]"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Subtle 2× accent mark */}
-      <rect
-        x="120"
-        y="26"
-        width="36"
-        height="28"
-        rx="6"
-        stroke="#1DACD6"
-        strokeWidth="1.4"
-        className="fill-[#E9F8FC] opacity-80 transition-opacity duration-200 group-hover:opacity-100 dark:fill-[#09333F]"
-      />
-      <text
-        x="138"
-        y="44.5"
-        textAnchor="middle"
-        fill="#1DACD6"
-        fontSize="12"
-        fontWeight="600"
-        fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+
+      {/* Code brackets dramatically expanding outside frame on hover */}
+      <div className="relative z-10 flex items-center justify-center font-mono text-2xl font-medium">
+        <motion.span
+          initial={false}
+          animate={
+            isHovered
+              ? { x: -140, scale: 1.4, opacity: 0 }
+              : { x: 0, scale: 1, opacity: 0.92 }
+          }
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className="text-[#0A0A0A] dark:text-[#FAFAFA]"
+        >
+          &lt;
+        </motion.span>
+        <motion.span
+          initial={false}
+          animate={
+            isHovered
+              ? { scale: 0.4, opacity: 0 }
+              : { scale: 1, opacity: 0.92 }
+          }
+          transition={{ duration: 0.22, ease: "easeOut" }}
+          className="mx-1 text-[#1DACD6]"
+        >
+          /
+        </motion.span>
+        <motion.span
+          initial={false}
+          animate={
+            isHovered
+              ? { x: 140, scale: 1.4, opacity: 0 }
+              : { x: 0, scale: 1, opacity: 0.92 }
+          }
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className="text-[#0A0A0A] dark:text-[#FAFAFA]"
+        >
+          &gt;
+        </motion.span>
+      </div>
+
+      {/* Continuous live CLI stream filling the stage while hovered */}
+      <motion.div
+        initial={false}
+        animate={{ opacity: isHovered ? 1 : 0 }}
+        transition={{ duration: 0.18 }}
+        className="absolute inset-0 z-20 flex flex-col justify-end gap-[1.5px] overflow-hidden px-2 py-1 font-mono text-[9.5px] leading-[1.22]"
       >
-        2×
-      </text>
-    </svg>
+        {cliHistory.map((item, idx) => {
+          const isLatest = idx === cliHistory.length - 1;
+          const colorClass =
+            item.line.tone === "accent"
+              ? "text-[#007BA7] dark:text-[#47C2E6]"
+              : item.line.tone === "coral"
+                ? "text-[#C44929] dark:text-[#E76F51]"
+                : "text-[#0A0A0A] dark:text-[#E5E5E5]";
+
+          return (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className={`flex items-center gap-1 truncate font-medium ${colorClass}`}
+            >
+              {item.line.prompt ? (
+                <span className="shrink-0 font-semibold text-[#1DACD6]">
+                  {item.line.prompt}
+                </span>
+              ) : null}
+              <span className="truncate">{item.line.text}</span>
+              {isLatest ? (
+                <span className="terminal-cursor-blink ml-0.5 inline-block h-[9px] w-[5px] shrink-0 bg-[#1DACD6]" />
+              ) : null}
+            </motion.div>
+          );
+        })}
+      </motion.div>
+    </div>
   );
 }
 
@@ -264,6 +456,7 @@ export default function ProfileTabsGrid({
 }: ProfileTabsGridProps) {
   const [activeTab, setActiveTab] = useState<ProfileTab>("posts");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const activeReels = REELS_SLOTS.filter((reel) => Boolean(reel.videoUrl.trim()));
 
@@ -363,6 +556,14 @@ export default function ProfileTabsGrid({
                 key={post.slug}
                 type="button"
                 onClick={() => setSelectedSlug(post.slug)}
+                onMouseEnter={() => setHoveredSlug(post.slug)}
+                onMouseLeave={() =>
+                  setHoveredSlug((curr) => (curr === post.slug ? null : curr))
+                }
+                onFocus={() => setHoveredSlug(post.slug)}
+                onBlur={() =>
+                  setHoveredSlug((curr) => (curr === post.slug ? null : curr))
+                }
                 className={`group flex flex-col overflow-hidden text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
                   skyGlass
                     ? "liquid-glass-surface rounded-2xl border-white/80 hover:border-accent-border dark:border-white/20 dark:hover:border-accent-border"
@@ -394,7 +595,10 @@ export default function ProfileTabsGrid({
                   </div>
 
                   <div className="my-2 flex flex-1 items-center">
-                    <ProofCardGraphic slug={post.slug} />
+                    <ProofCardGraphic
+                      slug={post.slug}
+                      isHovered={hoveredSlug === post.slug}
+                    />
                   </div>
 
                   <div className="mt-auto">

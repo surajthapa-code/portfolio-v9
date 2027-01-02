@@ -200,6 +200,39 @@ html.dark .liquid-glass-surface {
     0 10px 30px rgba(0, 0, 0, 0.42);
 }
 
+/* Proof card interactive hover animations (explicitly active on hover) */
+@keyframes growth-peak-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.growth-peak-pulse {
+  transform-origin: center;
+  animation: growth-peak-pulse 1.15s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes terminal-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor-blink {
+  animation: terminal-cursor-blink 0.85s steps(1, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bot-face-eye,
   .hero-char-breathe,
