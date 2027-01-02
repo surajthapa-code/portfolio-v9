@@ -273,9 +273,11 @@ export const HeroCharacterBody = forwardRef<
           rx="5.5"
           ry="9"
           fill="#0A0A0A"
-          stroke="#A3A3A3"
-          strokeWidth="1.2"
+          stroke="#1DACD6"
+          strokeWidth="1.4"
         />
+        {/* Tiny warm coral status LED */}
+        <circle cx="774" cy="121.5" r="1.4" fill="#E76F51" />
       </g>
 
       {/* Front hood collar lip overlapping neck base */}
@@ -308,7 +310,7 @@ export const HeroCharacterBody = forwardRef<
         y1="230"
         x2="764"
         y2="236"
-        stroke="#FFFFFF"
+        stroke="#1DACD6"
         strokeWidth="2.4"
         strokeLinecap="round"
       />
@@ -317,7 +319,7 @@ export const HeroCharacterBody = forwardRef<
         y1="224"
         x2="793"
         y2="230"
-        stroke="#FFFFFF"
+        stroke="#1DACD6"
         strokeWidth="2.4"
         strokeLinecap="round"
       />

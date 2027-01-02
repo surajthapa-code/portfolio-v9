@@ -58,15 +58,21 @@ export default function AboutPage() {
       </div>
 
       <section className="pt-12">
-        <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-3xl">
-          How I Work
-        </h2>
+        <div className="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full bg-accent"
+          />
+          <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#FAFAFA] sm:text-3xl">
+            How I Work
+          </h2>
+        </div>
 
         <div className="mt-8 divide-y divide-[#E5E5E5] border-t border-b border-[#E5E5E5] dark:divide-[#262626] dark:border-[#262626]">
           {HOW_I_WORK.map((item) => (
             <div
               key={item.title}
-              className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-8"
+              className="grid grid-cols-1 gap-2 py-6 transition-colors hover:border-accent-border sm:grid-cols-12 sm:items-baseline sm:gap-8"
             >
               <h3 className="text-base font-medium tracking-[-0.01em] text-[#0A0A0A] dark:text-[#FAFAFA] sm:col-span-4">
                 {item.title}

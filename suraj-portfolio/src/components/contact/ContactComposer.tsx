@@ -68,7 +68,7 @@ export default function ContactComposer() {
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${EMAIL}`}
-            className="text-lg font-medium tracking-[-0.02em] text-[#0A0A0A] underline decoration-[#E5E5E5] underline-offset-4 transition-colors hover:decoration-[#0A0A0A] dark:text-[#FAFAFA] dark:decoration-[#262626] dark:hover:decoration-[#FAFAFA] sm:text-2xl"
+            className="text-lg font-medium tracking-[-0.02em] text-[#0A0A0A] underline decoration-[#E5E5E5] underline-offset-4 transition-colors hover:decoration-accent dark:text-[#FAFAFA] dark:decoration-[#262626] dark:hover:decoration-accent sm:text-2xl"
           >
             {EMAIL}
           </a>
@@ -77,8 +77,8 @@ export default function ContactComposer() {
             onClick={handleCopy}
             className={`inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
               copied
-                ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#FFFFFF] dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000]"
-                : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-[#0A0A0A] dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]"
+                ? "border-accent bg-accent text-accent-fg"
+                : "border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] hover:border-accent-border dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-accent-border"
             }`}
           >
             {copied ? "Copied ✓" : "Copy"}
@@ -103,7 +103,7 @@ export default function ContactComposer() {
                 {item.detail}
               </span>
             </div>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#666666] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:group-hover:text-[#FAFAFA]" />
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#666666] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent dark:text-[#A8A8A8]" />
           </a>
         ))}
       </div>

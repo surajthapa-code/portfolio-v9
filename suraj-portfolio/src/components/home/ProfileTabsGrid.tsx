@@ -78,6 +78,179 @@ const TABS: {
   { id: "saved", label: "Saved", Icon: Bookmark },
 ];
 
+function ProofCardGraphic({ slug }: { slug: string }) {
+  if (slug === "local-retail-zero-to-sales") {
+    return (
+      <svg
+        viewBox="0 0 180 76"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="pointer-events-none h-16 w-full select-none opacity-70 transition-opacity duration-200 group-hover:opacity-100"
+      >
+        <line
+          x1="8"
+          y1="66"
+          x2="172"
+          y2="66"
+          className="stroke-[#D4D4D4] dark:stroke-[#2A2A2A]"
+          strokeWidth="1"
+        />
+        <line
+          x1="8"
+          y1="42"
+          x2="172"
+          y2="42"
+          className="stroke-[#E0E0E0] dark:stroke-[#222222]"
+          strokeWidth="1"
+          strokeDasharray="3 3"
+        />
+        <path
+          d="M12 61 L50 50 L86 44 L126 24 L164 12"
+          className="stroke-[#0A0A0A] dark:stroke-[#E5E5E5]"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12 61 L50 50 L86 44 L126 24 L164 12"
+          stroke="#1DACD6"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="opacity-65 transition-opacity duration-200 group-hover:opacity-100"
+        />
+        <circle cx="50" cy="50" r="2.75" className="fill-[#FFFFFF] stroke-[#0A0A0A] dark:fill-[#0A0A0A] dark:stroke-[#E5E5E5]" strokeWidth="1.5" />
+        <circle cx="86" cy="44" r="2.75" className="fill-[#FFFFFF] stroke-[#0A0A0A] dark:fill-[#0A0A0A] dark:stroke-[#E5E5E5]" strokeWidth="1.5" />
+        <circle cx="126" cy="24" r="3" fill="#1DACD6" />
+        <circle cx="164" cy="12" r="4" fill="#1DACD6" className="opacity-25" />
+        <circle cx="164" cy="12" r="2.75" fill="#1DACD6" />
+      </svg>
+    );
+  }
+
+  if (slug === "youtube-45k-growth") {
+    const bars = [
+      { x: 14, h: 18 },
+      { x: 32, h: 28 },
+      { x: 50, h: 22 },
+      { x: 68, h: 42 },
+      { x: 86, h: 34 },
+      { x: 104, h: 52 },
+      { x: 122, h: 40 },
+      { x: 140, h: 30 },
+      { x: 158, h: 46 },
+    ];
+    return (
+      <svg
+        viewBox="0 0 180 76"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="pointer-events-none h-16 w-full select-none opacity-70 transition-opacity duration-200 group-hover:opacity-100"
+      >
+        <line
+          x1="8"
+          y1="66"
+          x2="172"
+          y2="66"
+          className="stroke-[#D4D4D4] dark:stroke-[#2A2A2A]"
+          strokeWidth="1"
+        />
+        {bars.map((bar, index) => {
+          const isPeak = index === 5 || index === 8;
+          return (
+            <rect
+              key={bar.x}
+              x={bar.x}
+              y={64 - bar.h}
+              width="8"
+              height={bar.h}
+              rx="4"
+              fill={isPeak ? "#1DACD6" : undefined}
+              className={
+                isPeak
+                  ? "opacity-75 transition-opacity duration-200 group-hover:opacity-100"
+                  : "fill-[#CFCFCF] dark:fill-[#2C2C2C]"
+              }
+            />
+          );
+        })}
+        <path
+          d="M18 46 Q46 32, 72 28 T108 16 T162 20"
+          className="stroke-[#0A0A0A] dark:stroke-[#E5E5E5]"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 180 76"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="pointer-events-none h-16 w-full select-none opacity-70 transition-opacity duration-200 group-hover:opacity-100"
+    >
+      {/* Subtle architectural grid */}
+      <g className="stroke-[#DCDCDC] dark:stroke-[#262626]" strokeWidth="1">
+        <line x1="16" y1="18" x2="164" y2="18" />
+        <line x1="16" y1="40" x2="164" y2="40" />
+        <line x1="16" y1="62" x2="164" y2="62" />
+        <line x1="38" y1="10" x2="38" y2="70" />
+        <line x1="90" y1="10" x2="90" y2="70" />
+        <line x1="142" y1="10" x2="142" y2="70" />
+      </g>
+      {/* Crisp < /> geometry */}
+      <path
+        d="M52 28 L38 40 L52 52"
+        className="stroke-[#0A0A0A] dark:stroke-[#FAFAFA]"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M78 24 L62 56"
+        stroke="#1DACD6"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        className="opacity-75 transition-opacity duration-200 group-hover:opacity-100"
+      />
+      <path
+        d="M88 28 L102 40 L88 52"
+        className="stroke-[#0A0A0A] dark:stroke-[#FAFAFA]"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Subtle 2× accent mark */}
+      <rect
+        x="120"
+        y="26"
+        width="36"
+        height="28"
+        rx="6"
+        stroke="#1DACD6"
+        strokeWidth="1.4"
+        className="fill-[#E9F8FC] opacity-80 transition-opacity duration-200 group-hover:opacity-100 dark:fill-[#09333F]"
+      />
+      <text
+        x="138"
+        y="44.5"
+        textAnchor="middle"
+        fill="#1DACD6"
+        fontSize="12"
+        fontWeight="600"
+        fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+      >
+        2×
+      </text>
+    </svg>
+  );
+}
+
 export default function ProfileTabsGrid() {
   const [activeTab, setActiveTab] = useState<ProfileTab>("posts");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
@@ -130,9 +303,9 @@ export default function ProfileTabsGrid() {
               aria-controls={`panel-${id}`}
               id={`tab-${id}`}
               onClick={() => setActiveTab(id)}
-              className={`-mb-px inline-flex items-center gap-2 border-b-2 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black ${
+              className={`-mb-px inline-flex items-center gap-2 border-b-2 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
                 isActive
-                  ? "border-[#0A0A0A] text-[#0A0A0A] dark:border-[#FAFAFA] dark:text-[#FAFAFA]"
+                  ? "border-accent text-accent"
                   : "border-transparent text-[#666666] hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:text-[#FAFAFA]"
               }`}
             >
@@ -156,20 +329,24 @@ export default function ProfileTabsGrid() {
               key={post.slug}
               type="button"
               onClick={() => setSelectedSlug(post.slug)}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] text-left transition-colors duration-150 hover:border-[#0A0A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-[#FAFAFA] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] text-left transition-colors duration-150 hover:border-accent-border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:border-[#262626] dark:bg-[#121212] dark:hover:border-accent-border dark:focus-visible:ring-offset-black"
             >
               {/* Subtle image-ready area */}
               <div className="relative flex aspect-[4/3] w-full flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-4 transition-colors duration-150 group-hover:bg-[#EFEFEF] dark:border-[#262626] dark:bg-[#0A0A0A] dark:group-hover:bg-[#1A1A1A]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#A8A8A8]">
+                  <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-accent">
                     {post.label}
                   </span>
                   <span
-                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-[#0A0A0A] dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA]"
+                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FFFFFF] text-complement dark:border-[#262626] dark:bg-[#121212]"
                     aria-label="Pinned post"
                   >
-                    <Pin className="h-3 w-3 rotate-45" strokeWidth={1.75} />
+                    <Pin className="h-3 w-3 rotate-45" strokeWidth={2} />
                   </span>
+                </div>
+
+                <div className="my-2 flex flex-1 items-center">
+                  <ProofCardGraphic slug={post.slug} />
                 </div>
 
                 <div className="mt-auto">
@@ -196,7 +373,7 @@ export default function ProfileTabsGrid() {
                 <div className="mt-4 flex items-center justify-between text-[11px] font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
                   <span>View breakdown</span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 text-[#666666] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:group-hover:text-[#FAFAFA]"
+                    className="h-3.5 w-3.5 text-[#666666] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent dark:text-[#A8A8A8]"
                     strokeWidth={1.75}
                   />
                 </div>
@@ -343,10 +520,10 @@ export default function ProfileTabsGrid() {
             {/* Left visual/proof slot */}
             <div className="flex flex-col justify-between border-b border-[#E5E5E5] bg-[#F5F5F5] p-7 dark:border-[#262626] dark:bg-[#0A0A0A] md:border-b-0 md:border-r">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#666666] dark:text-[#A8A8A8]">
+                <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.1em] text-accent">
                   {selectedProject.category} · {selectedProject.year}
                 </span>
-                <Pin className="h-3.5 w-3.5 rotate-45 text-[#0A0A0A] dark:text-[#FAFAFA]" strokeWidth={1.75} />
+                <Pin className="h-3.5 w-3.5 rotate-45 text-complement" strokeWidth={2} />
               </div>
 
               <div className="my-10 md:my-0">
@@ -407,7 +584,7 @@ export default function ProfileTabsGrid() {
                 <Link
                   href={`/work/${selectedProject.slug}`}
                   onClick={() => setSelectedSlug(null)}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] px-4 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#222222] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-[#121212]"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-medium text-accent-fg transition-colors hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#121212]"
                 >
                   <span>Open full case study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />

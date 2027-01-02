@@ -147,7 +147,7 @@ export default function FeedbackDialog() {
               if (status === "sent") resetForm();
               setOpen(true);
             }}
-            className="shrink-0 rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 text-xs font-medium tracking-[0.02em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#262626] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
+            className="shrink-0 rounded-full border border-accent bg-accent px-4 py-2 text-xs font-medium tracking-[0.02em] text-accent-fg transition-colors duration-200 hover:border-accent-hover hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
           >
             Give feedback
           </button>
@@ -205,7 +205,7 @@ export default function FeedbackDialog() {
 
                   {status === "sent" ? (
                     <div className="mt-6 flex flex-col items-center rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-5 py-8 text-center dark:border-[#262626] dark:bg-[#000000]">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#000000]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-fg">
                         <Check className="h-5 w-5" />
                       </div>
                       <p className="mt-4 text-sm font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
@@ -222,7 +222,7 @@ export default function FeedbackDialog() {
                         <button
                           type="button"
                           onClick={handleClose}
-                          className="rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#262626] dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5]"
+                          className="rounded-full border border-accent bg-accent px-4 py-2 text-xs font-medium text-accent-fg transition-colors hover:border-accent-hover hover:bg-accent-hover"
                         >
                           Done
                         </button>
@@ -251,8 +251,8 @@ export default function FeedbackDialog() {
                                 aria-pressed={active}
                                 className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                                   active
-                                    ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#FFFFFF] dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000]"
-                                    : "border-[#E5E5E5] bg-transparent text-[#404040] hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:border-[#262626] dark:text-[#A8A8A8] dark:hover:border-[#FAFAFA] dark:hover:text-[#FAFAFA]"
+                                    ? "border-accent bg-accent text-accent-fg"
+                                    : "border-[#E5E5E5] bg-transparent text-[#404040] hover:border-accent-border hover:text-accent dark:border-[#262626] dark:text-[#A8A8A8] dark:hover:border-accent-border dark:hover:text-accent"
                                 }`}
                               >
                                 {item}
@@ -289,7 +289,7 @@ export default function FeedbackDialog() {
                             }
                           }}
                           placeholder="you@example.com"
-                          className="w-full rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-[#0A0A0A] focus:outline-none dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-[#FAFAFA]"
+                          className="w-full rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent-bright/40 dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-accent"
                         />
                       </div>
 
@@ -332,7 +332,7 @@ export default function FeedbackDialog() {
                             }
                           }}
                           placeholder="What's on your mind?"
-                          className="w-full resize-none rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-[#0A0A0A] focus:outline-none dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-[#FAFAFA]"
+                          className="w-full resize-none rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent-bright/40 dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-accent"
                         />
                       </div>
 
@@ -398,7 +398,7 @@ export default function FeedbackDialog() {
                         <button
                           type="submit"
                           disabled={status === "sending" || !message.trim()}
-                          className="rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#262626] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5]"
+                          className="rounded-full border border-accent bg-accent px-4 py-2 text-xs font-medium text-accent-fg transition-colors hover:border-accent-hover hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-[#121212]"
                         >
                           {status === "sending"
                             ? "Sending..."

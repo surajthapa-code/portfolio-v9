@@ -33,7 +33,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
     <PageTransition className="mx-auto max-w-4xl bg-[#FFFFFF] px-6 pt-36 pb-20 transition-colors duration-200 dark:bg-black sm:pt-44">
       <Link
         href="/work"
-        className="mb-10 inline-flex items-center gap-2 text-xs font-medium text-[#666666] transition-colors hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:text-[#FAFAFA]"
+        className="mb-10 inline-flex items-center gap-2 text-xs font-medium text-[#666666] transition-colors hover:text-accent dark:text-[#A8A8A8] dark:hover:text-accent"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Work</span>
@@ -41,7 +41,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
 
       <div className="border-b border-[#E5E5E5] pb-10 dark:border-[#262626]">
         <div className="flex flex-wrap items-center gap-3 text-xs text-[#666666] dark:text-[#A8A8A8]">
-          <span className="font-medium uppercase tracking-[0.14em]">
+          <span className="rounded-full bg-accent-tint px-2.5 py-0.5 font-medium uppercase tracking-[0.12em] text-accent">
             {project.category}
           </span>
           <span>·</span>
@@ -52,7 +52,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
           {project.title}
         </h1>
 
-        <div className="mt-5 inline-block rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-xs font-medium text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#000000]">
+        <div className="mt-5 inline-block rounded-full bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-fg">
           {project.metric}
         </div>
 
@@ -111,7 +111,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
         </span>
         <Link
           href={`/work/${nextProject.slug}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#0A0A0A] transition-opacity hover:opacity-70 dark:text-[#FAFAFA]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#0A0A0A] transition-colors hover:text-accent dark:text-[#FAFAFA] dark:hover:text-accent"
         >
           <span>{nextProject.title}</span>
           <ArrowRight className="h-4 w-4" />

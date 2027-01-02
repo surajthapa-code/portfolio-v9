@@ -115,7 +115,7 @@ export function BotFace({ className = "", label }: BotFaceProps) {
       {/* Rounded head shell */}
       <div
         ref={headRef}
-        className="relative z-10 flex h-[21px] w-[26px] items-center justify-center overflow-hidden rounded-[9.5px] border-[1.5px] border-black bg-white transition-transform duration-200 ease-out group-hover:scale-[1.04] dark:border-[#FAFAFA] dark:bg-[#121212]"
+        className="relative z-10 flex h-[21px] w-[26px] items-center justify-center overflow-hidden rounded-[9.5px] border-[1.5px] border-black bg-white transition-[transform,box-shadow] duration-200 ease-out group-hover:scale-[1.04] group-hover:ring-2 group-hover:ring-accent-bright/60 dark:border-[#FAFAFA] dark:bg-[#121212]"
         aria-hidden="true"
       >
         {/* Eye-track wrapper receives cursor translation directly via rAF */}

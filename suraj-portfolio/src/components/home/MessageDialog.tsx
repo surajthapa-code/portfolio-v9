@@ -194,7 +194,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
             <div className="p-5">
               {status === "sent" ? (
                 <div className="flex flex-col items-center rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-5 py-8 text-center dark:border-[#262626] dark:bg-[#000000]">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#000000]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-fg">
                     <Check className="h-5 w-5" />
                   </div>
                   <p className="mt-4 text-sm font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
@@ -203,7 +203,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="mt-6 rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-5 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#262626] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5] dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black"
+                    className="mt-6 rounded-full border border-accent bg-accent px-5 py-2 text-xs font-medium text-accent-fg transition-colors hover:border-accent-hover hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
                   >
                     Done
                   </button>
@@ -234,7 +234,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                         }
                       }}
                       placeholder="Your name"
-                      className="w-full rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-[#0A0A0A] focus:outline-none dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-[#FAFAFA]"
+                      className="w-full rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent-bright/40 dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-accent"
                     />
                   </div>
 
@@ -266,7 +266,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                         }
                       }}
                       placeholder="you@example.com or linkedin.com/in/..."
-                      className="w-full rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-[#0A0A0A] focus:outline-none dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-[#FAFAFA]"
+                      className="w-full rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent-bright/40 dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-accent"
                     />
                   </div>
 
@@ -313,7 +313,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                         }
                       }}
                       placeholder="Hey Suraj, saw your portfolio..."
-                      className="w-full resize-none rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-[#0A0A0A] focus:outline-none dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-[#FAFAFA]"
+                      className="w-full resize-none rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#8A8A8A] transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent-bright/40 dark:border-[#262626] dark:bg-[#000000] dark:text-[#FAFAFA] dark:placeholder:text-[#666666] dark:focus:border-accent"
                     />
                   </div>
 
@@ -383,7 +383,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                         !replyTo.trim() ||
                         !message.trim()
                       }
-                      className="rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#262626] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000] dark:hover:bg-[#E5E5E5]"
+                      className="rounded-full border border-accent bg-accent px-4 py-2 text-xs font-medium text-accent-fg transition-colors hover:border-accent-hover hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-[#121212]"
                     >
                       {status === "sending" ? "Sending..." : "Send Message"}
                     </button>

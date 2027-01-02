@@ -268,7 +268,41 @@ export default function PhoneZoomIntro() {
         ref={stageBgRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 bg-[#FFFFFF] transition-colors duration-200 dark:bg-black"
-      />
+      >
+        {/* Ultra-subtle architectural dot-grid */}
+        <div
+          className="absolute inset-0 opacity-[0.04] dark:hidden"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, #0A0A0A 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden opacity-[0.07] dark:block"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, #FAFAFA 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+
+        {/* Soft radial Cerulean studio glow behind the phone */}
+        <div
+          className="absolute inset-0 dark:hidden"
+          style={{
+            background:
+              "radial-gradient(circle at 38% 46%, #E9F8FC 0%, rgba(233,248,252,0) 48%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            background:
+              "radial-gradient(circle at 38% 46%, rgba(29,172,214,0.08) 0%, rgba(29,172,214,0) 48%)",
+          }}
+        />
+      </div>
 
       {/* Shared proportional 16:9 stage on desktop; centered phone stage on mobile */}
       <div className="pointer-events-none relative z-10 flex w-full max-w-[1100px] items-center justify-center md:aspect-[16/9]">
@@ -393,7 +427,7 @@ export default function PhoneZoomIntro() {
                 <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#FFFFFF] md:text-[9px] md:tracking-[0.2em]">
                   Scroll to reveal
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#FFFFFF]/25 bg-[#0A0A0A]/70 text-[#FFFFFF] md:h-6 md:w-6">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-accent-bright/60 bg-[#0A0A0A]/70 text-accent-bright md:h-6 md:w-6">
                   <ArrowDown
                     className="h-3.5 w-3.5 animate-bounce md:h-3 md:w-3"
                     strokeWidth={1.75}

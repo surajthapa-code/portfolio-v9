@@ -27,17 +27,17 @@ export default function AppearanceSettings() {
           aria-checked={isDark}
           aria-label="Toggle Dark Mode"
           onClick={toggleTheme}
-          className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 dark:focus-visible:ring-[#FAFAFA] dark:focus-visible:ring-offset-black ${
+          className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black ${
             isDark
-              ? "border-[#FAFAFA] bg-[#FAFAFA]"
-              : "border-[#0A0A0A] bg-[#0A0A0A]"
+              ? "border-accent bg-accent"
+              : "border-[#D4D4D4] bg-[#E5E5E5]"
           }`}
         >
           <span
             aria-hidden="true"
             className={`inline-block h-5 w-5 rounded-full transition-transform duration-200 ease-out ${
               isDark
-                ? "translate-x-[22px] bg-[#000000]"
+                ? "translate-x-[22px] bg-accent-fg"
                 : "translate-x-[3px] bg-[#FFFFFF]"
             }`}
           />

@@ -86,12 +86,18 @@ export default function LeftRailNav() {
                 onClick={handleLinkClick}
                 aria-current={active ? "page" : undefined}
                 title={item.label}
-                className={`flex h-11 w-full items-center overflow-hidden rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] dark:focus-visible:ring-[#FAFAFA] ${
+                className={`relative flex h-11 w-full items-center overflow-hidden rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright ${
                   active
-                    ? "bg-[#0A0A0A] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#000000]"
+                    ? "bg-accent-tint text-accent"
                     : "text-[#666666] hover:bg-[#0A0A0A]/[0.05] hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:bg-[#121212] dark:hover:text-[#FAFAFA]"
                 }`}
               >
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-2 left-0 w-[2px] rounded-r-full bg-accent"
+                  />
+                ) : null}
                 <span className="flex h-11 w-12 shrink-0 items-center justify-center">
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
                 </span>
@@ -114,12 +120,18 @@ export default function LeftRailNav() {
             onClick={handleLinkClick}
             aria-current={settingsActive ? "page" : undefined}
             title="Settings"
-            className={`flex h-11 w-full items-center overflow-hidden rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] dark:focus-visible:ring-[#FAFAFA] ${
+            className={`relative flex h-11 w-full items-center overflow-hidden rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright ${
               settingsActive
-                ? "bg-[#0A0A0A] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#000000]"
+                ? "bg-accent-tint text-accent"
                 : "text-[#666666] hover:bg-[#0A0A0A]/[0.05] hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:bg-[#121212] dark:hover:text-[#FAFAFA]"
             }`}
           >
+            {settingsActive ? (
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-2 left-0 w-[2px] rounded-r-full bg-accent"
+              />
+            ) : null}
             <span className="flex h-11 w-12 shrink-0 items-center justify-center">
               <Settings className="h-[18px] w-[18px]" strokeWidth={1.75} />
             </span>
@@ -153,9 +165,9 @@ export default function LeftRailNav() {
               onClick={handleLinkClick}
               aria-label={item.label}
               aria-current={active ? "page" : undefined}
-              className={`flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] dark:focus-visible:ring-[#FAFAFA] ${
+              className={`flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright ${
                 active
-                  ? "bg-[#0A0A0A] text-[#FFFFFF] dark:bg-[#FAFAFA] dark:text-[#000000]"
+                  ? "bg-accent-tint text-accent"
                   : "text-[#666666] hover:text-[#0A0A0A] dark:text-[#A8A8A8] dark:hover:text-[#FAFAFA]"
               }`}
             >

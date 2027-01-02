@@ -27,15 +27,15 @@ export default function WorkArchiveClient() {
               onClick={() => setActiveCategory(category)}
               className={`relative rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
                 active
-                  ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#FFFFFF] dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#000000]"
-                  : "border-[#E5E5E5] bg-[#FFFFFF] text-[#666666] hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:border-[#262626] dark:bg-[#121212] dark:text-[#A8A8A8] dark:hover:border-[#FAFAFA] dark:hover:text-[#FAFAFA]"
+                  ? "border-accent text-accent-fg"
+                  : "border-[#E5E5E5] bg-[#FFFFFF] text-[#666666] hover:border-accent-border hover:text-accent dark:border-[#262626] dark:bg-[#121212] dark:text-[#A8A8A8] dark:hover:border-accent-border dark:hover:text-accent"
               }`}
             >
               {active ? (
                 <motion.span
                   layoutId="workFilterPill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 z-0 rounded-full bg-[#0A0A0A] dark:bg-[#FAFAFA]"
+                  className="absolute inset-0 z-0 rounded-full bg-accent"
                 />
               ) : null}
               <span className="relative z-10">{category}</span>
@@ -55,11 +55,11 @@ export default function WorkArchiveClient() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="group border-b border-[#E5E5E5] py-8 transition-colors hover:border-[#0A0A0A] dark:border-[#262626] dark:hover:border-[#FAFAFA]"
+              className="group border-b border-[#E5E5E5] py-8 transition-colors hover:border-accent-border dark:border-[#262626] dark:hover:border-accent-border"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#666666] dark:text-[#A8A8A8]">
+                  <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
                     {p.category}
                   </span>
                   <span className="text-[#E5E5E5] dark:text-[#262626]">·</span>
@@ -84,7 +84,7 @@ export default function WorkArchiveClient() {
 
                 <Link
                   href={`/work/${p.slug}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#E5E5E5] px-4 py-2 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FFFFFF] dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA] dark:hover:bg-[#FAFAFA] dark:hover:text-[#000000] sm:self-auto"
+                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#E5E5E5] px-4 py-2 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-accent hover:bg-accent hover:text-accent-fg dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-accent dark:hover:bg-accent dark:hover:text-accent-fg sm:self-auto"
                 >
                   <span>Read breakdown</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
