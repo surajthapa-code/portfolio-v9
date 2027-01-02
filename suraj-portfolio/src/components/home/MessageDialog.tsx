@@ -3,9 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { Check, X } from "lucide-react";
 import BotFace from "@/components/BotFace";
-import { sendWeb3Form } from "@/lib/sendWeb3Form";
+import { useTheme } from "@/components/layout/ThemeProvider";
+import { FIELD_LIMITS, sendWeb3Form } from "@/lib/sendWeb3Form";
+
+const HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
 
 export interface MessageDialogProps {
   open: boolean;
@@ -15,11 +19,13 @@ export interface MessageDialogProps {
 type SubmitState = "idle" | "sending" | "sent" | "error";
 
 export default function MessageDialog({ open, onClose }: MessageDialogProps) {
+  const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [name, setName] = useState("");
   const [replyTo, setReplyTo] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
   const [status, setStatus] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -27,9 +33,16 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
   const nameRef = useRef<HTMLInputElement | null>(null);
   const replyToRef = useRef<HTMLInputElement | null>(null);
   const messageRef = useRef<HTMLTextAreaElement | null>(null);
+  const captchaRef = useRef<HCaptcha | null>(null);
+  const openedAtRef = useRef<number>(0);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  const resetCaptcha = useCallback(() => {
+    setCaptchaToken("");
+    captchaRef.current?.resetCaptcha();
   }, []);
 
   const resetForm = useCallback(() => {
@@ -39,7 +52,8 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
     setHoneypot("");
     setStatus("idle");
     setErrorMessage("");
-  }, []);
+    resetCaptcha();
+  }, [resetCaptcha]);
 
   const handleClose = useCallback(() => {
     onClose();
@@ -48,6 +62,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
   useEffect(() => {
     if (!open) return;
 
+    openedAtRef.current = Date.now();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -86,6 +101,12 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
     const trimmedMessage = message.trim();
     if (!trimmedReplyTo || !trimmedMessage || status === "sending") return;
 
+    if (!honeypot.trim() && !captchaToken) {
+      setStatus("error");
+      setErrorMessage("Please complete the verification check first.");
+      return;
+    }
+
     setStatus("sending");
     setErrorMessage("");
 
@@ -95,7 +116,11 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
       replyTo: trimmedReplyTo,
       message: trimmedMessage,
       honeypot,
+      captchaToken,
+      openedAt: openedAtRef.current,
     });
+
+    resetCaptcha();
 
     if (!result.ok) {
       setStatus("error");
@@ -134,7 +159,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] shadow-2xl dark:border-[#262626] dark:bg-[#121212]"
+            className="relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] shadow-2xl dark:border-[#262626] dark:bg-[#121212]"
           >
             {/* DM Header */}
             <div className="flex items-center justify-between gap-4 border-b border-[#E5E5E5] px-5 py-4 dark:border-[#262626]">
@@ -199,6 +224,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                       ref={nameRef}
                       id="dm-name"
                       type="text"
+                      maxLength={FIELD_LIMITS.name}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       onKeyDown={(e) => {
@@ -224,6 +250,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                       id="dm-reply-to"
                       type="text"
                       required
+                      maxLength={FIELD_LIMITS.replyTo}
                       value={replyTo}
                       onChange={(e) => {
                         setReplyTo(e.target.value);
@@ -260,6 +287,7 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                       id="dm-message"
                       required
                       rows={4}
+                      maxLength={FIELD_LIMITS.message}
                       value={message}
                       onChange={(e) => {
                         setMessage(e.target.value);
@@ -289,19 +317,45 @@ export default function MessageDialog({ open, onClose }: MessageDialogProps) {
                     />
                   </div>
 
-                  {/* Hidden honeypot field for spam protection */}
+                  {/* Hidden botcheck honeypot field for spam protection */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
                   >
-                    <label htmlFor="dm-website">Website</label>
+                    <label htmlFor="dm-botcheck">Leave blank</label>
                     <input
-                      id="dm-website"
+                      id="dm-botcheck"
+                      name="botcheck"
                       type="text"
                       tabIndex={-1}
                       autoComplete="off"
                       value={honeypot}
                       onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
+
+                  {/* Web3Forms hCaptcha */}
+                  <div className="flex justify-start overflow-x-auto pt-0.5">
+                    <HCaptcha
+                      ref={captchaRef}
+                      sitekey={HCAPTCHA_SITEKEY}
+                      reCaptchaCompat={false}
+                      theme={theme}
+                      onVerify={(token) => {
+                        setCaptchaToken(token);
+                        if (status === "error") {
+                          setStatus("idle");
+                          setErrorMessage("");
+                        }
+                      }}
+                      onExpire={() => setCaptchaToken("")}
+                      onError={() => {
+                        setCaptchaToken("");
+                        setStatus("error");
+                        setErrorMessage(
+                          "Verification check failed to load. Please try again."
+                        );
+                      }}
                     />
                   </div>
 

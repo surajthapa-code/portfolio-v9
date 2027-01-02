@@ -3,29 +3,41 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { Check, X } from "lucide-react";
-import { sendWeb3Form } from "@/lib/sendWeb3Form";
+import { useTheme } from "@/components/layout/ThemeProvider";
+import { FIELD_LIMITS, sendWeb3Form } from "@/lib/sendWeb3Form";
 
+const HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
 const CATEGORIES = ["Idea", "Design", "Bug", "Other"] as const;
 type Category = (typeof CATEGORIES)[number];
 type SubmitState = "idle" | "sending" | "sent" | "error";
 
 export default function FeedbackDialog() {
+  const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<Category | null>(null);
   const [message, setMessage] = useState("");
   const [replyTo, setReplyTo] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
   const [status, setStatus] = useState<SubmitState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
   const formRef = useRef<HTMLFormElement | null>(null);
   const emailRef = useRef<HTMLInputElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const captchaRef = useRef<HCaptcha | null>(null);
+  const openedAtRef = useRef<number>(0);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  const resetCaptcha = useCallback(() => {
+    setCaptchaToken("");
+    captchaRef.current?.resetCaptcha();
   }, []);
 
   const resetForm = useCallback(() => {
@@ -35,7 +47,8 @@ export default function FeedbackDialog() {
     setHoneypot("");
     setStatus("idle");
     setErrorMessage("");
-  }, []);
+    resetCaptcha();
+  }, [resetCaptcha]);
 
   const handleClose = useCallback(() => {
     setOpen(false);
@@ -44,6 +57,7 @@ export default function FeedbackDialog() {
   useEffect(() => {
     if (!open) return;
 
+    openedAtRef.current = Date.now();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -81,6 +95,12 @@ export default function FeedbackDialog() {
     const trimmedMessage = message.trim();
     if (!trimmedMessage || status === "sending") return;
 
+    if (!honeypot.trim() && !captchaToken) {
+      setStatus("error");
+      setErrorMessage("Please complete the verification check first.");
+      return;
+    }
+
     setStatus("sending");
     setErrorMessage("");
 
@@ -90,7 +110,11 @@ export default function FeedbackDialog() {
       message: trimmedMessage,
       replyTo: replyTo.trim() || undefined,
       honeypot,
+      captchaToken,
+      openedAt: openedAtRef.current,
     });
+
+    resetCaptcha();
 
     if (!result.ok) {
       setStatus("error");
@@ -154,7 +178,7 @@ export default function FeedbackDialog() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97, y: 6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 w-full max-w-md rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 shadow-2xl dark:border-[#262626] dark:bg-[#121212]"
+                  className="relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 shadow-2xl dark:border-[#262626] dark:bg-[#121212]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -205,7 +229,11 @@ export default function FeedbackDialog() {
                       </div>
                     </div>
                   ) : (
-                    <form ref={formRef} onSubmit={handleSubmit} className="mt-5 space-y-4">
+                    <form
+                      ref={formRef}
+                      onSubmit={handleSubmit}
+                      className="mt-5 space-y-4"
+                    >
                       <div>
                         <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#666666] dark:text-[#A8A8A8]">
                           Category (optional)
@@ -248,10 +276,14 @@ export default function FeedbackDialog() {
                           ref={emailRef}
                           id="feedback-email"
                           type="email"
+                          maxLength={FIELD_LIMITS.replyTo}
                           value={replyTo}
                           onChange={(e) => setReplyTo(e.target.value)}
                           onKeyDown={(e) => {
-                            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                            if (
+                              e.key === "Enter" &&
+                              !e.nativeEvent.isComposing
+                            ) {
                               e.preventDefault();
                               textareaRef.current?.focus();
                             }
@@ -278,6 +310,7 @@ export default function FeedbackDialog() {
                           id="feedback-message"
                           required
                           rows={4}
+                          maxLength={FIELD_LIMITS.message}
                           value={message}
                           onChange={(e) => {
                             setMessage(e.target.value);
@@ -303,19 +336,45 @@ export default function FeedbackDialog() {
                         />
                       </div>
 
-                      {/* Hidden honeypot field for spam protection */}
+                      {/* Hidden botcheck honeypot field for spam protection */}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
                       >
-                        <label htmlFor="feedback-website">Website</label>
+                        <label htmlFor="feedback-botcheck">Leave blank</label>
                         <input
-                          id="feedback-website"
+                          id="feedback-botcheck"
+                          name="botcheck"
                           type="text"
                           tabIndex={-1}
                           autoComplete="off"
                           value={honeypot}
                           onChange={(e) => setHoneypot(e.target.value)}
+                        />
+                      </div>
+
+                      {/* Web3Forms hCaptcha */}
+                      <div className="flex justify-start overflow-x-auto pt-0.5">
+                        <HCaptcha
+                          ref={captchaRef}
+                          sitekey={HCAPTCHA_SITEKEY}
+                          reCaptchaCompat={false}
+                          theme={theme}
+                          onVerify={(token) => {
+                            setCaptchaToken(token);
+                            if (status === "error") {
+                              setStatus("idle");
+                              setErrorMessage("");
+                            }
+                          }}
+                          onExpire={() => setCaptchaToken("")}
+                          onError={() => {
+                            setCaptchaToken("");
+                            setStatus("error");
+                            setErrorMessage(
+                              "Verification check failed to load. Please try again."
+                            );
+                          }}
                         />
                       </div>
 
