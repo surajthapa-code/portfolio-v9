@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 export interface BotFaceProps {
   className?: string;
   label?: string;
+  isEyesClosed?: boolean;
 }
 
 const MAX_OFFSET_X = 4;
@@ -12,7 +13,11 @@ const MAX_OFFSET_Y = 3;
 const EASE_DISTANCE = 80;
 const LERP_FACTOR = 0.28;
 
-export function BotFace({ className = "", label }: BotFaceProps) {
+export function BotFace({
+  className = "",
+  label,
+  isEyesClosed = false,
+}: BotFaceProps) {
   const headRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
 
@@ -131,18 +136,48 @@ export function BotFace({ className = "", label }: BotFaceProps) {
         {/* Eye-track wrapper receives cursor translation directly via rAF */}
         <div ref={trackRef} className="will-change-transform">
           {/* Inner wrapper handles hover scale separately from cursor tracking and blink scaleY */}
-          <div className="flex items-center gap-[5px] transition-transform duration-200 ease-out group-hover:scale-[1.08]">
-            <div className="bot-face-eye relative h-[7px] w-[3.5px] rounded-full bg-[#140C09]">
-              <span
-                aria-hidden="true"
-                className="absolute left-[0.5px] top-[1px] h-[2px] w-[2px] rounded-full bg-white/95"
-              />
+          <div className="relative flex items-center gap-[5px] transition-transform duration-200 ease-out group-hover:scale-[1.08]">
+            {/* Normal open blinking pill eyes */}
+            <div
+              className={`flex items-center gap-[5px] transition-all duration-150 ease-out ${
+                isEyesClosed
+                  ? "pointer-events-none scale-75 opacity-0"
+                  : "scale-100 opacity-100"
+              }`}
+            >
+              <div
+                className={`${
+                  isEyesClosed ? "" : "bot-face-eye"
+                } relative h-[7px] w-[3.5px] rounded-full bg-[#140C09]`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[0.5px] top-[1px] h-[2px] w-[2px] rounded-full bg-white/95"
+                />
+              </div>
+              <div
+                className={`${
+                  isEyesClosed ? "" : "bot-face-eye"
+                } relative h-[7px] w-[3.5px] rounded-full bg-[#140C09]`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[0.5px] top-[1px] h-[2px] w-[2px] rounded-full bg-white/95"
+                />
+              </div>
             </div>
-            <div className="bot-face-eye relative h-[7px] w-[3.5px] rounded-full bg-[#140C09]">
-              <span
-                aria-hidden="true"
-                className="absolute left-[0.5px] top-[1px] h-[2px] w-[2px] rounded-full bg-white/95"
-              />
+
+            {/* Minimal thin happy crescent eyes (∩ ∩) */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 flex items-center justify-center gap-[5px] transition-all duration-150 ease-out ${
+                isEyesClosed
+                  ? "-translate-y-[0.5px] opacity-100"
+                  : "translate-y-[0.5px] opacity-0"
+              }`}
+            >
+              <span className="block h-[2.5px] w-[5px] rounded-t-full border-0 border-t-[1.5px] border-[#2B140C]/90 bg-transparent" />
+              <span className="block h-[2.5px] w-[5px] rounded-t-full border-0 border-t-[1.5px] border-[#2B140C]/90 bg-transparent" />
             </div>
           </div>
         </div>

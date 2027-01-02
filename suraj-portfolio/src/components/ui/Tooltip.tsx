@@ -87,7 +87,7 @@ export default function Tooltip({
                 y: side === "top" ? 3 : -3,
               }}
               transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className={`pointer-events-none absolute z-[70] inline-flex w-max select-none items-center whitespace-nowrap rounded-xl bg-[#0A0A0A] px-3.5 py-2 text-xs font-medium leading-snug text-white shadow-lg backdrop-blur-md dark:border dark:border-[#2A2A2A] dark:bg-[#1A1A1A] dark:text-[#FAFAFA] ${positionClass}`}
+              className={`pointer-events-none absolute z-[80] inline-flex w-max select-none items-center whitespace-nowrap rounded-xl bg-[#0A0A0A] px-3.5 py-2 text-xs font-medium leading-snug text-white shadow-lg backdrop-blur-md dark:border dark:border-[#2A2A2A] dark:bg-[#1A1A1A] dark:text-[#FAFAFA] ${positionClass}`}
             >
               {content}
             </motion.span>

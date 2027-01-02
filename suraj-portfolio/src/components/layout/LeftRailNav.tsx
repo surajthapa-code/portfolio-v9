@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import BotFace from "@/components/BotFace";
+import Tooltip from "@/components/ui/Tooltip";
 import { NAV_ITEMS, SITE_CONFIG } from "@/data/site";
 
 const ICON_BY_HREF: Record<string, LucideIcon> = {
@@ -30,6 +31,23 @@ export default function LeftRailNav() {
   const pathname = usePathname();
   const [isExpanded, setIsExpanded] = useState(false);
   const [isOverHeroSky, setIsOverHeroSky] = useState(pathname === "/");
+  const [botEyesClosed, setBotEyesClosed] = useState(false);
+  const botTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (botTimerRef.current) clearTimeout(botTimerRef.current);
+    };
+  }, []);
+
+  const handleBotClick = () => {
+    setBotEyesClosed(true);
+    if (botTimerRef.current) clearTimeout(botTimerRef.current);
+    botTimerRef.current = setTimeout(() => {
+      setBotEyesClosed(false);
+      botTimerRef.current = null;
+    }, 750);
+  };
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -108,7 +126,7 @@ export default function LeftRailNav() {
         onMouseEnter={() => setIsExpanded(true)}
         onPointerLeave={() => setIsExpanded(false)}
         onMouseLeave={() => setIsExpanded(false)}
-        className={`fixed bottom-3 left-3 top-3 z-50 hidden flex-col overflow-hidden rounded-[24px] transition-all duration-300 ease-out md:flex ${
+        className={`fixed bottom-3 left-3 top-3 z-50 hidden flex-col rounded-[24px] transition-all duration-300 ease-out md:flex ${
           isExpanded ? "w-[196px]" : "w-[64px]"
         } ${
           isOverHeroSky
@@ -116,7 +134,7 @@ export default function LeftRailNav() {
             : "border border-[#E5E5E5] bg-white/75 shadow-sm backdrop-blur-md dark:border-[#262626] dark:bg-[#0A0A0A]/75"
         }`}
       >
-        {/* Top slot: mouse-tracking BotFace linking home */}
+        {/* Top slot: interactive mouse-tracking BotFace with click-to-close-eyes reaction */}
         <div
           className={`flex h-[68px] shrink-0 items-center border-b px-2 transition-colors duration-300 ${
             isOverHeroSky
@@ -124,31 +142,38 @@ export default function LeftRailNav() {
               : "border-[#E5E5E5] dark:border-[#262626]"
           }`}
         >
-          <Link
-            href="/"
-            onClick={handleLinkClick}
-            aria-label={`${SITE_CONFIG.brandName} Home`}
-            className="flex h-12 w-full items-center overflow-hidden rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
+          <Tooltip
+            content="Click me."
+            side="bottom"
+            align="left"
+            className="w-full"
           >
-            <span
-              className={`flex h-12 w-12 shrink-0 items-center justify-center transition-[filter] duration-300 ${
-                isOverHeroSky
-                  ? "drop-shadow-[0_1px_4px_rgba(0,0,0,0.22)]"
-                  : ""
-              }`}
+            <button
+              type="button"
+              onClick={handleBotClick}
+              aria-label={`Interact with ${SITE_CONFIG.brandName} mascot`}
+              className="flex h-12 w-full items-center overflow-hidden rounded-2xl transition-transform duration-150 ease-out active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
             >
-              <BotFace />
-            </span>
-            <span
-              className={`whitespace-nowrap pr-3 text-sm font-semibold tracking-tight transition-opacity duration-150 ease-out ${
-                isOverHeroSky
-                  ? "text-white"
-                  : "text-[#0A0A0A] dark:text-[#FAFAFA]"
-              } ${isExpanded ? "opacity-100 delay-75" : "opacity-0"}`}
-            >
-              {SITE_CONFIG.brandName}
-            </span>
-          </Link>
+              <span
+                className={`flex h-12 w-12 shrink-0 items-center justify-center transition-[filter] duration-300 ${
+                  isOverHeroSky
+                    ? "drop-shadow-[0_1px_4px_rgba(0,0,0,0.22)]"
+                    : ""
+                }`}
+              >
+                <BotFace isEyesClosed={botEyesClosed} />
+              </span>
+              <span
+                className={`whitespace-nowrap pr-3 text-sm font-semibold tracking-tight transition-opacity duration-150 ease-out ${
+                  isOverHeroSky
+                    ? "text-white"
+                    : "text-[#0A0A0A] dark:text-[#FAFAFA]"
+                } ${isExpanded ? "opacity-100 delay-75" : "opacity-0"}`}
+              >
+                {SITE_CONFIG.brandName}
+              </span>
+            </button>
+          </Tooltip>
         </div>
 
         {/* Navigation links */}
