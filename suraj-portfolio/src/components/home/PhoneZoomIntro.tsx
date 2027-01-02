@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   HeroCharacterBody,
   HeroCharacterFingers,
@@ -202,8 +202,18 @@ export default function PhoneZoomIntro({
               }
 
               // Keep hidden profile non-interactive while hero intro is active
-              profileContent.style.pointerEvents =
-                self.progress >= 0.82 ? "auto" : "none";
+              const profileRevealed = self.progress >= 0.82;
+              profileContent.style.pointerEvents = profileRevealed
+                ? "auto"
+                : "none";
+
+              const nextRevealed = profileRevealed ? "true" : "false";
+              if (document.documentElement.dataset.profileRevealed !== nextRevealed) {
+                document.documentElement.dataset.profileRevealed = nextRevealed;
+                if (profileRevealed) {
+                  window.dispatchEvent(new CustomEvent("profile-revealed"));
+                }
+              }
 
               // Transition floating Liquid Glass rail right as the phone screen fills the viewport
               setHeroSky(self.progress < 0.68);
@@ -354,6 +364,7 @@ export default function PhoneZoomIntro({
 
     return () => {
       mm.revert();
+      document.documentElement.dataset.profileRevealed = "false";
       setHeroSky(false);
     };
   }, []);
@@ -362,9 +373,11 @@ export default function PhoneZoomIntro({
     const keepGlass =
       document.documentElement.dataset.profileSkyGlass === "true";
     document.documentElement.dataset.heroSky = keepGlass ? "true" : "false";
+    document.documentElement.dataset.profileRevealed = "true";
     window.dispatchEvent(
       new CustomEvent("hero-sky-change", { detail: keepGlass })
     );
+    window.dispatchEvent(new CustomEvent("profile-revealed"));
 
     const skipBtn = skipRef.current;
     if (skipBtn) {
@@ -563,11 +576,11 @@ export default function PhoneZoomIntro({
                     <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0A0A0A] dark:text-[#FAFAFA] md:text-[9px] md:tracking-[0.2em]">
                       Scroll to reveal
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-accent-border bg-accent-tint/70 text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-[4px] dark:border-accent-bright/45 dark:bg-accent-tint/50 dark:text-accent-bright md:h-6 md:w-6">
-                      <ArrowDown
-                        className="h-3.5 w-3.5 animate-bounce md:h-3 md:w-3"
-                        strokeWidth={2}
-                      />
+                    <span
+                      aria-hidden="true"
+                      className="relative flex h-[28px] w-[18px] justify-center rounded-full border-[1.5px] border-[#14181F]/45 dark:border-white/55"
+                    >
+                      <span className="scroll-pill-dot block h-[6px] w-[3px] rounded-full bg-[#007BA7] dark:bg-[#1DACD6]" />
                     </span>
                   </div>
 

@@ -9,6 +9,8 @@ export interface TooltipProps {
   side?: "top" | "bottom";
   align?: "center" | "left" | "right";
   className?: string;
+  /** Optional controlled open state (e.g., for one-time auto-reveal) */
+  forceOpen?: boolean;
 }
 
 const SHOW_DELAY_MS = 120;
@@ -19,10 +21,13 @@ export default function Tooltip({
   side = "top",
   align = "center",
   className = "",
+  forceOpen = false,
 }: TooltipProps) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isCoarsePointer, setIsCoarsePointer] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [hoverOpen, setHoverOpen] = useState(false);
+
+  const open = forceOpen || hoverOpen;
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -37,7 +42,7 @@ export default function Tooltip({
     if (isCoarsePointer) return;
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
-      setOpen(true);
+      setHoverOpen(true);
     }, SHOW_DELAY_MS);
   };
 
@@ -46,7 +51,7 @@ export default function Tooltip({
       clearTimeout(timerRef.current);
       timerRef.current = null;
     }
-    setOpen(false);
+    setHoverOpen(false);
   };
 
   const positionClass =

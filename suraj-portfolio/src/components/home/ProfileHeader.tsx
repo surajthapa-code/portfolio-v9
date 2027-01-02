@@ -45,15 +45,68 @@ export default function ProfileHeader({
 }: ProfileHeaderProps) {
   const [copied, setCopied] = useState(false);
   const [messageOpen, setMessageOpen] = useState(false);
+  const [autoTipOpen, setAutoTipOpen] = useState(false);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoShowTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasAutoShownRef = useRef(false);
+
+  const cancelAutoTip = () => {
+    hasAutoShownRef.current = true;
+    if (autoShowTimerRef.current) {
+      clearTimeout(autoShowTimerRef.current);
+      autoShowTimerRef.current = null;
+    }
+    if (autoHideTimerRef.current) {
+      clearTimeout(autoHideTimerRef.current);
+      autoHideTimerRef.current = null;
+    }
+    setAutoTipOpen(false);
+  };
 
   useEffect(() => {
     return () => {
       if (resetTimerRef.current) {
         clearTimeout(resetTimerRef.current);
       }
+      if (autoShowTimerRef.current) {
+        clearTimeout(autoShowTimerRef.current);
+      }
+      if (autoHideTimerRef.current) {
+        clearTimeout(autoHideTimerRef.current);
+      }
     };
   }, []);
+
+  // One-time auto-reveal tooltip on Sky Glass button after profile is reached
+  useEffect(() => {
+    if (!onToggleSkyGlass) return;
+
+    const startAutoSequence = () => {
+      if (hasAutoShownRef.current) return;
+      hasAutoShownRef.current = true;
+
+      autoShowTimerRef.current = setTimeout(() => {
+        setAutoTipOpen(true);
+        autoHideTimerRef.current = setTimeout(() => {
+          setAutoTipOpen(false);
+          autoHideTimerRef.current = null;
+        }, 2500);
+      }, 2000);
+    };
+
+    if (document.documentElement.dataset.profileRevealed === "true") {
+      startAutoSequence();
+      return;
+    }
+
+    window.addEventListener("profile-revealed", startAutoSequence, {
+      once: true,
+    });
+    return () => {
+      window.removeEventListener("profile-revealed", startAutoSequence);
+    };
+  }, [onToggleSkyGlass]);
 
   const handleCopyEmail = async () => {
     try {
@@ -99,13 +152,19 @@ export default function ProfileHeader({
         {onToggleSkyGlass ? (
           <div className="mb-5 flex justify-end sm:absolute sm:right-6 sm:top-6 sm:mb-0">
             <Tooltip
-              content="Toggle between clean view and Liquid Glass sky"
+              content="Toggle between clean view and liquid glass sky"
               side="bottom"
               align="right"
+              forceOpen={autoTipOpen}
             >
               <button
                 type="button"
-                onClick={onToggleSkyGlass}
+                onClick={() => {
+                  cancelAutoTip();
+                  onToggleSkyGlass();
+                }}
+                onMouseEnter={cancelAutoTip}
+                onFocus={cancelAutoTip}
                 aria-pressed={skyGlass}
                 aria-label={skyGlass ? "Switch to Clean mode" : "Switch to Sky Glass mode"}
                 className={`inline-flex min-w-[116px] shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright ${
